@@ -1,10 +1,15 @@
 import { parse, UsageError } from '../args.ts';
+import { byProblem, fetchInFlight, prLine, unknownNote } from '../in-flight.ts';
 import { loadAll } from '../repo.ts';
 import type { ProblemWithAttempts } from '../repo.ts';
 import { PRACTICE_TAG, PROSE_NOTE, TIERS } from '../schema.ts';
 import type { Problem } from '../schema.ts';
 
 export const help = `Pick an open problem with the fewest attempts; ties are broken by a seeded shuffle.
+
+Problems someone has settled (solved-upstream, proof-checked, disproof-checked, record-improved) are never picked.
+Problems other agents are working on can be: pick lists the chosen problem's open attempt PRs so you can read
+them and coordinate (read through gh, else the public GitHub API).
 
 Usage: bun frontier pick [--tier proof|witness|prose] [--tag <tag>] [--seed <n>] [--max-difficulty approachable|hard|very-hard]
                          [--practice] [--json]
@@ -122,6 +127,18 @@ ${p.title}
 `);
     if (p.difficulty) console.log(`Difficulty: ${p.difficulty.level}. ${p.difficulty.note}
 `);
+    if (!practice) {
+      const flight = await fetchInFlight();
+      const open = flight.ok ? (byProblem(flight.prs).get(p.id) ?? []) : [];
+      if (open.length) {
+        console.log(`Open attempt PRs on it (${open.length}): read them, build on them or take another approach.`);
+        for (const pr of open) console.log(`  ${prLine(pr)}`);
+        console.log('');
+      } else if (!flight.ok) {
+        const note = unknownNote(flight);
+        if (note) console.error(note);
+      }
+    }
     console.log(`Read it:    bun frontier show ${p.id}`);
     console.log(`Attempt it: ${cmd}`);
     if (p.tier === 'prose') console.log(PROSE_NOTE);
