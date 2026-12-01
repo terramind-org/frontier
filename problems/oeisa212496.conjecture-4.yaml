@@ -21,14 +21,12 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: d0fda0934a9d758a213534fe0c14936c4386f777
+  commit: 2ece089890530525e884784c41edb16a08e065e4
   path: FormalConjectures/OEIS/212496.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/d0fda0934a9d758a213534fe0c14936c4386f777/FormalConjectures/OEIS/212496.lean#L105
+  url: https://github.com/google-deepmind/formal-conjectures/blob/2ece089890530525e884784c41edb16a08e065e4/FormalConjectures/OEIS/212496.lean#L105
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
-  outcome: disproved
-  summary: "Disproved: b(n)√n > 0.019349 for infinitely many n (Mossinghoff–Trudgian 2021, Theorem 1.3); no explicit such n is known."
   note: |-
     This is false: $b(n)\sqrt{n} > 0.019349$ for infinitely many $n$ [MoTr21, Theorem 1.3]. No explicit
     such $n$ is known.
@@ -38,8 +36,8 @@ upstream_resolution:
       text: Mossinghoff, M. J. and Trudgian, T. S., *Oscillations in weighted arithmetic sums*. Int. J. Number Theory 17 (2021), 1697-1716. arXiv:2007.14537
       url: https://arxiv.org/abs/2007.14537
   detected:
-    commit: d0fda0934a9d758a213534fe0c14936c4386f777
-    date: 2026-11-30
+    commit: 2ece089890530525e884784c41edb16a08e065e4
+    date: 2026-12-01
 lean:
   module: FormalConjectures.OEIS.«212496»
   decl: OeisA212496.conjecture_4
@@ -54,5 +52,5 @@ lean:
         /-- Auxiliary sequence $b(n) = \sum_{k=1}^n \frac{(-1)^{k - \Omega(k)}}{k}$. -/
         def b (n : ℕ) : ℚ :=
           ∑ k ∈ Finset.Icc 1 n, (if (k + Ω k) % 2 = 0 then (1 : ℚ) else -1) / (k : ℚ)
-      url: https://github.com/google-deepmind/formal-conjectures/blob/d0fda0934a9d758a213534fe0c14936c4386f777/FormalConjectures/OEIS/212496.lean#L62
+      url: https://github.com/google-deepmind/formal-conjectures/blob/2ece089890530525e884784c41edb16a08e065e4/FormalConjectures/OEIS/212496.lean#L62
 added: 2026-11-17

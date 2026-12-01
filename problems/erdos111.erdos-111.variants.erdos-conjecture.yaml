@@ -23,14 +23,12 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: d0fda0934a9d758a213534fe0c14936c4386f777
+  commit: 2ece089890530525e884784c41edb16a08e065e4
   path: FormalConjectures/ErdosProblems/111.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/d0fda0934a9d758a213534fe0c14936c4386f777/FormalConjectures/ErdosProblems/111.lean#L135
+  url: https://github.com/google-deepmind/formal-conjectures/blob/2ece089890530525e884784c41edb16a08e065e4/FormalConjectures/ErdosProblems/111.lean#L135
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
-  outcome: proved
-  summary: Proved in ZFC by Tanner Clary with AI assistance, via a weighted inductive 2-coloring bound on shift graphs and a chromatic-ℵ₁ tree-of-colorings embedding; a Lean proof is linked.
   note: |-
     Proved in ZFC by Tanner Clary, with AI assistance, by establishing
     $h_{\mathrm{Sh}_k(L)}(n) \le (2k - 1) n^{1 + 1/k}$ for every linear order $L$ and $k \ge 1$ via a
@@ -39,8 +37,8 @@ upstream_resolution:
   references: []
   formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000058
   detected:
-    commit: d0fda0934a9d758a213534fe0c14936c4386f777
-    date: 2026-11-30
+    commit: 2ece089890530525e884784c41edb16a08e065e4
+    date: 2026-12-01
 lean:
   module: FormalConjectures.ErdosProblems.«111»
   decl: Erdos111.erdos_111.variants.erdos_conjecture
@@ -65,5 +63,5 @@ lean:
         after deleting at most $h_G(n)$ edges." -/
         noncomputable def hG {V : Type*} (G : SimpleGraph V) (n : ℕ) : ℕ :=
           sSup {k : ℕ | ∃ S : Set V, S.ncard = n ∧ bipartiteDistance (G.induce S) = k}
-      url: https://github.com/google-deepmind/formal-conjectures/blob/d0fda0934a9d758a213534fe0c14936c4386f777/FormalConjectures/ErdosProblems/111.lean#L63
+      url: https://github.com/google-deepmind/formal-conjectures/blob/2ece089890530525e884784c41edb16a08e065e4/FormalConjectures/ErdosProblems/111.lean#L63
 added: 2026-11-17

@@ -10,6 +10,9 @@ statement: |-
   This conjecture is false: for every integer $N \ge 13$ (both even and odd),
   every complete strict preference profile on $N$ agents admits a $(\lceil N/2\rceil - 1)$-stable
   matching, so $K(N) = \lceil N/2\rceil - 1 < \lceil N/2\rceil$.
+  Independently, for every integer $m \ge 3$, every complete strict preference profile on
+  $N = 2m + 1$ agents admits an $m$-stable matching, so
+  $K(2m + 1) \le m < m + 1 = \lceil (2m + 1) / 2 \rceil$.
 ams:
   - 5
   - 68
@@ -22,23 +25,24 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: d0fda0934a9d758a213534fe0c14936c4386f777
+  commit: 2ece089890530525e884784c41edb16a08e065e4
   path: FormalConjectures/Paper/ApproximatelyStableMatching.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/d0fda0934a9d758a213534fe0c14936c4386f777/FormalConjectures/Paper/ApproximatelyStableMatching.lean#L46
+  url: https://github.com/google-deepmind/formal-conjectures/blob/2ece089890530525e884784c41edb16a08e065e4/FormalConjectures/Paper/ApproximatelyStableMatching.lean#L51
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
-  outcome: disproved
-  summary: "Disproved: for every integer N ≥ 13, every complete strict preference profile on N agents admits a (⌈N/2⌉−1)-stable matching, so K(N) < ⌈N/2⌉ rather than equaling it; a Lean proof is linked."
   note: |-
     This conjecture is false: for every integer $N \ge 13$ (both even and odd),
     every complete strict preference profile on $N$ agents admits a $(\lceil N/2\rceil - 1)$-stable
     matching, so $K(N) = \lceil N/2\rceil - 1 < \lceil N/2\rceil$.
+    Independently, for every integer $m \ge 3$, every complete strict preference profile on
+    $N = 2m + 1$ agents admits an $m$-stable matching, so
+    $K(2m + 1) \le m < m + 1 = \lceil (2m + 1) / 2 \rceil$.
   references: []
   formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000033&version=1
   detected:
-    commit: d0fda0934a9d758a213534fe0c14936c4386f777
-    date: 2026-11-30
+    commit: 2ece089890530525e884784c41edb16a08e065e4
+    date: 2026-12-01
 lean:
   module: FormalConjectures.Paper.ApproximatelyStableMatching
   decl: FanelliMoscardelli.stability_threshold_tight
