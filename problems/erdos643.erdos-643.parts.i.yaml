@@ -1,6 +1,6 @@
 schema: 1
 id: erdos643.erdos-643.parts.i
-title: Erdős Problem 643
+title: Erdős Problem 643 (i)
 field: mathematics
 tier: proof
 statement: |-
@@ -15,7 +15,6 @@ ams:
   - 5
 tags:
   - erdos-problems
-  - answer-required
 references:
   - label: erdosproblems.com/643
     url: https://www.erdosproblems.com/643
@@ -30,11 +29,18 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 9870f42b191eef34b172f7f9da2e9c5ac23e771a
+  commit: 8f228f29e9b56002251133eb417e1e2019265d63
   path: FormalConjectures/ErdosProblems/643.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/9870f42b191eef34b172f7f9da2e9c5ac23e771a/FormalConjectures/ErdosProblems/643.lean#L62
+  url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/ErdosProblems/643.lean#L70
   licence: Apache-2.0
-upstream_status: open
+upstream_status: solved
+upstream_resolution:
+  note: formal-conjectures marks this `category research solved` and links a formal proof; its docstring adds nothing more.
+  references: []
+  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000039&version=1
+  detected:
+    commit: 8f228f29e9b56002251133eb417e1e2019265d63
+    date: 2026-12-04
 lean:
   module: FormalConjectures.ErdosProblems.«643»
   decl: Erdos643.erdos_643.parts.i
@@ -55,9 +61,16 @@ lean:
         It is one more than the maximum size of an avoiding family. -/
         noncomputable def forcingThreshold (n t : ℕ) : ℕ :=
           Hypergraph.extremalNumber n t (fun H ↦ ¬ H.HasRepeatedDisjointUnion) + 1
-      url: https://github.com/google-deepmind/formal-conjectures/blob/9870f42b191eef34b172f7f9da2e9c5ac23e771a/FormalConjectures/ErdosProblems/643.lean#L45
+      url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/ErdosProblems/643.lean#L45
     - name: Erdos643.erdos_643.parts.i.answer
       kind: def
-      text: "def erdos_643.parts.i.answer : ℕ → ℕ → ℝ := sorry"
-      url: https://github.com/google-deepmind/formal-conjectures/blob/9870f42b191eef34b172f7f9da2e9c5ac23e771a/FormalConjectures/ErdosProblems/643.lean#L50
+      text: |-
+        /-- Closed-form asymptotic answer for `erdos_643.parts.i`:
+        $n$ for $t = 1$, $\frac{1}{2} n^{3/2}$ for $t = 2$, and $\binom{n}{t - 1}$ for $t \ge 3$. -/
+        noncomputable def erdos_643.parts.i.answer (t n : ℕ) : ℝ :=
+          match t with
+          | 1 => (n : ℝ)
+          | 2 => (1 / 2 : ℝ) * (n : ℝ) ^ (3 / 2 : ℝ)
+          | _ => (n.choose (t - 1) : ℝ)
+      url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/ErdosProblems/643.lean#L50
 added: 2026-10-18

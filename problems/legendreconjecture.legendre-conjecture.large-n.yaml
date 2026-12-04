@@ -1,0 +1,42 @@
+schema: 1
+id: legendreconjecture.legendre-conjecture.large-n
+title: Legendre's conjecture (large_n)
+field: mathematics
+tier: proof
+statement: |-
+  Legendre's conjecture holds for all sufficiently large $n$: there is at least one prime between
+  $n^2$ and $(n + 1)^2$.
+
+  Ferreira claimed this in arXiv:2307.08725v4, but Proposition 2.18 fails at $\lambda = 1/2$, so
+  the asymptotic statement remains open.
+ams:
+  - 11
+tags:
+  - wikipedia
+references:
+  - label: Landau Problems Wikipedia Page
+    url: https://en.wikipedia.org/wiki/Landau%27s_problems#Twin_prime_conjecture
+  - label: Legendre Conjecture Wikipedia Page
+    url: https://en.wikipedia.org/wiki/Legendre%27s_conjecture
+  - label: Luan Alberto Ferreira, *Real exponential sums over primes and prime gaps*
+    url: https://arxiv.org/abs/2307.08725
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: 8f228f29e9b56002251133eb417e1e2019265d63
+  path: FormalConjectures/Wikipedia/LegendreConjecture.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/Wikipedia/LegendreConjecture.lean#L65
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Wikipedia.LegendreConjecture
+  decl: LegendreConjecture.legendre_conjecture.large_n
+  statement: |-
+    theorem legendre_conjecture.large_n :
+        ∀ᶠ n in atTop, ∃ p ∈ Set.Ioo (n ^ 2) ((n + 1) ^ 2), Nat.Prime p
+  context:
+    - open LegendreConjecture
+    - open LegendreConjecture.legendre_conjecture
+    - open Filter
+  definitions: []
+added: 2026-12-04

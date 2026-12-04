@@ -10,7 +10,8 @@ statement: |-
   $n$ with $|f(n)/\log n - \alpha| < \epsilon$ has natural density $1$? Erdős, Granville,
   Pomerance and Spiro [EGPS90] proved that, conditional on a form of the Elliott–Halberstam
   conjecture, $f(n)$ has normal order $\alpha \log n$ for some constant $\alpha > 0$, so that the
-  answer is yes under this hypothesis.
+  answer is yes under this hypothesis. The answer is yes unconditionally [Pl26], with
+  $1 / \log 3 \leq \alpha \leq 1 / \log 2$.
 ams:
   - 11
 tags:
@@ -26,14 +27,31 @@ references:
     url: https://arxiv.org/abs/0904.0473
   - label: doi:10.1007/s00039-010-0089-0
     url: https://doi.org/10.1007/s00039-010-0089-0
+  - label: plasma-ai/erdos-408
+    url: https://github.com/plasma-ai/erdos-408
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 9870f42b191eef34b172f7f9da2e9c5ac23e771a
+  commit: 8f228f29e9b56002251133eb417e1e2019265d63
   path: FormalConjectures/ErdosProblems/408.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/9870f42b191eef34b172f7f9da2e9c5ac23e771a/FormalConjectures/ErdosProblems/408.lean#L134
+  url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/ErdosProblems/408.lean#L140
   licence: Apache-2.0
-upstream_status: open
+upstream_status: solved
+upstream_resolution:
+  outcome: answered
+  summary: Answered yes unconditionally by Plasma AI (2026), giving the constant in the range 1/log 3 to 1/log 2. A Lean proof is linked.
+  note: |-
+    The answer is yes unconditionally [Pl26], with
+    $1 / \log 3 \leq \alpha \leq 1 / \log 2$.
+  references: []
+  citations:
+    - key: Pl26
+      text: Plasma AI, *The normal order of iterated totient heights*. plasma-ai/erdos-408 (2026)
+      url: https://github.com/plasma-ai/erdos-408
+  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-19-000009
+  detected:
+    commit: 8f228f29e9b56002251133eb417e1e2019265d63
+    date: 2026-12-04
 lean:
   module: FormalConjectures.ErdosProblems.«408»
   decl: Erdos408.erdos_408.parts.ii
@@ -59,5 +77,5 @@ lean:
         -/
         noncomputable def f (n : ℕ) : ℕ :=
           sInf {k : ℕ | 1 ≤ k ∧ Nat.totient^[k] n = 1}
-      url: https://github.com/google-deepmind/formal-conjectures/blob/9870f42b191eef34b172f7f9da2e9c5ac23e771a/FormalConjectures/ErdosProblems/408.lean#L50
+      url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/ErdosProblems/408.lean#L52
 added: 2026-10-18
