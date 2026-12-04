@@ -1,6 +1,6 @@
 schema: 1
 id: bloch.landauconstant-exact-value
-title: Bloch and Landau constants (landauConstant_exact_value)
+title: Bloch and Landau constants
 field: mathematics
 tier: proof
 statement: |-
@@ -21,12 +21,16 @@ references:
     url: https://www.cambridge.org/core/journals/canadian-mathematical-bulletin/article/improved-bloch-and-landau-constants-for-meromorphic-functions/FD465D1F2CEF7E8C62AFF16C3E89B7B4
   - label: "\"Bloch's constant is computable.\""
     url: https://jucs.org/jucs_14_6/blochs_constant_is_computable/jucs_14_06_0896_0907_rettinger.pdf
+  - label: arXiv:2608.17660
+    url: https://arxiv.org/abs/2608.17660
+  - label: arXiv:2610.16808
+    url: https://arxiv.org/abs/2610.16808
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 9870f42b191eef34b172f7f9da2e9c5ac23e771a
+  commit: 8f228f29e9b56002251133eb417e1e2019265d63
   path: FormalConjectures/Wikipedia/Bloch.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/9870f42b191eef34b172f7f9da2e9c5ac23e771a/FormalConjectures/Wikipedia/Bloch.lean#L207
+  url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/Wikipedia/Bloch.lean#L227
   licence: Apache-2.0
 upstream_status: open
 lean:
@@ -49,5 +53,5 @@ lean:
         noncomputable def landauConstant : ℝ :=
           sSup {B : ℝ | ∀ f : ℂ → ℂ, DifferentiableOn ℂ f (ball 0 1) → deriv f 0 = 1 →
             ∃ x, ball x B ⊆ f '' (ball 0 1)}
-      url: https://github.com/google-deepmind/formal-conjectures/blob/9870f42b191eef34b172f7f9da2e9c5ac23e771a/FormalConjectures/Wikipedia/Bloch.lean#L185
+      url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/Wikipedia/Bloch.lean#L205
 added: 2026-10-18

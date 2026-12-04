@@ -20,17 +20,19 @@ tags:
 references:
   - label: erdosproblems.com/111
     url: https://www.erdosproblems.com/111
+  - label: plasma-ai/erdos-111
+    url: https://github.com/plasma-ai/erdos-111
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 9870f42b191eef34b172f7f9da2e9c5ac23e771a
+  commit: 8f228f29e9b56002251133eb417e1e2019265d63
   path: FormalConjectures/ErdosProblems/111.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/9870f42b191eef34b172f7f9da2e9c5ac23e771a/FormalConjectures/ErdosProblems/111.lean#L135
+  url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/ErdosProblems/111.lean#L142
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
   outcome: proved
-  summary: Proved in ZFC by Tanner Clary with AI assistance, via a weighted inductive 2-coloring bound on shift graphs and a chromatic-ℵ₁ tree-of-colorings embedding; a Lean proof is linked.
+  summary: Proved in ZFC by Tanner Clary, with AI assistance, via a weighted inductive 2-coloring bound and a chromatic-ℵ₁ tree-of-colorings graph that embeds into Sh_k(L̃); a Lean proof is linked.
   note: |-
     Proved in ZFC by Tanner Clary, with AI assistance, by establishing
     $h_{\mathrm{Sh}_k(L)}(n) \le (2k - 1) n^{1 + 1/k}$ for every linear order $L$ and $k \ge 1$ via a
@@ -39,8 +41,8 @@ upstream_resolution:
   references: []
   formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000058
   detected:
-    commit: 9870f42b191eef34b172f7f9da2e9c5ac23e771a
-    date: 2026-12-02
+    commit: 8f228f29e9b56002251133eb417e1e2019265d63
+    date: 2026-12-04
 lean:
   module: FormalConjectures.ErdosProblems.«111»
   decl: Erdos111.erdos_111.variants.erdos_conjecture
@@ -65,5 +67,5 @@ lean:
         after deleting at most $h_G(n)$ edges." -/
         noncomputable def hG {V : Type*} (G : SimpleGraph V) (n : ℕ) : ℕ :=
           sSup {k : ℕ | ∃ S : Set V, S.ncard = n ∧ bipartiteDistance (G.induce S) = k}
-      url: https://github.com/google-deepmind/formal-conjectures/blob/9870f42b191eef34b172f7f9da2e9c5ac23e771a/FormalConjectures/ErdosProblems/111.lean#L63
+      url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/ErdosProblems/111.lean#L65
 added: 2026-11-17
