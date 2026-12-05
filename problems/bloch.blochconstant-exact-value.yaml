@@ -29,14 +29,14 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 8f228f29e9b56002251133eb417e1e2019265d63
+  commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
   path: FormalConjectures/Wikipedia/Bloch.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/Wikipedia/Bloch.lean#L170
+  url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/Wikipedia/Bloch.lean#L170
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
   outcome: disproved
-  summary: "Disproved: Zhang (arXiv:2610.16808, 2026, Corollary 1.2) shows the Bloch constant is strictly smaller than the value Ahlfors and Grunsky (1937) conjectured was exact."
+  summary: Zhang [Zh2026, Corollary 1.2] disproved the Ahlfors–Grunsky conjecture that their upper bound is the exact value of the Bloch constant, showing the true constant is strictly smaller.
   note: |-
     Ahlfors and Grunsky conjectured in [AG37] that this upper bound is the precise value of the
     Bloch constant. Zhang disproved this conjecture in [Zh2026] (Corollary 1.2), showing that the
@@ -49,8 +49,8 @@ upstream_resolution:
       text: Zhang, T., *The Bloch constant is strictly smaller than the Ahlfors–Grunsky value*, arXiv:2610.16808 (2026)
       url: https://arxiv.org/abs/2610.16808
   detected:
-    commit: 8f228f29e9b56002251133eb417e1e2019265d63
-    date: 2026-12-04
+    commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
+    date: 2026-12-05
 lean:
   module: FormalConjectures.Wikipedia.Bloch
   decl: Bloch.blochConstant_exact_value
@@ -72,5 +72,5 @@ lean:
         noncomputable def blochConstant : ℝ :=
           sSup {B : ℝ | ∀ f : ℂ → ℂ, DifferentiableOn ℂ f (ball 0 1) → deriv f 0 = 1 →
             ∃ S, IsOpen S ∧ S ⊆ ball 0 1 ∧ ∃ x, f '' S = ball x B ∧ InjOn f S}
-      url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/Wikipedia/Bloch.lean#L130
+      url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/Wikipedia/Bloch.lean#L130
 added: 2026-10-18

@@ -26,14 +26,14 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 8f228f29e9b56002251133eb417e1e2019265d63
+  commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
   path: FormalConjectures/ErdosProblems/111.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/ErdosProblems/111.lean#L89
+  url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/ErdosProblems/111.lean#L89
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
-  outcome: answered
-  summary: "Answered yes by Plasma AI (2026): if every finite subgraph on m vertices can be made bipartite by deleting at most Cm edges, the graph is countably colourable. A Lean proof is linked."
+  outcome: proved
+  summary: "Yes [Pl26]: if every finite subgraph on m vertices can be made bipartite by deleting at most Cm edges, then G is countably colourable, giving h_G(n)/n → ∞; a Lean proof is linked."
   note: |-
     The answer is yes [Pl26]: if every finite subgraph on $m$ vertices can be made bipartite by
     deleting at most $Cm$ edges, then $G$ is countably colourable.
@@ -44,8 +44,8 @@ upstream_resolution:
       url: https://github.com/plasma-ai/erdos-111
   formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-19-000007
   detected:
-    commit: 8f228f29e9b56002251133eb417e1e2019265d63
-    date: 2026-12-04
+    commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
+    date: 2026-12-05
 lean:
   module: FormalConjectures.ErdosProblems.«111»
   decl: Erdos111.erdos_111
@@ -67,5 +67,5 @@ lean:
         after deleting at most $h_G(n)$ edges." -/
         noncomputable def hG {V : Type*} (G : SimpleGraph V) (n : ℕ) : ℕ :=
           sSup {k : ℕ | ∃ S : Set V, S.ncard = n ∧ bipartiteDistance (G.induce S) = k}
-      url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/ErdosProblems/111.lean#L65
+      url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/ErdosProblems/111.lean#L65
 added: 2026-11-17

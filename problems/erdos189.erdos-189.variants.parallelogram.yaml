@@ -25,14 +25,14 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 8f228f29e9b56002251133eb417e1e2019265d63
+  commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
   path: FormalConjectures/ErdosProblems/189.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/ErdosProblems/189.lean#L87
+  url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/ErdosProblems/189.lean#L87
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
-  outcome: answered
-  summary: "Answered yes: every finite colouring of the plane has a colour class containing parallelogram vertices of every area, proved in Lean by avivorly (2026)."
+  outcome: proved
+  summary: "Yes, for parallelograms: every finite colouring of ℝ² has a colour class containing the vertices of a parallelogram of every area; proved in Lean by avivorly; a Lean proof is linked."
   note: |-
     For parallelograms the answer is yes: in every finite colouring of $\mathbb{R}^2$, some colour
     class contains the vertices of a parallelogram of every area. Kovač lists this question, due to
@@ -46,8 +46,8 @@ upstream_resolution:
       url: https://github.com/avivorly/erdos-189-parallelogram
   formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000140
   detected:
-    commit: 8f228f29e9b56002251133eb417e1e2019265d63
-    date: 2026-12-04
+    commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
+    date: 2026-12-05
 lean:
   module: FormalConjectures.ErdosProblems.«189»
   decl: Erdos189.erdos_189.variants.parallelogram
@@ -74,5 +74,5 @@ lean:
               IsCcwConvexPolygon ![a, b, c, d] ∧
               A a b c d = area ∧
               P a b c d
-      url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/ErdosProblems/189.lean#L32
+      url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/ErdosProblems/189.lean#L32
 added: 2026-10-18

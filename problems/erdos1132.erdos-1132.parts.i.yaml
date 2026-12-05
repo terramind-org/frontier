@@ -43,14 +43,14 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 8f228f29e9b56002251133eb417e1e2019265d63
+  commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
   path: FormalConjectures/ErdosProblems/1132.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/ErdosProblems/1132.lean#L95
+  url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/ErdosProblems/1132.lean#L95
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
-  outcome: answered
-  summary: "Answered yes, even with C = 0, by Pettry (2026): the stated unboundedness holds on a comeager subset of (-1,1) for every tail. A Lean proof is linked."
+  outcome: proved
+  summary: "Yes, even with C=0 [Pe26]: for every such sequence, L_n(x) − (2/π)log n is unbounded above along every tail, for x in a comeager subset of (−1,1); a Lean proof is linked."
   note: |-
     The answer is yes, even with $C = 0$ [Pe26]: for every such sequence,
     $L_n(x)-\frac{2}{\pi}\log n$ is unbounded above along every tail for all $x$ in a comeager
@@ -62,8 +62,8 @@ upstream_resolution:
       url: https://github.com/plasma-ai/erdos-1132
   formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000010
   detected:
-    commit: 8f228f29e9b56002251133eb417e1e2019265d63
-    date: 2026-12-04
+    commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
+    date: 2026-12-05
 lean:
   module: FormalConjectures.ErdosProblems.«1132»
   decl: Erdos1132.erdos_1132.parts.i
@@ -85,5 +85,5 @@ lean:
         `x 0, …, x (n - 1)`. The nodes `x 0, x 1, …` play the role of $x_1, x_2, \ldots$. -/
         noncomputable def lebesgueFunction (n : ℕ) (x : ℕ → ℝ) (t : ℝ) : ℝ :=
           ∑ k ∈ Finset.range n, |lagrangeBasis n x k t|
-      url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/ErdosProblems/1132.lean#L54
+      url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/ErdosProblems/1132.lean#L54
 added: 2026-11-17

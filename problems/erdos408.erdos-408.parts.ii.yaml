@@ -32,14 +32,14 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 8f228f29e9b56002251133eb417e1e2019265d63
+  commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
   path: FormalConjectures/ErdosProblems/408.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/ErdosProblems/408.lean#L140
+  url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/ErdosProblems/408.lean#L140
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
-  outcome: answered
-  summary: Answered yes unconditionally by Plasma AI (2026), giving the constant in the range 1/log 3 to 1/log 2. A Lean proof is linked.
+  outcome: proved
+  summary: "Yes, unconditionally [Pl26]: f(n)/log n is almost always a constant α, with 1/log 3 ≤ α ≤ 1/log 2; a Lean proof is linked."
   note: |-
     The answer is yes unconditionally [Pl26], with
     $1 / \log 3 \leq \alpha \leq 1 / \log 2$.
@@ -50,8 +50,8 @@ upstream_resolution:
       url: https://github.com/plasma-ai/erdos-408
   formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-19-000009
   detected:
-    commit: 8f228f29e9b56002251133eb417e1e2019265d63
-    date: 2026-12-04
+    commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
+    date: 2026-12-05
 lean:
   module: FormalConjectures.ErdosProblems.«408»
   decl: Erdos408.erdos_408.parts.ii
@@ -77,5 +77,5 @@ lean:
         -/
         noncomputable def f (n : ℕ) : ℕ :=
           sInf {k : ℕ | 1 ≤ k ∧ Nat.totient^[k] n = 1}
-      url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/ErdosProblems/408.lean#L52
+      url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/ErdosProblems/408.lean#L52
 added: 2026-10-18

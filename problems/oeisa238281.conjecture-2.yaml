@@ -24,19 +24,19 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 8f228f29e9b56002251133eb417e1e2019265d63
+  commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
   path: FormalConjectures/OEIS/238281.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/OEIS/238281.lean#L77
+  url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/OEIS/238281.lean#L77
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
   outcome: disproved
-  summary: "Disproved: for n = 14 and n = 286, no qualifying k exists."
+  summary: "False: for n=14, and separately for n=286, no k<n with 2k+1 prime makes the two adjacent prime-count intervals equal, as the conjecture requires."
   note: This is false. For $n = 14$ no such $k$ exists. For $n = 286$ no such $k$ exists either.
   references: []
   detected:
-    commit: 8f228f29e9b56002251133eb417e1e2019265d63
-    date: 2026-12-04
+    commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
+    date: 2026-12-05
 lean:
   module: FormalConjectures.OEIS.«238281»
   decl: OeisA238281.conjecture_2
