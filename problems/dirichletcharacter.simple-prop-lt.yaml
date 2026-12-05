@@ -26,9 +26,9 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 8f228f29e9b56002251133eb417e1e2019265d63
+  commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
   path: FormalConjectures/Paper/RiemannZetaZeros.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/Paper/RiemannZetaZeros.lean#L207
+  url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/Paper/RiemannZetaZeros.lean#L207
   licence: Apache-2.0
 upstream_status: open
 lean:
@@ -51,7 +51,7 @@ lean:
         multiplicity. -/
         noncomputable def N (f : ℂ → ℂ) (T₁ T₂ : ℝ) : ℕ :=
           Complex.zeroCountOn f (nontrivialZeros f T₁ T₂)
-      url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/Paper/RiemannZetaZeros.lean#L57
+      url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/Paper/RiemannZetaZeros.lean#L57
     - name: ZetaZeros.Ns
       kind: def
       text: |-
@@ -59,12 +59,12 @@ lean:
         `(T₁, T₂]`. -/
         noncomputable def Ns (f : ℂ → ℂ) (T₁ T₂ : ℝ) : ℕ :=
           {s ∈ nontrivialZeros f T₁ T₂ | s.re = 1 / 2 ∧ analyticOrderAt f s = 1}.ncard
-      url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/Paper/RiemannZetaZeros.lean#L66
+      url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/Paper/RiemannZetaZeros.lean#L66
     - name: ZetaZeros.montgomeryTaylorConst
       kind: def
       text: |-
         /-- The Montgomery–Taylor constant `c_MT = √2 tan(1/√2) / (1 + tan(1/√2)/√2)`, so that
         `c_MT⁻¹ = 1/2 + cot(1/√2)/√2 = 1.3274…`. -/
         noncomputable def montgomeryTaylorConst : ℝ := √2 * (1 / √2).tan / (1 + (1 / √2).tan / √2)
-      url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/Paper/RiemannZetaZeros.lean#L71
+      url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/Paper/RiemannZetaZeros.lean#L71
 added: 2026-10-18

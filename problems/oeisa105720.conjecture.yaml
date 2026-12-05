@@ -24,14 +24,14 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 8f228f29e9b56002251133eb417e1e2019265d63
+  commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
   path: FormalConjectures/OEIS/105720.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/OEIS/105720.lean#L114
+  url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/OEIS/105720.lean#L114
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
   outcome: disproved
-  summary: "Disproved: a(111008771) = 622112686² is a further square beyond the known ones, verified independently by two sum computations and an endpoint-prime check."
+  summary: a(111008771)=387024194082134596=622112686² is a fourth square term beyond the three originally known, the only further one for n<3×10^8; verified by two independent sum computations and an independent SymPy check of the prime endpoints, with a Lean reduction [a105720-counterexample].
   note: |-
     Disproved: for $n = 111008771$, with $p_n = 2274652151$ and $p_{2n} = 4711447171$,
     $a(n) = 387024194082134596 = 622112686^2$. This is the only further square for $0 < n < 3 \cdot 10^8$.
@@ -42,8 +42,8 @@ upstream_resolution:
     - label: a105720-counterexample
       url: https://github.com/David-glitc/a105720-counterexample
   detected:
-    commit: 8f228f29e9b56002251133eb417e1e2019265d63
-    date: 2026-12-04
+    commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
+    date: 2026-12-05
 lean:
   module: FormalConjectures.OEIS.«105720»
   decl: OeisA105720.conjecture
@@ -65,5 +65,5 @@ lean:
         noncomputable def a (n : ℕ) : ℕ :=
           if n = 0 then 0
           else ∑ i ∈ Ico (n - 1) (2 * n), Nat.nth Nat.Prime i
-      url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/OEIS/105720.lean#L35
+      url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/OEIS/105720.lean#L35
 added: 2026-10-18

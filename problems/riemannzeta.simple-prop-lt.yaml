@@ -37,14 +37,14 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 8f228f29e9b56002251133eb417e1e2019265d63
+  commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
   path: FormalConjectures/Paper/RiemannZetaZeros.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/Paper/RiemannZetaZeros.lean#L130
+  url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/Paper/RiemannZetaZeros.lean#L130
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
-  outcome: proved
-  summary: "Proved unconditionally: the proportion of simple zeros of ζ on the critical line in (T,2T] exceeds the Montgomery–Taylor bound, via Lince's three-point estimate; distinct from Bui and Heath-Brown's RH-conditional bound. A Lean proof is linked."
+  outcome: answered
+  summary: An unconditional lower bound (149000000H−99200)/148800133 on the proportion of simple zeros of ζ on (T,2T] is established via Lince's three-point estimate; a Lean proof is linked.
   note: |-
     The proportion of simple zeros of `ζ` on the critical line exceeds the Montgomery–Taylor
     bound $H = 2 - c_{\mathrm{MT}}^{-1}$ by a fixed positive amount.
@@ -66,8 +66,8 @@ upstream_resolution:
       url: https://arxiv.org/abs/1302.5018
   formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-08-25-000005
   detected:
-    commit: 8f228f29e9b56002251133eb417e1e2019265d63
-    date: 2026-12-04
+    commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
+    date: 2026-12-05
 lean:
   module: FormalConjectures.Paper.RiemannZetaZeros
   decl: riemannZeta.simple_prop_lt
@@ -87,7 +87,7 @@ lean:
         multiplicity. -/
         noncomputable def N (f : ℂ → ℂ) (T₁ T₂ : ℝ) : ℕ :=
           Complex.zeroCountOn f (nontrivialZeros f T₁ T₂)
-      url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/Paper/RiemannZetaZeros.lean#L57
+      url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/Paper/RiemannZetaZeros.lean#L57
     - name: ZetaZeros.Ns
       kind: def
       text: |-
@@ -95,12 +95,12 @@ lean:
         `(T₁, T₂]`. -/
         noncomputable def Ns (f : ℂ → ℂ) (T₁ T₂ : ℝ) : ℕ :=
           {s ∈ nontrivialZeros f T₁ T₂ | s.re = 1 / 2 ∧ analyticOrderAt f s = 1}.ncard
-      url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/Paper/RiemannZetaZeros.lean#L66
+      url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/Paper/RiemannZetaZeros.lean#L66
     - name: ZetaZeros.montgomeryTaylorConst
       kind: def
       text: |-
         /-- The Montgomery–Taylor constant `c_MT = √2 tan(1/√2) / (1 + tan(1/√2)/√2)`, so that
         `c_MT⁻¹ = 1/2 + cot(1/√2)/√2 = 1.3274…`. -/
         noncomputable def montgomeryTaylorConst : ℝ := √2 * (1 / √2).tan / (1 + (1 / √2).tan / √2)
-      url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/Paper/RiemannZetaZeros.lean#L71
+      url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/Paper/RiemannZetaZeros.lean#L71
 added: 2026-10-18

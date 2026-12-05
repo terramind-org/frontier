@@ -28,14 +28,14 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 8f228f29e9b56002251133eb417e1e2019265d63
+  commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
   path: FormalConjectures/ErdosProblems/643.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/ErdosProblems/643.lean#L85
+  url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/ErdosProblems/643.lean#L85
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
-  outcome: answered
-  summary: Answered yes for every fixed t ≥ 3 by Liu (2026, Theorem 1, Lean-formalized), with an upper bound for t ≥ 3 also given by Zhang (2026).
+  outcome: proved
+  summary: Yes, for every fixed t≥3 [YL26, Theorem 1], who also formalizes it in Lean; for t=3, Liu [YL26] and Zhang [Zh26, Theorem 1.4] further bound the extremal family size above by C(n,2); a Lean proof is linked.
   note: |-
     Is it true that $f(n;t)=(1+o(1))\binom{n}{t-1}$ for $t\geq 3$?
 
@@ -53,8 +53,8 @@ upstream_resolution:
       url: https://arxiv.org/abs/2610.34038
   formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-23-000012&version=1
   detected:
-    commit: 8f228f29e9b56002251133eb417e1e2019265d63
-    date: 2026-12-04
+    commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
+    date: 2026-12-05
 lean:
   module: FormalConjectures.ErdosProblems.«643»
   decl: Erdos643.erdos_643.parts.ii
@@ -76,5 +76,5 @@ lean:
         It is one more than the maximum size of an avoiding family. -/
         noncomputable def forcingThreshold (n t : ℕ) : ℕ :=
           Hypergraph.extremalNumber n t (fun H ↦ ¬ H.HasRepeatedDisjointUnion) + 1
-      url: https://github.com/google-deepmind/formal-conjectures/blob/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/ErdosProblems/643.lean#L45
+      url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/ErdosProblems/643.lean#L45
 added: 2026-10-18
