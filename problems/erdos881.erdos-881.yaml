@@ -9,6 +9,9 @@ statement: |-
 
   Must there exist an infinite `B ⊂ A` such that `A \ B`
   is an additive basis of order `k + 1`?
+
+  The answer is no: there is a minimal basis `A` of order `17` such that `A \ B` is not a basis of
+  order `18` for any infinite `B ⊂ A`.
 ams:
   - 5
   - 11
@@ -20,17 +23,28 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc
+  commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
   path: FormalConjectures/ErdosProblems/881.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc/FormalConjectures/ErdosProblems/881.lean#L53
+  url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/ErdosProblems/881.lean#L58
   licence: Apache-2.0
-upstream_status: open
+upstream_status: solved
+upstream_resolution:
+  outcome: disproved
+  summary: "No: there is a minimal additive basis A of order 17 such that A\\B is not a basis of order 18 for any infinite B⊂A; a Lean proof is linked."
+  note: |-
+    The answer is no: there is a minimal basis `A` of order `17` such that `A \ B` is not a basis of
+    order `18` for any infinite `B ⊂ A`.
+  references: []
+  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000121&version=1
+  detected:
+    commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
+    date: 2026-12-05
 lean:
   module: FormalConjectures.ErdosProblems.«881»
   decl: Erdos881.erdos_881
   statement: |-
     theorem erdos_881 :
-        ∀ (k : ℕ) (A : Set ℕ),
+        ¬ ∀ (k : ℕ) (A : Set ℕ),
           IsMinimalAsymptoticAddBasisOfOrder k A →
             ∃ (B : Set ℕ), B ⊆ A ∧ B.Infinite ∧
               (A \ B).IsAsymptoticAddBasisOfOrder (k + 1)
@@ -53,5 +67,5 @@ lean:
         def IsMinimalAsymptoticAddBasisOfOrder (k : ℕ) (A : Set ℕ) : Prop :=
           A.IsAsymptoticAddBasisOfOrder k ∧
             ∀ ⦃B : Set ℕ⦄, B ⊆ A → B.Infinite → ¬ (A \ B).IsAsymptoticAddBasisOfOrder k
-      url: https://github.com/google-deepmind/formal-conjectures/blob/7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc/FormalConjectures/ErdosProblems/881.lean#L32
+      url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/ErdosProblems/881.lean#L32
 added: 2026-10-18

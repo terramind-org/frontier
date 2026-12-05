@@ -13,7 +13,8 @@ statement: |-
   $F(+\infty) = 1$) such that, for every continuity point $c$ of $F$, the set
   $\{n : f(n)/\log n \leq c\}$ has natural density $F(c)$. For $n \leq 1$ the quotient is $0$ in
   Lean, which does not affect densities. Erdős, Granville, Pomerance and Spiro [EGPS90] proved
-  that the answer is yes, conditional on a form of the Elliott–Halberstam conjecture.
+  that the answer is yes, conditional on a form of the Elliott–Halberstam conjecture. The answer
+  is yes unconditionally [Pl26]: $F$ is the point mass at the constant of `erdos_408.parts.ii`.
 ams:
   - 11
 tags:
@@ -29,14 +30,31 @@ references:
     url: https://arxiv.org/abs/0904.0473
   - label: doi:10.1007/s00039-010-0089-0
     url: https://doi.org/10.1007/s00039-010-0089-0
+  - label: plasma-ai/erdos-408
+    url: https://github.com/plasma-ai/erdos-408
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc
+  commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
   path: FormalConjectures/ErdosProblems/408.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc/FormalConjectures/ErdosProblems/408.lean#L118
+  url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/ErdosProblems/408.lean#L122
   licence: Apache-2.0
-upstream_status: open
+upstream_status: solved
+upstream_resolution:
+  outcome: proved
+  summary: "Yes, unconditionally [Pl26]: f(n)/log n has a distribution function F, the point mass at the constant from part (ii); a Lean proof is linked."
+  note: |-
+    The answer
+    is yes unconditionally [Pl26]: $F$ is the point mass at the constant of `erdos_408.parts.ii`.
+  references: []
+  citations:
+    - key: Pl26
+      text: Plasma AI, *The normal order of iterated totient heights*. plasma-ai/erdos-408 (2026)
+      url: https://github.com/plasma-ai/erdos-408
+  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-19-000009
+  detected:
+    commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
+    date: 2026-12-05
 lean:
   module: FormalConjectures.ErdosProblems.«408»
   decl: Erdos408.erdos_408.parts.i
@@ -63,5 +81,5 @@ lean:
         -/
         noncomputable def f (n : ℕ) : ℕ :=
           sInf {k : ℕ | 1 ≤ k ∧ Nat.totient^[k] n = 1}
-      url: https://github.com/google-deepmind/formal-conjectures/blob/7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc/FormalConjectures/ErdosProblems/408.lean#L50
+      url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/ErdosProblems/408.lean#L52
 added: 2026-10-18

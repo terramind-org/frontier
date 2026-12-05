@@ -11,6 +11,9 @@ statement: |-
   Formally: for every graph $G$ (on a type $V$) with chromatic cardinal $\aleph_1$, the ratio
   $h_G(n)/n$ tends to infinity: for every constant $C$, all sufficiently large $n$ satisfy
   $h_G(n) > C \cdot n$.
+
+  The answer is yes [Pl26]: if every finite subgraph on $m$ vertices can be made bipartite by
+  deleting at most $Cm$ edges, then $G$ is countably colourable.
 ams:
   - 5
 tags:
@@ -18,14 +21,31 @@ tags:
 references:
   - label: erdosproblems.com/111
     url: https://www.erdosproblems.com/111
+  - label: plasma-ai/erdos-111
+    url: https://github.com/plasma-ai/erdos-111
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc
+  commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
   path: FormalConjectures/ErdosProblems/111.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc/FormalConjectures/ErdosProblems/111.lean#L83
+  url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/ErdosProblems/111.lean#L89
   licence: Apache-2.0
-upstream_status: open
+upstream_status: solved
+upstream_resolution:
+  outcome: proved
+  summary: "Yes [Pl26]: if every finite subgraph on m vertices can be made bipartite by deleting at most Cm edges, then G is countably colourable, giving h_G(n)/n → ∞; a Lean proof is linked."
+  note: |-
+    The answer is yes [Pl26]: if every finite subgraph on $m$ vertices can be made bipartite by
+    deleting at most $Cm$ edges, then $G$ is countably colourable.
+  references: []
+  citations:
+    - key: Pl26
+      text: Plasma AI, Lean proof that $h_G(n)/n \to \infty$ for every graph that is not countably colourable. plasma-ai/erdos-111 (2026)
+      url: https://github.com/plasma-ai/erdos-111
+  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-19-000007
+  detected:
+    commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
+    date: 2026-12-05
 lean:
   module: FormalConjectures.ErdosProblems.«111»
   decl: Erdos111.erdos_111
@@ -47,5 +67,5 @@ lean:
         after deleting at most $h_G(n)$ edges." -/
         noncomputable def hG {V : Type*} (G : SimpleGraph V) (n : ℕ) : ℕ :=
           sSup {k : ℕ | ∃ S : Set V, S.ncard = n ∧ bipartiteDistance (G.induce S) = k}
-      url: https://github.com/google-deepmind/formal-conjectures/blob/7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc/FormalConjectures/ErdosProblems/111.lean#L63
+      url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/ErdosProblems/111.lean#L65
 added: 2026-11-17

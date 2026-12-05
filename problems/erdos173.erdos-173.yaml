@@ -9,6 +9,9 @@ statement: |-
 
   The colouring is arbitrary. No measurability is assumed. `≅` compares vertices with the same
   label, so the conclusion allows a relabelling `σ`.
+
+  This is true [Pl26]: every non-equilateral triangle has a monochromatic congruent copy, and
+  at most one equilateral triangle can be missed.
 ams:
   - 5
   - 51
@@ -17,14 +20,31 @@ tags:
 references:
   - label: erdosproblems.com/173
     url: https://www.erdosproblems.com/173
+  - label: plasma-ai/erdos-173
+    url: https://github.com/plasma-ai/erdos-173
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc
+  commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
   path: FormalConjectures/ErdosProblems/173.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc/FormalConjectures/ErdosProblems/173.lean#L52
+  url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/ErdosProblems/173.lean#L58
   licence: Apache-2.0
-upstream_status: open
+upstream_status: solved
+upstream_resolution:
+  outcome: proved
+  summary: "True [Pl26]: in any 2-colouring of ℝ², every non-equilateral triangle has a monochromatic congruent copy, and at most one equilateral triangle (up to congruence) can be missed; a Lean proof is linked."
+  note: |-
+    This is true [Pl26]: every non-equilateral triangle has a monochromatic congruent copy, and
+    at most one equilateral triangle can be missed.
+  references: []
+  citations:
+    - key: Pl26
+      text: Plasma AI, *Every two-coloring of the plane misses at most one triangle, which is equilateral*. plasma-ai/erdos-173 (2026)
+      url: https://github.com/plasma-ai/erdos-173
+  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-19-000008
+  detected:
+    commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
+    date: 2026-12-05
 lean:
   module: FormalConjectures.ErdosProblems.«173»
   decl: Erdos173.erdos_173
@@ -47,5 +67,5 @@ lean:
         -/
         def HasMonochromaticCopy (c : ℝ² → Fin 2) (T : Triangle ℝ ℝ²) : Prop :=
           ∃ T' : Triangle ℝ ℝ², (T'.points ≅ T.points) ∧ ∃ i, ∀ j, c (T'.points j) = i
-      url: https://github.com/google-deepmind/formal-conjectures/blob/7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc/FormalConjectures/ErdosProblems/173.lean#L36
+      url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/ErdosProblems/173.lean#L38
 added: 2026-10-18
