@@ -26,19 +26,26 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc
+  commit: e1528c85e79cbeb98f16943eeef9079c068c79e7
   path: FormalConjectures/GreensOpenProblems/21.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc/FormalConjectures/GreensOpenProblems/21.lean#L151
+  url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/GreensOpenProblems/21.lean#L153
   licence: Apache-2.0
-upstream_status: open
+upstream_status: solved
+upstream_resolution:
+  note: formal-conjectures marks this `category research solved` and links a formal proof; its docstring adds nothing more.
+  references: []
+  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000030&version=1
+  detected:
+    commit: e1528c85e79cbeb98f16943eeef9079c068c79e7
+    date: 2026-12-07
 lean:
   module: FormalConjectures.GreensOpenProblems.«21»
   decl: Green21.green_21.variants.milicevic
   statement: |-
-    theorem green_21.variants.milicevic : ∀ k : ℕ, ∃ K : ℕ, ∀ r : ℕ, 0 < r →
+    theorem green_21.variants.milicevic : ¬ (∀ k : ℕ, ∃ K : ℕ, ∀ r : ℕ, 0 < r →
         ∀ a : Fin k → ZMod (2 ^ r), ∃ col : ZMod (2 ^ r) → Fin K,
           ∀ x : Fin k → ZMod (2 ^ r), (∀ i j, col (x i) = col (x j)) →
-            ∑ i, a i * x i = 0 → ∀ i, 2 ^ (r - maxDepth a) ∣ (x i).val
+            ∑ i, a i * x i = 0 → ∀ i, 2 ^ (r - maxDepth a) ∣ (x i).val)
   context:
     - open Green21
     - open Green21.green_21
@@ -57,5 +64,5 @@ lean:
         -/
         noncomputable def maxDepth {k r : ℕ} (a : Fin k → ZMod (2 ^ r)) : ℕ :=
           sSup {d | d ≤ r ∧ ∃ I : Finset (Fin k), I.Nonempty ∧ 2 ^ d ∣ (∑ i ∈ I, a i).val}
-      url: https://github.com/google-deepmind/formal-conjectures/blob/7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc/FormalConjectures/GreensOpenProblems/21.lean#L128
+      url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/GreensOpenProblems/21.lean#L129
 added: 2026-10-18

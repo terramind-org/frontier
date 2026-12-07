@@ -1,0 +1,52 @@
+schema: 1
+id: kourovka.1.20.kourovka-1-20.variants.classes
+title: "Problem 1.20 (Definability of normal subgroups) (variant: classes)"
+field: mathematics
+tier: proof
+statement: |-
+  For which classes of groups does a single parameter-free first-order formula define the
+  normal subgroups in the lattice of all subgroups of every group in the class?
+ams:
+  - 20
+tags:
+  - kourovka
+  - variant
+  - answer-required
+references:
+  - label: The Kourovka Notebook
+    url: https://arxiv.org/abs/1401.0300v51
+  - label: "*Subgroup Lattices of Groups*"
+    url: https://doi.org/10.1515/9783110868647
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: e1528c85e79cbeb98f16943eeef9079c068c79e7
+  path: FormalConjectures/Kourovka/1_20.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/Kourovka/1_20.lean#L71
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Kourovka.«1_20»
+  decl: Kourovka.«1.20».kourovka_1_20.variants.classes
+  statement: |-
+    theorem kourovka_1_20.variants.classes : ∀ C : (G : Type) → [Group G] → Prop,
+        IsUniformlyNormalLatticeDefinable C ↔ kourovka_1_20.variants.classes.answer C
+  context:
+    - open Kourovka
+    - open Kourovka.«1.20»
+    - open Kourovka.«1.20».kourovka_1_20
+    - open Kourovka.«1.20».kourovka_1_20.variants
+    - open FirstOrder FirstOrder.Language
+  definitions:
+    - name: Kourovka.«1.20».IsUniformlyNormalLatticeDefinable
+      kind: def
+      text: |-
+        /-- One formula works for every group in the class $C$. -/
+        def IsUniformlyNormalLatticeDefinable (C : (G : Type) → [Group G] → Prop) : Prop :=
+          ∃ φ : Language.order.Formula (Fin 1), ∀ (G : Type) [Group G], C G → DefinesNormal φ G
+      url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/Kourovka/1_20.lean#L53
+    - name: Kourovka.«1.20».kourovka_1_20.variants.classes.answer
+      kind: def
+      text: "def kourovka_1_20.variants.classes.answer : ((G : Type) → [Group G] → Prop) → Prop := sorry"
+      url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/Kourovka/1_20.lean#L66
+added: 2026-12-07

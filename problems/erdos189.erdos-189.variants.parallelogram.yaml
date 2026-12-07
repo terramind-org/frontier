@@ -3,7 +3,12 @@ id: erdos189.erdos-189.variants.parallelogram
 title: "Erdős Problem 189 (variant: parallelogram)"
 field: mathematics
 tier: proof
-statement: Seems to be open, as of January 2025.
+statement: |-
+  For parallelograms the answer is yes: in every finite colouring of $\mathbb{R}^2$, some colour
+  class contains the vertices of a parallelogram of every area. Kovač lists this question, due to
+  Erdős and Graham, as open (Problem 6 of [arXiv:2309.09973](https://arxiv.org/abs/2309.09973)).
+  It was proved in Lean by avivorly
+  ([avivorly/erdos-189-parallelogram](https://github.com/avivorly/erdos-189-parallelogram)).
 ams:
   - 5
   - 51
@@ -13,20 +18,42 @@ tags:
 references:
   - label: erdosproblems.com/189
     url: https://www.erdosproblems.com/189
+  - label: arXiv:2309.09973
+    url: https://arxiv.org/abs/2309.09973
+  - label: avivorly/erdos-189-parallelogram
+    url: https://github.com/avivorly/erdos-189-parallelogram
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc
+  commit: e1528c85e79cbeb98f16943eeef9079c068c79e7
   path: FormalConjectures/ErdosProblems/189.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc/FormalConjectures/ErdosProblems/189.lean#L82
+  url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/ErdosProblems/189.lean#L87
   licence: Apache-2.0
-upstream_status: open
+upstream_status: solved
+upstream_resolution:
+  outcome: proved
+  summary: "Proved: in every finite colouring of the plane, some colour class contains the vertices of a parallelogram of every area; formalised in Lean by avivorly."
+  note: |-
+    For parallelograms the answer is yes: in every finite colouring of $\mathbb{R}^2$, some colour
+    class contains the vertices of a parallelogram of every area. Kovač lists this question, due to
+    Erdős and Graham, as open (Problem 6 of [arXiv:2309.09973](https://arxiv.org/abs/2309.09973)).
+    It was proved in Lean by avivorly
+    ([avivorly/erdos-189-parallelogram](https://github.com/avivorly/erdos-189-parallelogram)).
+  references:
+    - label: arXiv:2309.09973
+      url: https://arxiv.org/abs/2309.09973
+    - label: avivorly/erdos-189-parallelogram
+      url: https://github.com/avivorly/erdos-189-parallelogram
+  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000140
+  detected:
+    commit: e1528c85e79cbeb98f16943eeef9079c068c79e7
+    date: 2026-12-07
 lean:
   module: FormalConjectures.ErdosProblems.«189»
   decl: Erdos189.erdos_189.variants.parallelogram
   statement: |-
     theorem erdos_189.variants.parallelogram :
-        ¬ Erdos189For
+        Erdos189For
           (fun a b c d ↦
             line[ℝ, a, b] ∥ line[ℝ, c, d] ∧
             line[ℝ, a, d] ∥ line[ℝ, b, c])
@@ -47,5 +74,5 @@ lean:
               IsCcwConvexPolygon ![a, b, c, d] ∧
               A a b c d = area ∧
               P a b c d
-      url: https://github.com/google-deepmind/formal-conjectures/blob/7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc/FormalConjectures/ErdosProblems/189.lean#L32
+      url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/ErdosProblems/189.lean#L32
 added: 2026-10-18

@@ -1,0 +1,42 @@
+schema: 1
+id: brocard.brocard-conjecture.large-n
+title: Brocard's Conjecture (large_n)
+field: mathematics
+tier: proof
+statement: |-
+  Brocard's conjecture holds for all sufficiently large $n$: between the squares of the $n$-th and
+  $(n + 1)$-th primes, there are at least four prime numbers.
+
+  Ferreira claimed this in arXiv:2307.08725v4, but Proposition 2.18 fails at $\lambda = 1/2$, so
+  the asymptotic statement remains open.
+ams:
+  - 11
+tags:
+  - wikipedia
+references:
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/Brocard%27s_conjecture
+  - label: Luan Alberto Ferreira, *Real exponential sums over primes and prime gaps*
+    url: https://arxiv.org/abs/2307.08725
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: e1528c85e79cbeb98f16943eeef9079c068c79e7
+  path: FormalConjectures/Wikipedia/BrocardConjecture.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/Wikipedia/BrocardConjecture.lean#L54
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Wikipedia.BrocardConjecture
+  decl: Brocard.brocard_conjecture.large_n
+  statement: |-
+    theorem brocard_conjecture.large_n : ∀ᶠ n in atTop,
+        letI prev := n.nth Nat.Prime;
+        letI next := (n+1).nth Nat.Prime;
+        4 ≤ ((Ioo (prev^2) (next^2)).filter Nat.Prime).card
+  context:
+    - open Brocard
+    - open Brocard.brocard_conjecture
+    - open Finset Filter
+  definitions: []
+added: 2026-12-07
