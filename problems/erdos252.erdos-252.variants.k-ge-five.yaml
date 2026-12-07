@@ -3,7 +3,7 @@ id: erdos252.erdos-252.variants.k-ge-five
 title: "Erdős Problem 252 (variant: k_ge_five)"
 field: mathematics
 tier: proof
-statement: For a fixed `k ≥ 5`, is `∑ σ k n / n!` irrational?. This is proved in [To26].
+statement: For a fixed `k ≥ 5`, is `∑ σ k n / n!` irrational?.
 ams:
   - 11
 tags:
@@ -12,29 +12,14 @@ tags:
 references:
   - label: erdosproblems.com/252
     url: https://www.erdosproblems.com/252
-  - label: tokengr1nder/Erdos252
-    url: https://github.com/tokengr1nder/Erdos252
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
+  commit: 7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc
   path: FormalConjectures/ErdosProblems/252.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/ErdosProblems/252.lean#L93
+  url: https://github.com/google-deepmind/formal-conjectures/blob/7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc/FormalConjectures/ErdosProblems/252.lean#L83
   licence: Apache-2.0
-upstream_status: solved
-upstream_resolution:
-  outcome: proved
-  summary: "Proved [To26]: ∑σ_k(n)/n! is irrational for fixed k≥5; a Lean proof is linked."
-  note: This is proved in [To26].
-  references: []
-  citations:
-    - key: To26
-      text: Tokengrinder, Irrationality of the factorial divisor-sum series for every natural exponent. tokengr1nder/Erdos252 (2026)
-      url: https://github.com/tokengr1nder/Erdos252
-  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-12-000001
-  detected:
-    commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
-    date: 2026-12-05
+upstream_status: open
 lean:
   module: FormalConjectures.ErdosProblems.«252»
   decl: Erdos252.erdos_252.variants.k_ge_five
@@ -52,5 +37,5 @@ lean:
       text: |-
         /-- The series `∑ σ k n / n!`. -/
         noncomputable def erdos_252_sum (k : ℕ) : ℝ := ∑' n, σ k n / (n ! : ℝ)
-      url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/ErdosProblems/252.lean#L48
+      url: https://github.com/google-deepmind/formal-conjectures/blob/7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc/FormalConjectures/ErdosProblems/252.lean#L46
 added: 2026-10-18

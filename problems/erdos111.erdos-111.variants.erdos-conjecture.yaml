@@ -7,11 +7,6 @@ statement: |-
   Erdős conjectured [Er81] that for every $\varepsilon > 0$ there is a graph $G$ with
   $\chi(G) = \aleph_1$ such that $h_G(n) \ll n^{1+\varepsilon}$.
   The graph is chosen after $\varepsilon$.
-
-  Proved in ZFC by Tanner Clary, with AI assistance, by establishing
-  $h_{\mathrm{Sh}_k(L)}(n) \le (2k - 1) n^{1 + 1/k}$ for every linear order $L$ and $k \ge 1$ via a
-  weighted inductive 2-coloring, and constructing a tree-of-colorings graph over $\mathrm{Sh}_k$ of
-  chromatic cardinal $\aleph_1$ that embeds injectively as a subgraph of $\mathrm{Sh}_k(\widetilde{L})$.
 ams:
   - 5
 tags:
@@ -20,29 +15,14 @@ tags:
 references:
   - label: erdosproblems.com/111
     url: https://www.erdosproblems.com/111
-  - label: plasma-ai/erdos-111
-    url: https://github.com/plasma-ai/erdos-111
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
+  commit: 7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc
   path: FormalConjectures/ErdosProblems/111.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/ErdosProblems/111.lean#L142
+  url: https://github.com/google-deepmind/formal-conjectures/blob/7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc/FormalConjectures/ErdosProblems/111.lean#L129
   licence: Apache-2.0
-upstream_status: solved
-upstream_resolution:
-  outcome: proved
-  summary: "Proved in ZFC by Tanner Clary, with AI assistance: a graph of chromatic cardinal ℵ₁ is built with h_G(n) growing at rate (2k−1)n^{1+1/k}; a Lean proof is linked."
-  note: |-
-    Proved in ZFC by Tanner Clary, with AI assistance, by establishing
-    $h_{\mathrm{Sh}_k(L)}(n) \le (2k - 1) n^{1 + 1/k}$ for every linear order $L$ and $k \ge 1$ via a
-    weighted inductive 2-coloring, and constructing a tree-of-colorings graph over $\mathrm{Sh}_k$ of
-    chromatic cardinal $\aleph_1$ that embeds injectively as a subgraph of $\mathrm{Sh}_k(\widetilde{L})$.
-  references: []
-  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000058
-  detected:
-    commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
-    date: 2026-12-05
+upstream_status: open
 lean:
   module: FormalConjectures.ErdosProblems.«111»
   decl: Erdos111.erdos_111.variants.erdos_conjecture
@@ -67,5 +47,5 @@ lean:
         after deleting at most $h_G(n)$ edges." -/
         noncomputable def hG {V : Type*} (G : SimpleGraph V) (n : ℕ) : ℕ :=
           sSup {k : ℕ | ∃ S : Set V, S.ncard = n ∧ bipartiteDistance (G.induce S) = k}
-      url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/ErdosProblems/111.lean#L65
+      url: https://github.com/google-deepmind/formal-conjectures/blob/7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc/FormalConjectures/ErdosProblems/111.lean#L63
 added: 2026-11-17

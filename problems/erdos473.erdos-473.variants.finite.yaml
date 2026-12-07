@@ -5,10 +5,8 @@ field: mathematics
 tier: proof
 statement: |-
   Segal also asked whether for every $n \ge 2$ there is a permutation $a_1, \ldots, a_n$ of
-  $\{1, \ldots, n\}$ such that $a_k + a_{k+1}$ is prime for all $1 \le k < n$.
-
-  The answer is yes for every $n \ge 2$. Vaed Prasad (lead author) and Codex (OpenAI,
-  `gpt-6.2-astra`, AI research assistant) co-developed the solution and co-constructed its Lean proof.
+  $\{1, \ldots, n\}$ such that $a_k + a_{k+1}$ is prime for all $1 \le k < n$. This is conjectured to
+  be true, and has been verified for infinitely many $n$.
 ams:
   - 11
 tags:
@@ -20,25 +18,11 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
+  commit: 7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc
   path: FormalConjectures/ErdosProblems/473.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/ErdosProblems/473.lean#L58
+  url: https://github.com/google-deepmind/formal-conjectures/blob/7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc/FormalConjectures/ErdosProblems/473.lean#L55
   licence: Apache-2.0
-upstream_status: solved
-upstream_resolution:
-  outcome: proved
-  summary: "Yes, for every n≥2: Vaed Prasad and Codex (OpenAI, gpt-6.2-astra) co-developed the construction and its Lean proof; a Lean proof is linked."
-  note: |-
-    Segal also asked whether for every $n \ge 2$ there is a permutation $a_1, \ldots, a_n$ of
-    $\{1, \ldots, n\}$ such that $a_k + a_{k+1}$ is prime for all $1 \le k < n$.
-
-    The answer is yes for every $n \ge 2$. Vaed Prasad (lead author) and Codex (OpenAI,
-    `gpt-6.2-astra`, AI research assistant) co-developed the solution and co-constructed its Lean proof.
-  references: []
-  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000054&version=1
-  detected:
-    commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
-    date: 2026-12-05
+upstream_status: open
 lean:
   module: FormalConjectures.ErdosProblems.«473»
   decl: Erdos473.erdos_473.variants.finite

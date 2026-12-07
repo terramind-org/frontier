@@ -3,12 +3,7 @@ id: oeisa260194.conjecture
 title: A GCD-Driven Sequence with Universal Jumps
 field: mathematics
 tier: proof
-statement: |-
-  "Does every positive integer occur as a difference in this sequence?"
-
-  The answer is no. The positive integer $14$ never occurs as an adjacent difference.
-  The Lean proof uses a finite modular invariant. It was generated using OpenAI ChatGPT/Codex
-  under Colton Hines's direction and mechanically verified by Palomar.
+statement: Does every positive integer occur as a difference in this sequence?
 ams:
   - 11
 tags:
@@ -16,36 +11,20 @@ tags:
 references:
   - label: OEIS A260194
     url: https://oeis.org/A260194
-  - label: Palomar proof
-    url: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000063&version=1
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
+  commit: 7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc
   path: FormalConjectures/OEIS/260194.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/OEIS/260194.lean#L85
+  url: https://github.com/google-deepmind/formal-conjectures/blob/7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc/FormalConjectures/OEIS/260194.lean#L79
   licence: Apache-2.0
-upstream_status: solved
-upstream_resolution:
-  outcome: disproved
-  summary: "No: the positive integer 14 never occurs as an adjacent difference in the sequence, via a finite modular invariant; the Lean proof was generated with OpenAI ChatGPT/Codex under Colton Hines's direction and mechanically verified by Palomar; a Lean proof is linked."
-  note: |-
-    "Does every positive integer occur as a difference in this sequence?"
-
-    The answer is no. The positive integer $14$ never occurs as an adjacent difference.
-    The Lean proof uses a finite modular invariant. It was generated using OpenAI ChatGPT/Codex
-    under Colton Hines's direction and mechanically verified by Palomar.
-  references: []
-  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000063&version=1
-  detected:
-    commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
-    date: 2026-12-05
+upstream_status: open
 lean:
   module: FormalConjectures.OEIS.«260194»
   decl: OeisA260194.conjecture
   statement: |-
     theorem conjecture :
-        ¬ (∀ d > 0, ∃ n, a (n + 1) = a n + d)
+        ∀ d > 0, ∃ n, a (n + 1) = a n + d
   context:
     - open OeisA260194
   definitions:
@@ -61,5 +40,5 @@ lean:
           | 1 => 1
           | 2 => 1
           | n + 3 => a (n + 2) + Nat.gcd (a (n + 2)) (a n)
-      url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/OEIS/260194.lean#L36
+      url: https://github.com/google-deepmind/formal-conjectures/blob/7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc/FormalConjectures/OEIS/260194.lean#L35
 added: 2026-10-18
