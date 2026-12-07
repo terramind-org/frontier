@@ -32,19 +32,19 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
+  commit: e1528c85e79cbeb98f16943eeef9079c068c79e7
   path: FormalConjectures/Paper/MonochromaticQuantumGraph.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/Paper/MonochromaticQuantumGraph.lean#L639
+  url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/Paper/MonochromaticQuantumGraph.lean#L639
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
   outcome: proved
-  summary: A special case of the general result for even N≥6, D≥3 (eqSystem_no_solution_ge6_ge3), settled via [Ra26].
+  summary: Special case (N=16, D=3) of the proved Krenn–Gu conjecture [Ra26].
   note: This is a special case of `eqSystem_no_solution_ge6_ge3`.
   references: []
   detected:
-    commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
-    date: 2026-12-05
+    commit: e1528c85e79cbeb98f16943eeef9079c068c79e7
+    date: 2026-12-07
 lean:
   module: FormalConjectures.Paper.MonochromaticQuantumGraph
   decl: MonochromaticQuantumGraph.eqSystem16_no_solution_d3
@@ -61,7 +61,7 @@ lean:
       text: |-
         /-- Weights on edges. -/
         abbrev WeightsN (N D : Nat) (α : Type) := EdgeN N D → α
-      url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/Paper/MonochromaticQuantumGraph.lean#L110
+      url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/Paper/MonochromaticQuantumGraph.lean#L110
     - name: MonochromaticQuantumGraph.EqSystemN
       kind: def
       text: |-
@@ -73,5 +73,5 @@ lean:
           ∀ ι : V N → Fin D,
             pmSumN N D W ι =
               (if allEqual ι then (1 : α) else (0 : α))
-      url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/Paper/MonochromaticQuantumGraph.lean#L202
+      url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/Paper/MonochromaticQuantumGraph.lean#L202
 added: 2026-10-18

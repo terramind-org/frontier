@@ -1,6 +1,6 @@
 schema: 1
 id: oeisa208425.conjecture-1
-title: Expansion of $\sum_{n \ge 0} \frac{(3n)!}{n!^3} \frac{x^{2n}}{(1-x)^{3n+1}}$ (conjecture_1)
+title: Expansion of $\sum_{n \ge 0} \frac{(3n)!}{n!^3} \frac{x^{2n}}{(1-x)^{3n+1}}$
 field: mathematics
 tier: proof
 statement: |-
@@ -17,11 +17,18 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
+  commit: e1528c85e79cbeb98f16943eeef9079c068c79e7
   path: FormalConjectures/OEIS/208425.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/OEIS/208425.lean#L61
+  url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/OEIS/208425.lean#L62
   licence: Apache-2.0
-upstream_status: open
+upstream_status: solved
+upstream_resolution:
+  note: formal-conjectures marks this `category research solved` and links a formal proof; its docstring adds nothing more.
+  references: []
+  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000046&version=1
+  detected:
+    commit: e1528c85e79cbeb98f16943eeef9079c068c79e7
+    date: 2026-12-07
 lean:
   module: FormalConjectures.OEIS.«208425»
   decl: OeisA208425.conjecture_1
@@ -38,5 +45,5 @@ lean:
         $a(n) = \sum_{k=0}^n \binom{n}{k} \binom{n-k}{k} \binom{n+k}{k}$. -/
         def a (n : ℕ) : ℕ :=
           ∑ k ∈ Finset.range (n + 1), n.choose k * (n - k).choose k * (n + k).choose k
-      url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/OEIS/208425.lean#L35
+      url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/OEIS/208425.lean#L35
 added: 2026-11-17

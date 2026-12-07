@@ -18,14 +18,14 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
+  commit: e1528c85e79cbeb98f16943eeef9079c068c79e7
   path: FormalConjectures/ErdosProblems/252.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/ErdosProblems/252.lean#L55
+  url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/ErdosProblems/252.lean#L55
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
   outcome: proved
-  summary: "Proved [To26]: ∑σ_k(n)/n! is irrational for every k; a Lean proof is linked."
+  summary: "Proved for every k [To26]: the sum ∑ σ_k(n)/n! is irrational."
   note: |-
     This is proved for every $k$
     in [To26].
@@ -36,8 +36,8 @@ upstream_resolution:
       url: https://github.com/tokengr1nder/Erdos252
   formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-12-000001
   detected:
-    commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
-    date: 2026-12-05
+    commit: e1528c85e79cbeb98f16943eeef9079c068c79e7
+    date: 2026-12-07
 lean:
   module: FormalConjectures.ErdosProblems.«252»
   decl: Erdos252.erdos_252
@@ -53,5 +53,5 @@ lean:
       text: |-
         /-- The series `∑ σ k n / n!`. -/
         noncomputable def erdos_252_sum (k : ℕ) : ℝ := ∑' n, σ k n / (n ! : ℝ)
-      url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/ErdosProblems/252.lean#L48
+      url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/ErdosProblems/252.lean#L48
 added: 2026-10-18

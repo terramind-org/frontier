@@ -15,7 +15,7 @@ const FIXTURE_REPO = join(FIXTURES, 'repo');
 const ATTEMPT_REL = join('attempts', 'erdos1.erdos-1.variants.weaker', '20261018-agrim-a00001');
 const GOOD_ATTEMPT = join(FIXTURE_REPO, ATTEMPT_REL);
 const DECL = 'Erdos1.erdos_1.variants.weaker';
-const FC_COMMIT = '2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd';
+const FC_COMMIT = 'e1528c85e79cbeb98f16943eeef9079c068c79e7';
 const PROGRESS = ['[1/3] building attempt…', '[2/3] kernel replay and statement check…', '[3/3] integrity check…'];
 
 const lakeDir = findLakeDir();

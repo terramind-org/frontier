@@ -32,14 +32,14 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
+  commit: e1528c85e79cbeb98f16943eeef9079c068c79e7
   path: FormalConjectures/Paper/MonochromaticQuantumGraph.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/Paper/MonochromaticQuantumGraph.lean#L510
+  url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/Paper/MonochromaticQuantumGraph.lean#L510
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
   outcome: proved
-  summary: The Krenn–Gu conjecture for arbitrary complex weights, settled by a formal proof in [Ra26]; a Lean proof is linked.
+  summary: "Proved [Ra26]: the Krenn–Gu conjecture holds for arbitrary complex weights — no solution exists to the monochromatic quantum graph equation system for even N ≥ 6, D ≥ 3."
   note: This is the Krenn–Gu conjecture for arbitrary complex weights. A formal proof is given in [Ra26].
   references: []
   citations:
@@ -48,8 +48,8 @@ upstream_resolution:
       url: https://github.com/rrajasek95/krenn-conjecture/tree/56f495ae11cf4729e6173477cb25afff7342c8cf
   formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000065
   detected:
-    commit: 2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd
-    date: 2026-12-05
+    commit: e1528c85e79cbeb98f16943eeef9079c068c79e7
+    date: 2026-12-07
 lean:
   module: FormalConjectures.Paper.MonochromaticQuantumGraph
   decl: MonochromaticQuantumGraph.eqSystem_no_solution_ge6_ge3
@@ -67,7 +67,7 @@ lean:
       text: |-
         /-- Weights on edges. -/
         abbrev WeightsN (N D : Nat) (α : Type) := EdgeN N D → α
-      url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/Paper/MonochromaticQuantumGraph.lean#L110
+      url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/Paper/MonochromaticQuantumGraph.lean#L110
     - name: MonochromaticQuantumGraph.EqSystemN
       kind: def
       text: |-
@@ -79,5 +79,5 @@ lean:
           ∀ ι : V N → Fin D,
             pmSumN N D W ι =
               (if allEqual ι then (1 : α) else (0 : α))
-      url: https://github.com/google-deepmind/formal-conjectures/blob/2e9a436c2d4d8eda08b3ff28dfe73a61ac7549fd/FormalConjectures/Paper/MonochromaticQuantumGraph.lean#L202
+      url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/Paper/MonochromaticQuantumGraph.lean#L202
 added: 2026-10-18
