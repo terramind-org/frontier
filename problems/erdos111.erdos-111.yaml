@@ -26,14 +26,12 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: e1528c85e79cbeb98f16943eeef9079c068c79e7
+  commit: 599cfdfc8758de33186b134b3da34563305b7e9c
   path: FormalConjectures/ErdosProblems/111.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/ErdosProblems/111.lean#L89
+  url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/111.lean#L89
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
-  outcome: answered
-  summary: "Answered yes [Pl26]: if every finite subgraph on m vertices of an ℵ1-chromatic graph G can be made bipartite by deleting at most Cm edges, then G is countably colourable."
   note: |-
     The answer is yes [Pl26]: if every finite subgraph on $m$ vertices can be made bipartite by
     deleting at most $Cm$ edges, then $G$ is countably colourable.
@@ -44,8 +42,8 @@ upstream_resolution:
       url: https://github.com/plasma-ai/erdos-111
   formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-19-000007
   detected:
-    commit: e1528c85e79cbeb98f16943eeef9079c068c79e7
-    date: 2026-12-07
+    commit: 599cfdfc8758de33186b134b3da34563305b7e9c
+    date: 2026-12-08
 lean:
   module: FormalConjectures.ErdosProblems.«111»
   decl: Erdos111.erdos_111
@@ -67,5 +65,5 @@ lean:
         after deleting at most $h_G(n)$ edges." -/
         noncomputable def hG {V : Type*} (G : SimpleGraph V) (n : ℕ) : ℕ :=
           sSup {k : ℕ | ∃ S : Set V, S.ncard = n ∧ bipartiteDistance (G.induce S) = k}
-      url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/ErdosProblems/111.lean#L65
+      url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/111.lean#L65
 added: 2026-11-17

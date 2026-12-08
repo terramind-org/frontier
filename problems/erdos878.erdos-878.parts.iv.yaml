@@ -20,22 +20,20 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: e1528c85e79cbeb98f16943eeef9079c068c79e7
+  commit: 599cfdfc8758de33186b134b3da34563305b7e9c
   path: FormalConjectures/ErdosProblems/878.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/ErdosProblems/878.lean#L165
+  url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/878.lean#L165
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
-  outcome: answered
-  summary: An asymptotic formula is given for the count of n < x with f(n) = F(n), as a sum of logarithmic integrals over sets determined by cofactors of the largest prime factor.
   note: |-
     The asymptotic equivalent is a sum of logarithmic integrals over the real sets determined
     by the cofactors of the largest prime factor.
   references: []
   formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000035&version=1
   detected:
-    commit: e1528c85e79cbeb98f16943eeef9079c068c79e7
-    date: 2026-12-07
+    commit: 599cfdfc8758de33186b134b3da34563305b7e9c
+    date: 2026-12-08
 lean:
   module: FormalConjectures.ErdosProblems.«878»
   decl: Erdos878.erdos_878.parts.iv
@@ -57,7 +55,7 @@ lean:
         /-- The function $f(n)=\sum_{p\mid n}p^{\lfloor\log_p n\rfloor}$. -/
         noncomputable def f (n : ℕ) : ℕ :=
           ∑ p ∈ n.primeFactors, p ^ Nat.log p n
-      url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/ErdosProblems/878.lean#L38
+      url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/878.lean#L38
     - name: Erdos878.F
       kind: def
       text: |-
@@ -67,11 +65,11 @@ lean:
             A ⊆ Finset.Icc 2 n ∧
               (A : Set ℕ).Pairwise (fun a b ↦ Nat.Coprime a b) ∧
               ∀ a ∈ A, ∀ p, p.Prime → p ∣ a → p ∣ n).sup fun A ↦ ∑ a ∈ A, a
-      url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/ErdosProblems/878.lean#L43
+      url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/878.lean#L43
     - name: Erdos878.erdos_878.parts.iv.answer
       kind: def
       text: |-
         /-- The explicit sum of logarithmic integrals for the equality count. -/
         noncomputable def erdos_878.parts.iv.answer : ℕ → ℝ := cofactorAnswer
-      url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/ErdosProblems/878.lean#L156
+      url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/878.lean#L156
 added: 2026-11-17

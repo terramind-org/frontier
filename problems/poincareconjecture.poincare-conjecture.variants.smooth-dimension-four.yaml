@@ -4,8 +4,11 @@ title: "The Poincaré Conjecture (variant: smooth_dimension_four)"
 field: mathematics
 tier: proof
 statement: |-
-  The four dimensional case of the smooth version of the conjecture is still open.
-  See [Wang2017].
+  The smooth version of the conjecture fails in dimension $4$. [OAI26a, Theorem 1.1] constructs
+  a smooth homotopy $4$-sphere $X$ with smooth Yamabe invariant $Y(X) = -8\sqrt{2}\pi$. The round
+  $S^4$ has $Y(S^4) = 8\sqrt{6}\pi > 0$, so $X$ is not diffeomorphic to $S^4$. [OAI26b, Theorem 1.1]
+  gives an independent counterexample using Khovanov homology. The linked Lean proof is from the
+  same OpenAI release.
 ams:
   - 54
   - 57
@@ -21,18 +24,41 @@ references:
     url: https://mathoverflow.net/questions/296171/unique-smooth-structure-on-3-manifolds
   - label: mathlib4
     url: https://github.com/leanprover-community/mathlib4
+  - label: PDF
+    url: https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026/paper.pdf
+  - label: PDF
+    url: https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: e1528c85e79cbeb98f16943eeef9079c068c79e7
+  commit: 599cfdfc8758de33186b134b3da34563305b7e9c
   path: FormalConjectures/Millennium/Poincare.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/Millennium/Poincare.lean#L110
+  url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/Millennium/Poincare.lean#L121
   licence: Apache-2.0
-upstream_status: open
+upstream_status: solved
+upstream_resolution:
+  note: |-
+    The smooth version of the conjecture fails in dimension $4$. [OAI26a, Theorem 1.1] constructs
+    a smooth homotopy $4$-sphere $X$ with smooth Yamabe invariant $Y(X) = -8\sqrt{2}\pi$. The round
+    $S^4$ has $Y(S^4) = 8\sqrt{6}\pi > 0$, so $X$ is not diffeomorphic to $S^4$. [OAI26b, Theorem 1.1]
+    gives an independent counterexample using Khovanov homology. The linked Lean proof is from the
+    same OpenAI release.
+  references: []
+  citations:
+    - key: OAI26a
+      text: OpenAI, *The exact Yamabe invariant of an exotic four-sphere*, OpenAI Math Release preprint (December 4, 2026). PDF
+      url: https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026/paper.pdf
+    - key: OAI26b
+      text: OpenAI, *Exotic four-spheres detected by Khovanov homology*, OpenAI Math Release preprint (December 4, 2026). PDF
+      url: https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf
+  formal_proof: https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Geometry/SmoothPoincare.lean#L71
+  detected:
+    commit: 599cfdfc8758de33186b134b3da34563305b7e9c
+    date: 2026-12-08
 lean:
   module: FormalConjectures.Millennium.Poincare
   decl: PoincareConjecture.poincare_conjecture.variants.smooth_dimension_four
-  statement: "theorem poincare_conjecture.variants.smooth_dimension_four : SmoothConjectureFor 4"
+  statement: "theorem poincare_conjecture.variants.smooth_dimension_four : ¬ SmoothConjectureFor 4"
   context:
     - open PoincareConjecture
     - open PoincareConjecture.poincare_conjecture
@@ -50,5 +76,5 @@ lean:
         def SmoothConjectureFor (n : ℕ) : Prop :=
           ∀ (M : Type u) [TopologicalSpace M] [T2Space M] [ChartedSpace (ℝ^n) M]
             [IsManifold (𝓡 n) ∞ M], M ≃ₕ 𝕊ⁿ → Nonempty (M ≃ₘ⟮𝓡 n, 𝓡 n⟯ 𝕊ⁿ)
-      url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/Millennium/Poincare.lean#L76
+      url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/Millennium/Poincare.lean#L82
 added: 2026-10-18
