@@ -34,6 +34,8 @@ source:
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
+  outcome: disproved
+  summary: "Disproved: a(9) = 223092870² + 1 = 29²·53·1116604864937 is not squarefree, the only such case for n ≤ 1000 and primes q < 2×10⁷. First shown by the OEIS Open project (Adamczewski, arXiv:2608.11941); a separate kernel-checked Lean proof is linked."
   note: |-
     The answer is no: $a(9) = 223092870^2 + 1 = 49770428644836901 = 29^2 \cdot 53 \cdot 1116604864937$.
     Indeed $223092870 \equiv 800 \pmod{841}$ and $800^2 + 1 = 640001 = 841 \cdot 761$.

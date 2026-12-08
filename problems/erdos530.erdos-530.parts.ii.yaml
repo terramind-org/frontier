@@ -1,0 +1,43 @@
+schema: 1
+id: erdos530.erdos-530.parts.ii
+title: Erdős Problem 530
+field: mathematics
+tier: proof
+statement: Is $\ell(N) \sim \sqrt N$?
+ams:
+  - 5
+  - 11
+tags:
+  - erdos-problems
+references:
+  - label: Erdős Problem 530
+    url: https://www.erdosproblems.com/530
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: 599cfdfc8758de33186b134b3da34563305b7e9c
+  path: FormalConjectures/ErdosProblems/530.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/530.lean#L72
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«530»
+  decl: Erdos530.erdos_530.parts.ii
+  statement: "theorem erdos_530.parts.ii : (fun N : ℕ => (ℓ N : ℝ)) ~[atTop] (fun N : ℕ => (N : ℝ).sqrt)"
+  context:
+    - open Erdos530
+    - open Erdos530.erdos_530
+    - open Erdos530.erdos_530.parts
+    - open Filter Asymptotics
+    - local notation "ℓ" => ell
+  definitions:
+    - name: Erdos530.ell
+      kind: def
+      text: |-
+        /-- The largest $k$ such that every $N$-element finite set of reals contains a Sidon subset of
+        cardinality $k$. -/
+        noncomputable def ell (N : ℕ) : ℕ := by
+          classical
+          exact Nat.findGreatest (UniformSidonSubsetSize N) N
+      url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/530.lean#L41
+added: 2026-12-08

@@ -1,0 +1,44 @@
+schema: 1
+id: mathoverflow518307.trinomialclosure-is-real-algebraic
+title: Is the trinomial closure of the real solvable numbers real closed?
+field: mathematics
+tier: proof
+statement: |-
+  The trinomial closure of the real solvable numbers is the field of all real algebraic
+  numbers.
+ams:
+  - 11
+  - 12
+tags:
+  - mathoverflow
+references:
+  - label: MathOverflow 518307
+    url: https://mathoverflow.net/questions/518307
+  - label: Jayyswan
+    url: https://mathoverflow.net/users/604359/jayyswan
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: 599cfdfc8758de33186b134b3da34563305b7e9c
+  path: FormalConjectures/Mathoverflow/518307.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/Mathoverflow/518307.lean#L91
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Mathoverflow.«518307»
+  decl: Mathoverflow518307.trinomialClosure_is_real_algebraic
+  statement: |-
+    theorem trinomialClosure_is_real_algebraic :
+        ∀ x : ℝ, x ∈ trinomialClosure ↔ IsAlgebraic ℚ x
+  context:
+    - open Mathoverflow518307
+  definitions:
+    - name: Mathoverflow518307.trinomialClosure
+      kind: def
+      text: |-
+        /-- The smallest subfield of `ℝ` containing `realSolvable` and closed under real roots of
+        trinomials. -/
+        noncomputable def trinomialClosure : Subfield ℝ :=
+          sInf {F : Subfield ℝ | realSolvable ⊆ F ∧ IsTrinomialClosed F}
+      url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/Mathoverflow/518307.lean#L49
+added: 2026-12-08

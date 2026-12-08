@@ -7,6 +7,8 @@ statement: |-
   **The Gerstenhaber problem**: if $A$, $B$, and $C$ are pairwise commuting
   $n \times n$ matrices over a field $K$, is the dimension of the unital
   $K$-algebra $K[A, B, C]$ they generate always at most $n$?
+
+  Yes: Lin [Lin26] proved the bound over every field.
 ams:
   - 15
   - 16
@@ -20,11 +22,24 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc
+  commit: 599cfdfc8758de33186b134b3da34563305b7e9c
   path: FormalConjectures/Other/GerstenhaberThreeMatrices.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc/FormalConjectures/Other/GerstenhaberThreeMatrices.lean#L61
+  url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/Other/GerstenhaberThreeMatrices.lean#L67
   licence: Apache-2.0
-upstream_status: open
+upstream_status: solved
+upstream_resolution:
+  outcome: proved
+  summary: Proved over every field [Lin, 2026]. A Lean proof is linked.
+  note: "Yes: Lin [Lin26] proved the bound over every field."
+  references: []
+  citations:
+    - key: Lin26
+      text: Y.-c. Lin, *A Solution to the Gerstenhaber Problem for Three Commuting Matrices*. Preprint (2026)
+      url: https://doi.org/10.5281/zenodo.24346423
+  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-21-000010
+  detected:
+    commit: 599cfdfc8758de33186b134b3da34563305b7e9c
+    date: 2026-12-08
 lean:
   module: FormalConjectures.Other.GerstenhaberThreeMatrices
   decl: Gerstenhaber.finrank_adjoin_triple_le
