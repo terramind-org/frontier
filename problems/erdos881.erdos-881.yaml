@@ -23,22 +23,22 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: e1528c85e79cbeb98f16943eeef9079c068c79e7
+  commit: 599cfdfc8758de33186b134b3da34563305b7e9c
   path: FormalConjectures/ErdosProblems/881.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/ErdosProblems/881.lean#L58
+  url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/881.lean#L58
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
   outcome: disproved
-  summary: "Disproved: there is a minimal additive basis A of order 17 such that A\\B is not a basis of order 18 for any infinite B ⊂ A."
+  summary: "Disproved: there is a minimal basis A of order 17 such that A\\B is not a basis of order 18 for any infinite B ⊂ A. A Lean proof is linked; the source gives no further attribution."
   note: |-
     The answer is no: there is a minimal basis `A` of order `17` such that `A \ B` is not a basis of
     order `18` for any infinite `B ⊂ A`.
   references: []
   formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000121&version=1
   detected:
-    commit: e1528c85e79cbeb98f16943eeef9079c068c79e7
-    date: 2026-12-07
+    commit: 599cfdfc8758de33186b134b3da34563305b7e9c
+    date: 2026-12-08
 lean:
   module: FormalConjectures.ErdosProblems.«881»
   decl: Erdos881.erdos_881
@@ -67,5 +67,5 @@ lean:
         def IsMinimalAsymptoticAddBasisOfOrder (k : ℕ) (A : Set ℕ) : Prop :=
           A.IsAsymptoticAddBasisOfOrder k ∧
             ∀ ⦃B : Set ℕ⦄, B ⊆ A → B.Infinite → ¬ (A \ B).IsAsymptoticAddBasisOfOrder k
-      url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/ErdosProblems/881.lean#L32
+      url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/881.lean#L32
 added: 2026-10-18

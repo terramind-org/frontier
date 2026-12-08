@@ -25,14 +25,14 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: e1528c85e79cbeb98f16943eeef9079c068c79e7
+  commit: 599cfdfc8758de33186b134b3da34563305b7e9c
   path: FormalConjectures/Paper/ApproximatelyStableMatching.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/Paper/ApproximatelyStableMatching.lean#L51
+  url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/Paper/ApproximatelyStableMatching.lean#L51
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
   outcome: disproved
-  summary: "Disproved: for every N ≥ 13 every complete strict preference profile admits a (⌈N/2⌉−1)-stable matching, so the conjectured threshold K(N) = ⌈N/2⌉ is not tight."
+  summary: "Disproved: for every N ≥ 13, every complete strict preference profile on N agents admits a (⌈N/2⌉−1)-stable matching, so K(N) < ⌈N/2⌉; independently, for N = 2m+1 (m ≥ 3), K(N) ≤ m < m+1. A Lean proof is linked."
   note: |-
     This conjecture is false: for every integer $N \ge 13$ (both even and odd),
     every complete strict preference profile on $N$ agents admits a $(\lceil N/2\rceil - 1)$-stable
@@ -43,8 +43,8 @@ upstream_resolution:
   references: []
   formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000033&version=1
   detected:
-    commit: e1528c85e79cbeb98f16943eeef9079c068c79e7
-    date: 2026-12-07
+    commit: 599cfdfc8758de33186b134b3da34563305b7e9c
+    date: 2026-12-08
 lean:
   module: FormalConjectures.Paper.ApproximatelyStableMatching
   decl: FanelliMoscardelli.stability_threshold_tight

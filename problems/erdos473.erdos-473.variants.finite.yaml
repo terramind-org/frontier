@@ -20,14 +20,14 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: e1528c85e79cbeb98f16943eeef9079c068c79e7
+  commit: 599cfdfc8758de33186b134b3da34563305b7e9c
   path: FormalConjectures/ErdosProblems/473.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/ErdosProblems/473.lean#L58
+  url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/473.lean#L58
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
   outcome: answered
-  summary: "Answered yes for every n ≥ 2: a permutation of {1,...,n} with all adjacent sums prime exists; solved and formalised by Vaed Prasad with Codex (OpenAI gpt-6.2-astra)."
+  summary: "Answered: yes for every n ≥ 2 — a permutation of {1,…,n} exists with every adjacent sum prime. Solved and formalised in Lean by Vaed Prasad with Codex (OpenAI gpt-6.2-astra) assistance (2026)."
   note: |-
     Segal also asked whether for every $n \ge 2$ there is a permutation $a_1, \ldots, a_n$ of
     $\{1, \ldots, n\}$ such that $a_k + a_{k+1}$ is prime for all $1 \le k < n$.
@@ -37,8 +37,8 @@ upstream_resolution:
   references: []
   formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000054&version=1
   detected:
-    commit: e1528c85e79cbeb98f16943eeef9079c068c79e7
-    date: 2026-12-07
+    commit: 599cfdfc8758de33186b134b3da34563305b7e9c
+    date: 2026-12-08
 lean:
   module: FormalConjectures.ErdosProblems.«473»
   decl: Erdos473.erdos_473.variants.finite

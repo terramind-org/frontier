@@ -27,14 +27,14 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: e1528c85e79cbeb98f16943eeef9079c068c79e7
+  commit: 599cfdfc8758de33186b134b3da34563305b7e9c
   path: FormalConjectures/ErdosProblems/857.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/ErdosProblems/857.lean#L56
+  url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/857.lean#L56
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
   outcome: proved
-  summary: "Proved for every k ≥ 3 [BHL26] by Bucić, He and Lee: the sunflower threshold m(n,k) ≤ (2−c_k)^n for some c_k > 0 and all large n."
+  summary: "Proved for every k ≥ 3 and n sufficiently large [Bucić, He & Lee, 2026]: m(n,k) ≤ (2−c_k)^n for some c_k > 0, the Erdős–Szemerédi sunflower conjecture. No Lean proof is linked."
   note: |-
     Let $m=m(n,k)$ be minimal such that in any collection of sets
     $A_1,\ldots,A_m\subseteq \{1,\ldots,n\}$ there must exist a sunflower of size $k$ - that is, some
@@ -51,8 +51,8 @@ upstream_resolution:
       text: Bucić, M., He, F. and Lee, H., *Proof of the Erdős-Szemerédi sunflower conjecture*. arXiv:2610.26686 (2026)
       url: https://arxiv.org/abs/2610.26686
   detected:
-    commit: e1528c85e79cbeb98f16943eeef9079c068c79e7
-    date: 2026-12-07
+    commit: 599cfdfc8758de33186b134b3da34563305b7e9c
+    date: 2026-12-08
 lean:
   module: FormalConjectures.ErdosProblems.«857»
   decl: Erdos857.erdos_857
@@ -73,5 +73,5 @@ lean:
         noncomputable def m (n k : ℕ) : ℕ :=
           sInf {t : ℕ | ∀ (F : Set (Set (Fin n))), t ≤ F.ncard →
             ∃ S ⊆ F, S.ncard = k ∧ IsSunflower S}
-      url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/ErdosProblems/857.lean#L37
+      url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/857.lean#L37
 added: 2026-10-18

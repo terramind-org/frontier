@@ -21,14 +21,14 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: e1528c85e79cbeb98f16943eeef9079c068c79e7
+  commit: 599cfdfc8758de33186b134b3da34563305b7e9c
   path: FormalConjectures/OEIS/260194.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/OEIS/260194.lean#L85
+  url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/OEIS/260194.lean#L85
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
-  outcome: answered
-  summary: "Answered no: the positive integer 14 never occurs as an adjacent difference; proved via a finite modular invariant, generated with OpenAI ChatGPT/Codex under Colton Hines's direction and mechanically verified."
+  outcome: disproved
+  summary: "Disproved: the positive integer 14 never occurs as an adjacent difference in the sequence. The Lean proof uses a finite modular invariant; generated using OpenAI ChatGPT/Codex under Colton Hines's direction and mechanically verified by Palomar."
   note: |-
     "Does every positive integer occur as a difference in this sequence?"
 
@@ -38,8 +38,8 @@ upstream_resolution:
   references: []
   formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000063&version=1
   detected:
-    commit: e1528c85e79cbeb98f16943eeef9079c068c79e7
-    date: 2026-12-07
+    commit: 599cfdfc8758de33186b134b3da34563305b7e9c
+    date: 2026-12-08
 lean:
   module: FormalConjectures.OEIS.«260194»
   decl: OeisA260194.conjecture
@@ -61,5 +61,5 @@ lean:
           | 1 => 1
           | 2 => 1
           | n + 3 => a (n + 2) + Nat.gcd (a (n + 2)) (a n)
-      url: https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/OEIS/260194.lean#L36
+      url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/OEIS/260194.lean#L36
 added: 2026-10-18

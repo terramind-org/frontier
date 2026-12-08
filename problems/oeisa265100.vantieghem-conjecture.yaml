@@ -1,0 +1,47 @@
+schema: 1
+id: oeisa265100.vantieghem-conjecture
+title: $a(n) = 9 \cdot \mathrm{A005836}(n) + 5$
+field: mathematics
+tier: proof
+statement: |-
+  "Since C(n) is odd if and only if n = 2^m - 1, for some m, Emmanuel Vantieghem (see links)
+  stated the stronger conjecture that C(2^n-1) == 0 (mod 3), for all n>8."
+  - L. Edson Jeffery, Dec 01 2015.
+
+  See [Va15]. The bound is sharp: $C(2^8 - 1) \equiv 2 \pmod 3$. By Conjecture 5, the statement
+  says that $2^n - 1$ and $2^n$ both have a base-3 digit $2$ for $n > 8$. So it implies Erdős's
+  conjecture that $2^n$ has a base-3 digit $2$ for $n > 8$, which is `Arxiv.«2107.12475».CollatzLike`.
+ams:
+  - 5
+  - 11
+tags:
+  - oeis
+references:
+  - label: A265100
+    url: https://oeis.org/A265100
+  - label: doi:10.1016/0097-3165(73)90072-1
+    url: https://doi.org/10.1016/0097-3165%2873%2990072-1
+  - label: doi:10.1016/j.jnt.2005.06.005
+    url: https://doi.org/10.1016/j.jnt.2005.06.005
+  - label: arXiv:math/0407326
+    url: https://arxiv.org/abs/math/0407326
+  - label: archived copy
+    url: https://web.archive.org/web/*/http://list.seqfan.eu/oldermail/seqfan/2015-December/015749.html
+  - label: archived copy
+    url: https://web.archive.org/web/*/http://list.seqfan.eu/oldermail/seqfan/2015-November/015629.html
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: 599cfdfc8758de33186b134b3da34563305b7e9c
+  path: FormalConjectures/OEIS/265100.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/OEIS/265100.lean#L172
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.OEIS.«265100»
+  decl: OeisA265100.vantieghem_conjecture
+  statement: "theorem vantieghem_conjecture : ∀ n > 8, catalan (2 ^ n - 1) % 3 = 0"
+  context:
+    - open OeisA265100
+  definitions: []
+added: 2026-12-08
