@@ -21,14 +21,12 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 599cfdfc8758de33186b134b3da34563305b7e9c
+  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
   path: FormalConjectures/WrittenOnTheWallII/GraphConjecture72.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/WrittenOnTheWallII/GraphConjecture72.lean#L58
+  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/WrittenOnTheWallII/GraphConjecture72.lean#L58
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
-  outcome: disproved
-  summary: "Disproved: the universal WOWII Conjecture 72 assertion is false — only the maximum local independence number is divided by three, not the whole sum as the alternative reading requires [Gebendorfer, 2026]. A 17-vertex counterexample with a Palomar-verified Lean proof is given by C. Rolando (2026)."
   note: |-
     The universal WOWII72 assertion is false. Only the maximum local independence
     number is divided by three; the different reading dividing the whole sum is not used.
@@ -40,8 +38,8 @@ upstream_resolution:
   references: []
   formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-30-000020
   detected:
-    commit: 599cfdfc8758de33186b134b3da34563305b7e9c
-    date: 2026-12-08
+    commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+    date: 2026-12-09
 lean:
   module: FormalConjectures.WrittenOnTheWallII.GraphConjecture72
   decl: WrittenOnTheWallII.GraphConjecture72.conjecture72
@@ -60,5 +58,5 @@ lean:
           ∀ (n : ℕ) (G : SimpleGraph (Fin (n + 2))), G.Connected →
             let maxL := (Finset.univ.image (fun v => indepNeighborsCard G v)).max' (by simp)
             ⌈averageEccentricity G + (maxL : ℝ) / 3⌉ ≤ (largestInducedTreeSize G : ℝ)
-      url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/WrittenOnTheWallII/GraphConjecture72.lean#L40
+      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/WrittenOnTheWallII/GraphConjecture72.lean#L40
 added: 2026-11-17
