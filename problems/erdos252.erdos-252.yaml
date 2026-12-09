@@ -18,14 +18,12 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 599cfdfc8758de33186b134b3da34563305b7e9c
+  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
   path: FormalConjectures/ErdosProblems/252.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/252.lean#L55
+  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/252.lean#L55
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
-  outcome: proved
-  summary: "Proved for every k [Tokengrinder, 2026]: the factorial divisor-sum series is irrational for every natural exponent. A Lean proof is linked."
   note: |-
     This is proved for every $k$
     in [To26].
@@ -36,8 +34,8 @@ upstream_resolution:
       url: https://github.com/tokengr1nder/Erdos252
   formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-12-000001
   detected:
-    commit: 599cfdfc8758de33186b134b3da34563305b7e9c
-    date: 2026-12-08
+    commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+    date: 2026-12-09
 lean:
   module: FormalConjectures.ErdosProblems.«252»
   decl: Erdos252.erdos_252
@@ -53,5 +51,5 @@ lean:
       text: |-
         /-- The series `∑ σ k n / n!`. -/
         noncomputable def erdos_252_sum (k : ℕ) : ℝ := ∑' n, σ k n / (n ! : ℝ)
-      url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/252.lean#L48
+      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/252.lean#L48
 added: 2026-10-18

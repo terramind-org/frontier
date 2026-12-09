@@ -20,14 +20,12 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 599cfdfc8758de33186b134b3da34563305b7e9c
+  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
   path: FormalConjectures/OEIS/212496.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/OEIS/212496.lean#L115
+  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/OEIS/212496.lean#L115
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
-  outcome: disproved
-  summary: "Disproved: b(n) is positive for infinitely many n [Mossinghoff & Trudgian, 2021, Thm 1.3]."
   note: This is false, since $b(n)$ is positive for infinitely many $n$ [MoTr21, Theorem 1.3].
   references: []
   citations:
@@ -35,8 +33,8 @@ upstream_resolution:
       text: Mossinghoff, M. J. and Trudgian, T. S., *Oscillations in weighted arithmetic sums*. Int. J. Number Theory 17 (2021), 1697-1716. arXiv:2007.14537
       url: https://arxiv.org/abs/2007.14537
   detected:
-    commit: 599cfdfc8758de33186b134b3da34563305b7e9c
-    date: 2026-12-08
+    commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+    date: 2026-12-09
 lean:
   module: FormalConjectures.OEIS.«212496»
   decl: OeisA212496.conjecture_5
@@ -51,5 +49,5 @@ lean:
         /-- Auxiliary sequence $b(n) = \sum_{k=1}^n \frac{(-1)^{k - \Omega(k)}}{k}$. -/
         def b (n : ℕ) : ℚ :=
           ∑ k ∈ Finset.Icc 1 n, (if (k + Ω k) % 2 = 0 then (1 : ℚ) else -1) / (k : ℚ)
-      url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/OEIS/212496.lean#L62
+      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/OEIS/212496.lean#L62
 added: 2026-11-17

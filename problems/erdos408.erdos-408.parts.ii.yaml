@@ -32,14 +32,12 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 599cfdfc8758de33186b134b3da34563305b7e9c
+  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
   path: FormalConjectures/ErdosProblems/408.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/408.lean#L140
+  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/408.lean#L140
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
-  outcome: answered
-  summary: "Answered: yes unconditionally, with the constant α satisfying 1/log 3 ≤ α ≤ 1/log 2 [Plasma AI, 2026]. A Lean proof is linked."
   note: |-
     The answer is yes unconditionally [Pl26], with
     $1 / \log 3 \leq \alpha \leq 1 / \log 2$.
@@ -50,8 +48,8 @@ upstream_resolution:
       url: https://github.com/plasma-ai/erdos-408
   formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-19-000009
   detected:
-    commit: 599cfdfc8758de33186b134b3da34563305b7e9c
-    date: 2026-12-08
+    commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+    date: 2026-12-09
 lean:
   module: FormalConjectures.ErdosProblems.«408»
   decl: Erdos408.erdos_408.parts.ii
@@ -77,5 +75,5 @@ lean:
         -/
         noncomputable def f (n : ℕ) : ℕ :=
           sInf {k : ℕ | 1 ≤ k ∧ Nat.totient^[k] n = 1}
-      url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/408.lean#L52
+      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/408.lean#L52
 added: 2026-10-18

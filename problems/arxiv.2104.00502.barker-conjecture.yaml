@@ -24,14 +24,12 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 599cfdfc8758de33186b134b3da34563305b7e9c
+  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
   path: FormalConjectures/Arxiv/2104.00502/BarkerSequence.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/Arxiv/2104.00502/BarkerSequence.lean#L63
+  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Arxiv/2104.00502/BarkerSequence.lean#L63
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
-  outcome: proved
-  summary: "Proved: the result follows by combining the odd-length case (Turyn & Storer, 1961, with a 2015 reference) with the even-length case (OpenAI Math Release preprint on the circulant Hadamard conjecture, 2026). No Lean proof is linked."
   note: |-
     This follows from the odd case [TS61, SW15] and the
     even case [OAI26]; see `barker_conjecture_of_odd_of_even`.
@@ -43,8 +41,8 @@ upstream_resolution:
       text: OpenAI, *The circulant Hadamard conjecture*. OpenAI Math Release preprint (2026)
       url: https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-circulant-Hadamard-conjecture-September-23-2026/paper.pdf
   detected:
-    commit: 599cfdfc8758de33186b134b3da34563305b7e9c
-    date: 2026-12-08
+    commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+    date: 2026-12-09
 lean:
   module: FormalConjectures.Arxiv.«2104.00502».BarkerSequence
   decl: Arxiv.«2104.00502».barker_conjecture
@@ -62,5 +60,5 @@ lean:
         def IsBarkerSequence (a : List ℤ) : Prop :=
           (∀ x ∈ a, x = 1 ∨ x = -1) ∧
             ∀ k : ℕ, 0 < k → k < a.length → |aperiodicAutocorrelation a k| ≤ 1
-      url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/Arxiv/2104.00502/BarkerSequence.lean#L51
+      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Arxiv/2104.00502/BarkerSequence.lean#L51
 added: 2026-10-18

@@ -23,14 +23,12 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 599cfdfc8758de33186b134b3da34563305b7e9c
+  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
   path: FormalConjectures/ErdosProblems/906.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/906.lean#L43
+  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/906.lean#L43
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
-  outcome: answered
-  summary: "Answered: yes — Hou [2026] constructed a transcendental entire function of order two for which every nonempty open subset of ℂ contains a zero of f^(n) for all sufficiently large n, which implies the density property for every strictly increasing sequence. No Lean proof is linked."
   note: |-
     Does there exist an entire non-zero transcendental function `f : ℂ → ℂ` such that for any
     sequence `n₀ < n₁ < ...`, `{ z | ∃ k, iteratedDeriv (n k) f z = 0 }` is dense?
@@ -45,8 +43,8 @@ upstream_resolution:
       text: E. Hou, *Cofinite Zeros of High Derivatives* (2026), arXiv:2607.20816
       url: https://arxiv.org/abs/2607.20816
   detected:
-    commit: 599cfdfc8758de33186b134b3da34563305b7e9c
-    date: 2026-12-08
+    commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+    date: 2026-12-09
 lean:
   module: FormalConjectures.ErdosProblems.«906»
   decl: Erdos906.erdos_906
