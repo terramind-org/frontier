@@ -1,6 +1,6 @@
 schema: 1
 id: erdos1132.erdos-1132.parts.i
-title: Erdős Problem 1132 (i)
+title: Erdős Problem 1132
 field: mathematics
 tier: proof
 statement: |-
@@ -21,6 +21,10 @@ statement: |-
   problem page, we take the first $n$ terms of one sequence, a special case. The nodes are required
   to be distinct, so that $l_k$ is defined. We let the constant $C$ in $O(1)$ depend on the sequence
   and on $x$, the weakest reading. In [Er61c, (4)] it is an absolute constant.
+
+  The answer is yes, even with $C = 0$ [Pe26]: for every such sequence,
+  $L_n(x)-\frac{2}{\pi}\log n$ is unbounded above along every tail for all $x$ in a comeager
+  subset of $(-1,1)$.
 ams:
   - 41
 tags:
@@ -32,16 +36,32 @@ references:
     url: https://www.renyi.hu/~p_erdos/1961-20.pdf
   - label: PDF
     url: https://www.renyi.hu/~p_erdos/1967-20.pdf
+  - label: plasma-ai/erdos-1132
+    url: https://github.com/plasma-ai/erdos-1132
   - label: arXiv:2603.21453
     url: https://arxiv.org/abs/2603.21453
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc
+  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
   path: FormalConjectures/ErdosProblems/1132.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc/FormalConjectures/ErdosProblems/1132.lean#L88
+  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/1132.lean#L95
   licence: Apache-2.0
-upstream_status: open
+upstream_status: solved
+upstream_resolution:
+  note: |-
+    The answer is yes, even with $C = 0$ [Pe26]: for every such sequence,
+    $L_n(x)-\frac{2}{\pi}\log n$ is unbounded above along every tail for all $x$ in a comeager
+    subset of $(-1,1)$.
+  references: []
+  citations:
+    - key: Pe26
+      text: "Pettry, R., *Erdős Problem 1132: nested interpolation nodes*. plasma-ai/erdos-1132 (2026)"
+      url: https://github.com/plasma-ai/erdos-1132
+  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000010
+  detected:
+    commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+    date: 2026-12-09
 lean:
   module: FormalConjectures.ErdosProblems.«1132»
   decl: Erdos1132.erdos_1132.parts.i
@@ -63,5 +83,5 @@ lean:
         `x 0, …, x (n - 1)`. The nodes `x 0, x 1, …` play the role of $x_1, x_2, \ldots$. -/
         noncomputable def lebesgueFunction (n : ℕ) (x : ℕ → ℝ) (t : ℝ) : ℝ :=
           ∑ k ∈ Finset.range n, |lagrangeBasis n x k t|
-      url: https://github.com/google-deepmind/formal-conjectures/blob/7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc/FormalConjectures/ErdosProblems/1132.lean#L52
+      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/1132.lean#L54
 added: 2026-11-17

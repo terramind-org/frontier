@@ -21,12 +21,16 @@ references:
     url: https://mathoverflow.net/questions/296171/unique-smooth-structure-on-3-manifolds
   - label: mathlib4
     url: https://github.com/leanprover-community/mathlib4
+  - label: PDF
+    url: https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026/paper.pdf
+  - label: PDF
+    url: https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc
+  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
   path: FormalConjectures/Millennium/Poincare.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc/FormalConjectures/Millennium/Poincare.lean#L116
+  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Millennium/Poincare.lean#L127
   licence: Apache-2.0
 upstream_status: open
 lean:
@@ -52,11 +56,11 @@ lean:
         def SmoothConjectureFor (n : ℕ) : Prop :=
           ∀ (M : Type u) [TopologicalSpace M] [T2Space M] [ChartedSpace (ℝ^n) M]
             [IsManifold (𝓡 n) ∞ M], M ≃ₕ 𝕊ⁿ → Nonempty (M ≃ₘ⟮𝓡 n, 𝓡 n⟯ 𝕊ⁿ)
-      url: https://github.com/google-deepmind/formal-conjectures/blob/7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc/FormalConjectures/Millennium/Poincare.lean#L76
+      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Millennium/Poincare.lean#L82
     - name: PoincareConjecture.SmoothTrueValues
       kind: def
       text: |-
         /-- The values at which the smooth version of the conjecture is known to hold. -/
         def SmoothTrueValues : Set ℕ := {1, 2, 3, 5, 6, 12, 56, 61}
-      url: https://github.com/google-deepmind/formal-conjectures/blob/7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc/FormalConjectures/Millennium/Poincare.lean#L97
+      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Millennium/Poincare.lean#L103
 added: 2026-10-18

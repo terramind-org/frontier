@@ -1,0 +1,50 @@
+schema: 1
+id: kourovka.1.20.kourovka-1-20
+title: Problem 1.20 (Definability of normal subgroups)
+field: mathematics
+tier: proof
+statement: |-
+  For which groups is the set of normal subgroups parameter-free first-order
+  definable in the lattice of all subgroups?
+ams:
+  - 20
+tags:
+  - kourovka
+  - answer-required
+references:
+  - label: The Kourovka Notebook
+    url: https://arxiv.org/abs/1401.0300v51
+  - label: "*Subgroup Lattices of Groups*"
+    url: https://doi.org/10.1515/9783110868647
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  path: FormalConjectures/Kourovka/1_20.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Kourovka/1_20.lean#L62
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Kourovka.«1_20»
+  decl: Kourovka.«1.20».kourovka_1_20
+  statement: |-
+    theorem kourovka_1_20 : ∀ (G : Type) [Group G],
+        IsNormalLatticeDefinable G ↔ kourovka_1_20.answer G
+  context:
+    - open Kourovka
+    - open Kourovka.«1.20»
+    - open FirstOrder FirstOrder.Language
+  definitions:
+    - name: Kourovka.«1.20».IsNormalLatticeDefinable
+      kind: def
+      text: |-
+        /-- The normal subgroups form a parameter-free definable subset of the subgroup lattice. -/
+        def IsNormalLatticeDefinable (G : Type*) [Group G] : Prop :=
+          letI := Language.orderStructure (Subgroup G)
+          (∅ : Set (Subgroup G)).Definable₁ Language.order {H : Subgroup G | H.Normal}
+      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Kourovka/1_20.lean#L48
+    - name: Kourovka.«1.20».kourovka_1_20.answer
+      kind: def
+      text: "def kourovka_1_20.answer : (G : Type) → [Group G] → Prop := sorry"
+      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Kourovka/1_20.lean#L57
+added: 2026-12-09

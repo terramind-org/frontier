@@ -1,0 +1,33 @@
+schema: 1
+id: kourovka.20.49.kourovka-20-49
+title: Conjecture 20.49
+field: mathematics
+tier: proof
+statement: Is it true that any finite group contains a $2$-generated subgroup with the same exponent?
+ams:
+  - 20
+tags:
+  - kourovka
+references:
+  - label: The Kourovka Notebook
+    url: https://arxiv.org/abs/1401.0300v50
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  path: FormalConjectures/Kourovka/20_49.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Kourovka/20_49.lean#L39
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Kourovka.«20_49»
+  decl: Kourovka.«20.49».kourovka_20_49
+  statement: |-
+    theorem kourovka_20_49 :
+        ∀ (G : Type) (_ : Group G), Finite G →
+          ∃ a b : G, Monoid.exponent (Subgroup.closure {a, b}) = Monoid.exponent G
+  context:
+    - open Kourovka
+    - open Kourovka.«20.49»
+  definitions: []
+added: 2026-12-09

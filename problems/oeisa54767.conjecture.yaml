@@ -1,0 +1,49 @@
+schema: 1
+id: oeisa54767.conjecture
+title: Periods of the Bell numbers modulo $n$
+field: mathematics
+tier: proof
+statement: |-
+  "For an odd prime p, if a(p) = (p^p-1)/(p-1) (which is conjectured to hold for all p), then
+  a(p^s) = p^(s-1)*(p^p-1)/(p-1) (Theorem 6.2 in the Lunnon article)."
+  - Jianing Song, Jun 18 2025.
+
+  "Wagstaff shows that N(p) = (p^p-1)/(p-1) is the period for all primes p < 102 and for primes
+  p = 113, 163, 167 and 173."
+  - T. D. Noe, Dec 17 2008.
+
+  So the conjecture is that $(p^p - 1)/(p - 1)$ is the least period of the Bell numbers modulo
+  every prime $p$. For $p = 2$ it is $3$. See [Wa96].
+ams:
+  - 5
+  - 11
+tags:
+  - oeis
+references:
+  - label: A054767
+    url: https://oeis.org/A054767
+  - label: doi:10.1090/S0025-5718-96-00683-7
+    url: https://doi.org/10.1090/S0025-5718-96-00683-7
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  path: FormalConjectures/OEIS/54767.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/OEIS/54767.lean#L100
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.OEIS.«54767»
+  decl: OeisA54767.conjecture
+  statement: "theorem conjecture : ∀ p : ℕ, p.Prime → a p = (p ^ p - 1) / (p - 1)"
+  context:
+    - open OeisA54767
+  definitions:
+    - name: OeisA54767.a
+      kind: def
+      text: |-
+        /-- The period of the Bell numbers modulo $n$: the least $k \ge 1$ such that
+        $B(m + k) \equiv B(m) \pmod{n}$ for all $m$. -/
+        noncomputable def a (n : ℕ) : ℕ := sInf {k | 0 < k ∧ ∀ m, b n (m + k) = b n m}
+      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/OEIS/54767.lean#L47
+added: 2026-12-09
