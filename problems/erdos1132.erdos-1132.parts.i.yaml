@@ -1,6 +1,6 @@
 schema: 1
 id: erdos1132.erdos-1132.parts.i
-title: Erdős Problem 1132
+title: Erdős Problem 1132 (i)
 field: mathematics
 tier: proof
 statement: |-
@@ -36,6 +36,8 @@ references:
     url: https://www.renyi.hu/~p_erdos/1961-20.pdf
   - label: PDF
     url: https://www.renyi.hu/~p_erdos/1967-20.pdf
+  - label: hexagon:2612.00152
+    url: https://hexagonmath.org/abs/2612.00152
   - label: plasma-ai/erdos-1132
     url: https://github.com/plasma-ai/erdos-1132
   - label: arXiv:2603.21453
@@ -43,9 +45,9 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/ErdosProblems/1132.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/1132.lean#L95
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/1132.lean#L97
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
@@ -60,8 +62,8 @@ upstream_resolution:
       url: https://github.com/plasma-ai/erdos-1132
   formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000010
   detected:
-    commit: 456aa8e806ab2f916496ef86b15079411a7cad62
-    date: 2026-12-09
+    commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+    date: 2026-12-13
 lean:
   module: FormalConjectures.ErdosProblems.«1132»
   decl: Erdos1132.erdos_1132.parts.i
@@ -83,5 +85,5 @@ lean:
         `x 0, …, x (n - 1)`. The nodes `x 0, x 1, …` play the role of $x_1, x_2, \ldots$. -/
         noncomputable def lebesgueFunction (n : ℕ) (x : ℕ → ℝ) (t : ℝ) : ℝ :=
           ∑ k ∈ Finset.range n, |lagrangeBasis n x k t|
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/1132.lean#L54
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/1132.lean#L56
 added: 2026-11-17

@@ -5,8 +5,16 @@ field: mathematics
 tier: proof
 statement: |-
   **Problem 4.2.** Let $\Omega \subset \mathbb{R}$ be a finite union of three or more
-     intervals. If $\Omega$ weakly tiles its complement, must it also tile its complement
-     properly?
+      intervals. If $\Omega$ weakly tiles its complement, must it also tile its complement
+      properly?
+
+  The answer is negative. In a project initiated by Pietro Bogani, Codex (GPT-6.2 Astra)
+  generated a counterexample consisting of sixty strictly separated open unit intervals.
+  The Lean proof constructs a weak tiling measure and rules out proper tilings with
+  arbitrary real translations. It adapts measure-theoretic code from Kenta Kitamura's
+  formalization of Problem 4.3.
+
+  [Paper and proof](https://github.com/pietrobogani/solved-conjectures/tree/f96d7c6719f856284ad7bd7c1bd72df1f64bcf31/results/weak-tiling-4-2)
 ams:
   - 42
   - 46
@@ -15,20 +23,42 @@ tags:
 references:
   - label: arxiv/2506.23631
     url: https://arxiv.org/abs/2506.23631
+  - label: Paper and proof
+    url: https://github.com/pietrobogani/solved-conjectures/tree/f96d7c6719f856284ad7bd7c1bd72df1f64bcf31/results/weak-tiling-4-2
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/Paper/WeakTiling.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Paper/WeakTiling.lean#L99
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Paper/WeakTiling.lean#L109
   licence: Apache-2.0
-upstream_status: open
+upstream_status: solved
+upstream_resolution:
+  note: |-
+    **Problem 4.2.** Let $\Omega \subset \mathbb{R}$ be a finite union of three or more
+        intervals. If $\Omega$ weakly tiles its complement, must it also tile its complement
+        properly?
+
+    The answer is negative. In a project initiated by Pietro Bogani, Codex (GPT-6.2 Astra)
+    generated a counterexample consisting of sixty strictly separated open unit intervals.
+    The Lean proof constructs a weak tiling measure and rules out proper tilings with
+    arbitrary real translations. It adapts measure-theoretic code from Kenta Kitamura's
+    formalization of Problem 4.3.
+
+    [Paper and proof](https://github.com/pietrobogani/solved-conjectures/tree/f96d7c6719f856284ad7bd7c1bd72df1f64bcf31/results/weak-tiling-4-2)
+  references:
+    - label: Paper and proof
+      url: https://github.com/pietrobogani/solved-conjectures/tree/f96d7c6719f856284ad7bd7c1bd72df1f64bcf31/results/weak-tiling-4-2
+  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000042
+  detected:
+    commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+    date: 2026-12-13
 lean:
   module: FormalConjectures.Paper.WeakTiling
   decl: WeakTiling.problem_4_2
   statement: |-
     theorem problem_4_2 :
-        ∀ (n : ℕ) (_ : 3 ≤ n) (Ω : Set ℝ)
+        ¬ ∀ (n : ℕ) (_ : 3 ≤ n) (Ω : Set ℝ)
           (_ : IsUnionOfNIntervals n Ω) (ν : Measure ℝ) (_ : IsWeakTilingMeasure Ω ν),
           ∃ T : Set ℝ, IsProperTiling Ω T
   context:
@@ -48,7 +78,7 @@ lean:
             (∀ i : Fin n, a i < b i) ∧
             (∀ i j : Fin n, i < j → b i < a j) ∧
             A = ⋃ i, Set.Ioo (a i) (b i)
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Paper/WeakTiling.lean#L38
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Paper/WeakTiling.lean#L38
     - name: WeakTiling.IsWeakTilingMeasure
       kind: def
       text: |-
@@ -65,7 +95,7 @@ lean:
           ∀ᵐ x ∂(volume : Measure ℝ),
             ∫ t, Ω.indicator (fun _ => (1 : ℝ)) (x - t) ∂ν =
             Ωᶜ.indicator (fun _ => (1 : ℝ)) x
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Paper/WeakTiling.lean#L54
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Paper/WeakTiling.lean#L54
     - name: WeakTiling.IsProperTiling
       kind: def
       text: |-
@@ -74,5 +104,5 @@ lean:
             is a weak tiling measure for $\Omega$. -/
         def IsProperTiling (Ω T : Set ℝ) : Prop :=
           IsWeakTilingMeasure Ω (Measure.sum (fun t : T => Measure.dirac (t : ℝ)))
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Paper/WeakTiling.lean#L68
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Paper/WeakTiling.lean#L68
 added: 2026-10-18

@@ -1,0 +1,59 @@
+schema: 1
+id: arxiv.2211.15847.continuous-periodic-tiling-conjecture-dim-two
+title: The continuous periodic tiling conjecture in the plane, and the periodic tiling conjecture
+field: mathematics
+tier: proof
+statement: |-
+  **The continuous periodic tiling conjecture in the plane** ([arxiv/2211.15847], Question 10.2):
+  if a bounded measurable set $\Sigma \subseteq \mathbb{R}^2$ of positive measure tiles
+  $\mathbb{R}^2$ by translations, up to null sets, does it also tile $\mathbb{R}^2$ with a fully
+  periodic translation set?
+
+  This is open. It holds when $\Sigma$ is a topological disk [Ke92] and when $\Sigma$ is convex
+  [Ve54], [McM80]. The analogous statements hold in $\mathbb{R}$ [LW96] and fail in $\mathbb{R}^3$
+  [OAI26]; see `periodic_tiling_conjecture.variants.euclidean_dim_three`.
+ams:
+  - 5
+  - 52
+tags:
+  - arxiv
+references:
+  - label: arxiv/2211.15847
+    url: https://arxiv.org/abs/2211.15847
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Arxiv/2211.15847/PeriodicTilingConjecture.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2211.15847/PeriodicTilingConjecture.lean#L109
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Arxiv.«2211.15847».PeriodicTilingConjecture
+  decl: Arxiv.«2211.15847».continuous_periodic_tiling_conjecture_dim_two
+  statement: |-
+    theorem continuous_periodic_tiling_conjecture_dim_two :
+        ∀ Ω : Set (Fin 2 → ℝ), Bornology.IsBounded Ω → NullMeasurableSet Ω volume →
+          0 < volume Ω → (∃ A, AETiles Ω A) → ∃ A, AETiles Ω A ∧ EuclideanFullyPeriodic A
+  context:
+    - open Arxiv
+    - open Arxiv.«2211.15847»
+    - open MeasureTheory
+  definitions:
+    - name: Arxiv.«2211.15847».AETiles
+      kind: def
+      text: |-
+        /-- `Ω` tiles `ℝ^d` with translation set `A` up to a null set: almost every `x` is `ω + a` with
+        `ω ∈ Ω` for exactly one `a ∈ A`. -/
+        def AETiles (Ω A : Set (Fin d → ℝ)) : Prop :=
+          ∀ᵐ x ∂volume, ∃! a : A, x - (a : Fin d → ℝ) ∈ Ω
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2211.15847/PeriodicTilingConjecture.lean#L86
+    - name: Arxiv.«2211.15847».EuclideanFullyPeriodic
+      kind: def
+      text: |-
+        /-- `A ⊆ ℝ^d` is fully periodic: every vector of some lattice of rank `d` is a period. -/
+        def EuclideanFullyPeriodic (A : Set (Fin d → ℝ)) : Prop :=
+          ∃ b : Module.Basis (Fin d) ℝ (Fin d → ℝ),
+            ∀ v ∈ (Submodule.span ℤ (Set.range b)).toAddSubgroup, IsPeriod A v
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2211.15847/PeriodicTilingConjecture.lean#L91
+added: 2026-12-13

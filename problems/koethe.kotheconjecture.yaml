@@ -3,7 +3,14 @@ id: koethe.kotheconjecture
 title: Köthe conjecture
 field: mathematics
 tier: proof
-statement: "The **Köthe conjecture**: In any ring, the sum of two nil left ideals is nil."
+statement: |-
+  The **Köthe conjecture**: in any ring, the sum of two nil left ideals is nil.
+
+  This is false. Adamczewski, Böhmler and Marczinzik [ABM26] construct, over any countable field
+  $F$, a nil algebra $N$ such that the two column ideals of $M_2(N)$ are nil left ideals of
+  $M_2(F1 + N)$ whose sum is not nil. Greenfeld, King and Vendramin [GKV26] give an independent
+  counterexample. The formal proof derives it from `KotherConjecture.variants.general_matrix` and the
+  implication `KotherConjecture.variants.general_matrix_of_KotheConjecture` [Kr72].
 ams:
   - 16
 tags:
@@ -11,18 +18,48 @@ tags:
 references:
   - label: Wikipedia
     url: https://en.wikipedia.org/wiki/K%C3%B6the_conjecture
+  - label: arXiv:2609.07996
+    url: https://arxiv.org/abs/2609.07996
+  - label: arXiv:2609.15080
+    url: https://arxiv.org/abs/2609.15080
+  - label: doi:10.4064/fm-76-2-121-130
+    url: https://doi.org/10.4064/fm-76-2-121-130
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/Wikipedia/Koethe.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Wikipedia/Koethe.lean#L115
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/Koethe.lean#L168
   licence: Apache-2.0
-upstream_status: open
+upstream_status: solved
+upstream_resolution:
+  note: |-
+    The **Köthe conjecture**: in any ring, the sum of two nil left ideals is nil.
+
+    This is false. Adamczewski, Böhmler and Marczinzik [ABM26] construct, over any countable field
+    $F$, a nil algebra $N$ such that the two column ideals of $M_2(N)$ are nil left ideals of
+    $M_2(F1 + N)$ whose sum is not nil. Greenfeld, King and Vendramin [GKV26] give an independent
+    counterexample. The formal proof derives it from `KotherConjecture.variants.general_matrix` and the
+    implication `KotherConjecture.variants.general_matrix_of_KotheConjecture` [Kr72].
+  references: []
+  citations:
+    - key: ABM26
+      text: T. Adamczewski, B. Böhmler and R. Marczinzik, *A counterexample to Köthe's conjecture and a question of Rowen*, arXiv:2609.07996 (2026)
+      url: https://arxiv.org/abs/2609.07996
+    - key: GKV26
+      text: B. Greenfeld, B. King and L. Vendramin, *The Köthe conjecture via point modules*, arXiv:2609.15080 (2026)
+      url: https://arxiv.org/abs/2609.15080
+    - key: Kr72
+      text: J. Krempa, *Logical connections between some open problems concerning nil rings*, Fund. Math. 76 (1972), 121-130, doi:10.4064/fm-76-2-121-130
+      url: https://doi.org/10.4064/fm-76-2-121-130
+  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000015&version=1
+  detected:
+    commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+    date: 2026-12-13
 lean:
   module: FormalConjectures.Wikipedia.Koethe
   decl: Koethe.KotheConjecture
-  statement: "theorem KotheConjecture (I J : Ideal R) (hI : IsNil I) (hJ : IsNil J) : IsNil (I + J)"
+  statement: "theorem KotheConjecture : ¬ KotheConjectureStatement.{u}"
   context:
     - open Koethe
     - open Ideal TwoSidedIdeal Polynomial
@@ -31,10 +68,12 @@ lean:
     - variable [Ring R]
     - local notation "Nil* " R => KotheRadical R
   definitions:
-    - name: Koethe.IsNil
+    - name: Koethe.KotheConjectureStatement
       kind: def
       text: |-
-        /-- Say a subset `I` of a ring `R` is nilpotent if all its elements are nilpotent. -/
-        def IsNil {S : Type*} [SetLike S R] (I : S) := ∀ i ∈ I, IsNilpotent i
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Wikipedia/Koethe.lean#L40
+        /-- The Köthe conjecture for rings in universe `u`: in any ring, the sum of two nil left ideals is
+        nil. -/
+        def KotheConjectureStatement : Prop :=
+          ∀ {R : Type u} [Ring R] (I J : Ideal R), IsNil I → IsNil J → IsNil (I + J)
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/Koethe.lean#L131
 added: 2026-10-18

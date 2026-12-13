@@ -1,0 +1,76 @@
+schema: 1
+id: openquantumproblem15.separability-from-spectrum
+title: "Open Quantum Problem 15: Separability from spectrum"
+field: mathematics
+tier: proof
+statement: |-
+  **Open Quantum Problem 15, absolute PPT versus absolute separability.** Is every absolutely PPT
+  state on $\mathbb{C}^N \otimes \mathbb{C}^M$ absolutely separable?
+
+  A positive answer would reduce the characterization of absolutely separable spectra to Hildebrand's
+  characterization of absolutely PPT spectra [Hi07]. See [AJR15].
+ams:
+  - 15
+  - 81
+tags:
+  - open-quantum-problems
+references:
+  - label: arXiv:quant-ph/0006068
+    url: https://arxiv.org/abs/quant-ph/0006068
+  - label: arXiv:quant-ph/0011110
+    url: https://arxiv.org/abs/quant-ph/0011110
+  - label: arXiv:quant-ph/0204159
+    url: https://arxiv.org/abs/quant-ph/0204159
+  - label: arXiv:quant-ph/0502170
+    url: https://arxiv.org/abs/quant-ph/0502170
+  - label: arXiv:1309.2006
+    url: https://arxiv.org/abs/1309.2006
+  - label: arXiv:1405.5853
+    url: https://arxiv.org/abs/1405.5853
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/OpenQuantumProblems/15.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/OpenQuantumProblems/15.lean#L152
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.OpenQuantumProblems.«15»
+  decl: OpenQuantumProblem15.separability_from_spectrum
+  statement: |-
+    theorem separability_from_spectrum :
+        ∀ (N M : ℕ) (ρ : Matrix (Fin N × Fin M) (Fin N × Fin M) ℂ), IsDensityMatrix ρ →
+          IsAbsolutelyPPT ρ → IsAbsolutelySeparable ρ
+  context:
+    - open OpenQuantumProblem15
+    - open scoped Matrix Kronecker ComplexOrder
+    - "variable {n m : Type*} [Fintype n] [Fintype m]"
+    - variable [DecidableEq n] [DecidableEq m]
+  definitions:
+    - name: OpenQuantumProblem15.IsDensityMatrix
+      kind: def
+      text: |-
+        /-- A density matrix is a positive semidefinite complex matrix with trace `1`. -/
+        def IsDensityMatrix {ι : Type*} [Fintype ι] (ρ : Matrix ι ι ℂ) : Prop :=
+          ρ.PosSemidef ∧ ρ.trace = 1
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/OpenQuantumProblems/15.lean#L78
+    - name: OpenQuantumProblem15.IsAbsolutelySeparable
+      kind: def
+      text: |-
+        /-- A state $\rho$ is absolutely separable (separable from spectrum) if $U \rho U^\dagger$ is
+        separable for every unitary $U$. -/
+        def IsAbsolutelySeparable (ρ : Matrix (n × m) (n × m) ℂ) : Prop :=
+          ∀ U ∈ Matrix.unitaryGroup (n × m) ℂ, IsSeparable (U * ρ * star U)
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/OpenQuantumProblems/15.lean#L101
+    - name: OpenQuantumProblem15.IsAbsolutelyPPT
+      kind: def
+      text: |-
+        /-- A state $\rho$ is absolutely PPT (PPT from spectrum) if $U \rho U^\dagger$ is PPT for every
+        unitary $U$. -/
+        def IsAbsolutelyPPT (ρ : Matrix (n × m) (n × m) ℂ) : Prop :=
+          ∀ U ∈ Matrix.unitaryGroup (n × m) ℂ, IsPPT (U * ρ * star U)
+
+        omit [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m] in
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/OpenQuantumProblems/15.lean#L106
+added: 2026-12-13

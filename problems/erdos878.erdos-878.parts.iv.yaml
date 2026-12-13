@@ -20,9 +20,9 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/ErdosProblems/878.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/878.lean#L167
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/878.lean#L167
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
@@ -32,8 +32,8 @@ upstream_resolution:
   references: []
   formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000035&version=1
   detected:
-    commit: 456aa8e806ab2f916496ef86b15079411a7cad62
-    date: 2026-12-09
+    commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+    date: 2026-12-13
 lean:
   module: FormalConjectures.ErdosProblems.«878»
   decl: Erdos878.erdos_878.parts.iv
@@ -55,7 +55,7 @@ lean:
         /-- The function $f(n)=\sum_{p\mid n}p^{\lfloor\log_p n\rfloor}$. -/
         noncomputable def f (n : ℕ) : ℕ :=
           ∑ p ∈ n.primeFactors, p ^ Nat.log p n
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/878.lean#L38
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/878.lean#L38
     - name: Erdos878.F
       kind: def
       text: |-
@@ -65,11 +65,11 @@ lean:
             A ⊆ Finset.Icc 2 n ∧
               (A : Set ℕ).Pairwise (fun a b ↦ Nat.Coprime a b) ∧
               ∀ a ∈ A, ∀ p, p.Prime → p ∣ a → p ∣ n).sup fun A ↦ ∑ a ∈ A, a
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/878.lean#L43
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/878.lean#L43
     - name: Erdos878.erdos_878.parts.iv.answer
       kind: def
       text: |-
         /-- The explicit sum of logarithmic integrals for the equality count. -/
         noncomputable def erdos_878.parts.iv.answer : ℕ → ℝ := cofactorAnswer
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/878.lean#L158
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/878.lean#L158
 added: 2026-11-17

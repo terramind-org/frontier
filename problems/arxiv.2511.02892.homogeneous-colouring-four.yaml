@@ -1,0 +1,54 @@
+schema: 1
+id: arxiv.2511.02892.homogeneous-colouring-four
+title: Homogeneous colourings of cubic graphs (homogeneous_colouring_four)
+field: mathematics
+tier: proof
+statement: |-
+  If a cubic graph has a $2$-homogeneous colouring, then it has one with at most $4$ colours.
+  ([Problem 5.1](https://arxiv.org/pdf/2511.02892#page=6))
+
+  A colouring with any number of colours can be relabelled to take values in `ℕ`. The bipartite
+  case is proved in arXiv:2611.16649.
+ams:
+  - 5
+tags:
+  - arxiv
+references:
+  - label: arXiv:2511.02892
+    url: https://arxiv.org/abs/2511.02892
+  - label: arXiv:2611.16649
+    url: https://arxiv.org/abs/2611.16649
+  - label: Problem 5.1
+    url: https://arxiv.org/pdf/2511.02892#page=6
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Arxiv/2511.02892/HomogeneousColouring.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2511.02892/HomogeneousColouring.lean#L62
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Arxiv.«2511.02892».HomogeneousColouring
+  decl: Arxiv.«2511.02892».homogeneous_colouring_four
+  statement: |-
+    theorem homogeneous_colouring_four :
+        ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],
+          G.IsRegularOfDegree 3 →
+          (∃ c : V → ℕ, IsHomogeneousColoring G 2 c) →
+          ∃ c : V → Fin 4, IsHomogeneousColoring G 2 c
+  context:
+    - open Arxiv
+    - open Arxiv.«2511.02892»
+    - open SimpleGraph
+    - "variable {V α : Type*} [Fintype V] [DecidableEq α]"
+  definitions:
+    - name: Arxiv.«2511.02892».IsHomogeneousColoring
+      kind: def
+      text: |-
+        /-- The map `c` is a *`k`-homogeneous colouring* of `G` if it is a proper colouring and exactly
+        `k` colours appear in the open neighbourhood of every vertex. -/
+        def IsHomogeneousColoring (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ) (c : V → α) : Prop :=
+          (∀ u v, G.Adj u v → c u ≠ c v) ∧ ∀ v, ((G.neighborFinset v).image c).card = k
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2511.02892/HomogeneousColouring.lean#L47
+added: 2026-12-13

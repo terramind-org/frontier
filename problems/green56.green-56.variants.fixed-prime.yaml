@@ -1,0 +1,86 @@
+schema: 1
+id: green56.green-56.variants.fixed-prime
+title: "Ben Green's Open Problem 56 (variant: fixed_prime)"
+field: mathematics
+tier: proof
+statement: |-
+  The Polynomial Gowers Inverse Conjecture for a fixed prime $p$, in which the exponent may also
+  depend on $p$, for $s \ge 3$ (for $s = 2$ this form is known, see below). It is weaker than
+  `green_56`, where the exponent depends on $s$ only.
+
+  This reading is supported by the source. For the equivalence of the case $s = 2$ with Marton's
+  conjecture, [Gr24] cites [GT10] (and, independently, Lovett), and the remark after Theorem 1.12 of
+  [GT10] says that "a similar result would hold over $\mathbb{F}_p$, for any fixed prime $p$, though
+  the exponents obtained would depend on $p$". The 2023 update of [Gr24] counts the bounds that
+  follow from [GGMT25] and [GGMT24] as polynomially effective bounds for the case $s = 2$; in
+  [GGMT24] the exponent is $O(p^3)$.
+
+  [Gr24, Problem 56] reports quantitative (but not polynomial) bounds for $s \ge 3$ from
+  Gowers–Milićević and quasipolynomial bounds for $s = 3$ from Milićević.
+ams:
+  - 5
+  - 11
+  - 42
+tags:
+  - greens-open-problems
+  - variant
+references:
+  - label: Green, Ben. "100 open problems." (2024).
+    url: https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.56
+  - label: arXiv:2311.05762
+    url: https://arxiv.org/abs/2311.05762
+  - label: arXiv:2404.02244
+    url: https://arxiv.org/abs/2404.02244
+  - label: arXiv:0906.3100
+    url: https://arxiv.org/abs/0906.3100
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/GreensOpenProblems/56.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/GreensOpenProblems/56.lean#L123
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.GreensOpenProblems.«56»
+  decl: Green56.green_56.variants.fixed_prime
+  statement: |-
+    theorem green_56.variants.fixed_prime :
+        ∀ s : ℕ, 3 ≤ s → ∀ (p : ℕ) [Fact p.Prime], s < p → ∃ c C : ℝ, 0 < c ∧ 0 < C ∧
+          ∀ (n : ℕ) (f : 𝔽 p n → ℂ), (∀ x, ‖f x‖ ≤ 1) →
+            ∀ δ : ℝ, 0 < δ → δ ≤ 1 → δ ^ 2 ^ (s + 1) ≤ gowersNormPow (s + 1) f →
+              ∃ ψ : MvPolynomial (Fin n) (ZMod p), ψ.totalDegree ≤ s ∧
+                c * δ ^ C ≤ phaseCorrelation p n f ψ
+  context:
+    - open Green56
+    - open Green56.green_56
+    - open Green56.green_56.variants
+  definitions:
+    - name: Green56.gowersNormPow
+      kind: def
+      text: |-
+        /--
+        `gowersNormPow k f` is $\lVert f \rVert_{U^k}^{2^k}$ for $f : G \to \mathbb{C}$ on a finite
+        abelian group $G$, namely
+        $\mathbb{E}_{x, h_1, \dots, h_k \in G} \Delta_{h_1} \cdots \Delta_{h_k} f(x)$
+        (the real part of this average, which is a non-negative real number). We work with the
+        $2^k$-th power so that no roots are needed: $\lVert f \rVert_{U^k} \ge \delta$ for
+        $\delta \ge 0$ is the same as `δ ^ 2 ^ k ≤ gowersNormPow k f`.
+        -/
+        noncomputable def gowersNormPow {G : Type*} [AddCommGroup G] [Fintype G] (k : ℕ) (f : G → ℂ) :
+            ℝ :=
+          (((Fintype.card G : ℂ) ^ (k + 1))⁻¹ * ∑ x : G, ∑ h : Fin k → G, iterDeriv k h f x).re
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/GreensOpenProblems/56.lean#L50
+    - name: Green56.phaseCorrelation
+      kind: def
+      text: |-
+        /--
+        `phaseCorrelation p n f ψ` is $\left|\mathbb{E}_{x \in \mathbb{F}_p^n} f(x) e(-\psi(x)/p)\right|$
+        for a polynomial $\psi \in \mathbb{F}_p[x_1, \dots, x_n]$ evaluated at $x$, where
+        $e(t/p) = \exp(2 \pi i t / p)$ (`ZMod.stdAddChar`).
+        -/
+        noncomputable def phaseCorrelation (p n : ℕ) [Fact p.Prime] (f : 𝔽 p n → ℂ)
+            (ψ : MvPolynomial (Fin n) (ZMod p)) : ℝ :=
+          ‖(1 / (p ^ n : ℂ)) * ∑ x : 𝔽 p n, f x * ZMod.stdAddChar (-(MvPolynomial.eval x ψ))‖
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/GreensOpenProblems/56.lean#L62
+added: 2026-12-13

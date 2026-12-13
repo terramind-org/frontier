@@ -1,0 +1,56 @@
+schema: 1
+id: logrankconjecture.log-rank-conjecture
+title: The log-rank conjecture
+field: mathematics
+tier: proof
+statement: |-
+  **The log-rank conjecture** [LS88]: there exist universal constants $C > 0$ and $c > 0$ such that
+  every finite two-party Boolean function $f$ satisfies
+  $D(f) \le C (\log_2 \operatorname{rank}_{\mathbb{R}}(M_f))^c + C$.
+  The additive $+ C$ term handles $\operatorname{rank}_{\mathbb{R}}(M_f) \le 1$, where
+  $\log_2 \operatorname{rank}_{\mathbb{R}}(M_f) = 0$ and $D(f) \le 2$.
+ams:
+  - 15
+  - 68
+  - 94
+tags:
+  - wikipedia
+references:
+  - label: "Wikipedia: Log-rank conjecture"
+    url: https://en.wikipedia.org/wiki/Log-rank_conjecture
+  - label: arXiv:2311.18524
+    url: https://arxiv.org/abs/2311.18524
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Wikipedia/LogRankConjecture.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/LogRankConjecture.lean#L174
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Wikipedia.LogRankConjecture
+  decl: LogRankConjecture.log_rank_conjecture
+  statement: |-
+    theorem log_rank_conjecture :
+        ∃ C > (0 : ℝ), ∃ c > (0 : ℝ), ∀ (X Y : Type) [Fintype X] [Fintype Y] (f : X → Y → Bool),
+          (detCommComplexity f : ℝ) ≤ C * (Real.logb 2 (commMatrix f).rank) ^ c + C
+  context:
+    - open LogRankConjecture
+  definitions:
+    - name: LogRankConjecture.detCommComplexity
+      kind: def
+      text: |-
+        /-- Deterministic communication complexity $D(f)$ of $f : X \to Y \to \mathrm{Bool}$, defined as
+        the least depth of a protocol tree computing $f$. -/
+        noncomputable def detCommComplexity {X Y : Type*} (f : X → Y → Bool) : ℕ :=
+          sInf {d : ℕ | ∃ P : Protocol X Y, P.eval = f ∧ P.depth ≤ d}
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/LogRankConjecture.lean#L69
+    - name: LogRankConjecture.commMatrix
+      kind: def
+      text: |-
+        /-- Real $\{0, 1\}$-matrix $M_f$ associated with $f : X \to Y \to \mathrm{Bool}$. -/
+        def commMatrix {X Y : Type*} (f : X → Y → Bool) : Matrix X Y ℝ :=
+          fun x y => if f x y then 1 else 0
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/LogRankConjecture.lean#L74
+added: 2026-12-13

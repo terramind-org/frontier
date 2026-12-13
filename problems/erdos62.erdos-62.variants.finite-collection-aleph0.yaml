@@ -1,0 +1,41 @@
+schema: 1
+id: erdos62.erdos-62.variants.finite-collection-aleph0
+title: "Erdős Problem 62 (variant: finite_collection_aleph0)"
+field: mathematics
+tier: proof
+statement: |-
+  The stronger version of `erdos_62.variants.finite_collection` [Er87]: given finitely many graphs
+  $G_1, \dots, G_n$ with chromatic number $\aleph_1$, must there be a graph $H$ with chromatic
+  number $\aleph_0$ which is a subgraph of every $G_i$?
+ams:
+  - 3
+  - 5
+tags:
+  - erdos-problems
+  - variant
+references:
+  - label: erdosproblems.com/62
+    url: https://www.erdosproblems.com/62
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/62.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/62.lean#L84
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«62»
+  decl: Erdos62.erdos_62.variants.finite_collection_aleph0
+  statement: |-
+    theorem erdos_62.variants.finite_collection_aleph0 :
+        ∀ (n : ℕ) (V : Fin n → Type) (G : ∀ i, SimpleGraph (V i)),
+            (∀ i, (G i).chromaticCardinal = ℵ_ 1) →
+              ∃ (W : Type) (H : SimpleGraph W), H.chromaticCardinal = ℵ₀ ∧ ∀ i, H ⊑ G i
+  context:
+    - open Erdos62
+    - open Erdos62.erdos_62
+    - open Erdos62.erdos_62.variants
+    - open Cardinal SimpleGraph
+  definitions: []
+added: 2026-12-13

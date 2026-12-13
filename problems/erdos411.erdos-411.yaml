@@ -1,0 +1,58 @@
+schema: 1
+id: erdos411.erdos-411
+title: Erdős Problem 411
+field: mathematics
+tier: proof
+statement: |-
+  Let $g_1=g(n)=n+\phi(n)$ and $g_k(n)=g(g_{k-1}(n))$. For which $n$ and $r$ is it true that
+  $g_{k+r}(n)=2g_k(n)$ for all large $k$?
+
+  Here `g^[k]` is the $k$-fold iterate of `g`. The known solutions with $r = 2$ include $n = 10$ and
+  $n = 94$ (see `erdos_411.variants.ten` and `erdos_411.variants.ninety_four`), and more generally
+  every $n$ whose orbit reaches $2^l p$ with $l \geq 1$ and $p \in \{2, 3, 5, 7, 35, 47\}$.
+
+  Because the condition is only required for all large $k$, it is a property of the tail of the
+  orbit and not of the seed: by [Ste25, §2.1] the case $r = 2$ reduces to the equation
+  $\phi(m) + \phi(m + \phi(m)) = m$ (OEIS A383044) applied to some iterate $m = g_k(n)$, and the
+  seed itself need not satisfy it. For instance $\phi(18) + \phi(18 + \phi(18)) = 14 \neq 18$, yet
+  $g(18) = 24$ does satisfy the equation, so $(18, 2)$ is a solution
+  (see `erdos_411.variants.eighteen`).
+ams:
+  - 11
+tags:
+  - erdos-problems
+references:
+  - label: erdosproblems.com/411
+    url: https://www.erdosproblems.com/411
+  - label: OEIS A383044
+    url: https://oeis.org/A383044
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/411.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/411.lean#L59
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«411»
+  decl: Erdos411.erdos_411
+  statement: |-
+    theorem erdos_411 :
+        {p : ℕ × ℕ | 0 < p.1 ∧ 0 < p.2 ∧ ∀ᶠ k in atTop, g^[k + p.2] p.1 = 2 * g^[k] p.1} =
+          erdos_411.answer
+  context:
+    - open Erdos411
+    - open Filter Nat
+  definitions:
+    - name: Erdos411.g
+      kind: def
+      text: |-
+        /-- The map $g(n) = n + \phi(n)$. -/
+        def g (n : ℕ) : ℕ := n + φ n
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/411.lean#L38
+    - name: Erdos411.erdos_411.answer
+      kind: def
+      text: "def erdos_411.answer : Set (ℕ × ℕ) := by sorry"
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/411.lean#L41
+added: 2026-12-13

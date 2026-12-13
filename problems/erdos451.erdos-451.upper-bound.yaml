@@ -1,0 +1,44 @@
+schema: 1
+id: erdos451.erdos-451.upper-bound
+title: Erdős Problem 451
+field: mathematics
+tier: proof
+statement: |-
+  In [Er79d] Erdős writes that probably $n_k<e^{o(k)}$.
+  Equivalently, for every $\epsilon>0$, we have $n_k<e^{\epsilon k}$ for all
+  sufficiently large $k$.
+ams:
+  - 11
+tags:
+  - erdos-problems
+references:
+  - label: erdosproblems.com/451
+    url: https://www.erdosproblems.com/451
+  - label: arXiv:2606.19863
+    url: https://arxiv.org/abs/2606.19863
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/451.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/451.lean#L283
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«451»
+  decl: Erdos451.erdos_451.upper_bound
+  statement: |-
+    theorem erdos_451.upper_bound :
+        ∀ ε : ℝ, 0 < ε → ∃ K : ℕ, ∀ k : ℕ, K ≤ k →
+        (least k : ℝ) < Real.exp (ε * (k : ℝ))
+  context:
+    - open Erdos451
+    - open Erdos451.erdos_451
+  definitions:
+    - name: Erdos451.least
+      kind: def
+      text: |-
+        /-- The least admissible integer $n_k$, extended to $k=0$. -/
+        def least (k : ℕ) : ℕ := Nat.find (exists_admissible k)
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/451.lean#L113
+added: 2026-12-13

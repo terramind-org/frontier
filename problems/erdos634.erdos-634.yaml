@@ -1,0 +1,56 @@
+schema: 1
+id: erdos634.erdos-634
+title: ErdosProblems/634
+field: mathematics
+tier: proof
+statement: |-
+  Find all positive integers $n$ such that there exists a triangle that can be cut into $n$
+  congruent triangles.
+ams:
+  - 52
+tags:
+  - erdos-problems
+  - answer-required
+references:
+  - label: erdosproblems.com/634
+    url: https://www.erdosproblems.com/634
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/634.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/634.lean#L77
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«634»
+  decl: Erdos634.erdos_634
+  statement: "theorem erdos_634 : erdos_634.answer = {n : ℕ | Triangle.IsCongruentTriangleTileable n}"
+  context:
+    - open Erdos634
+  definitions:
+    - name: Erdos634.Triangle
+      kind: abbrev
+      text: |-
+        /-- A nondegenerate triangle in the Euclidean plane. -/
+        abbrev Triangle := Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2))
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/634.lean#L31
+    - name: Erdos634.Triangle.IsCongruentTriangleTileable
+      kind: def
+      text: |-
+        /--
+        Some triangle can be partitioned into $n$ congruent triangles with disjoint interiors.
+        -/
+        def IsCongruentTriangleTileable (n : ℕ) : Prop :=
+          ∃ t : Triangle,
+            ∃ C : Finset Triangle,
+              C.card = n ∧
+              (∀ t₁ t₂ : C, t₁ ≠ t₂ → InteriorDisjoint t₁ t₂) ∧
+              (∀ t₁ t₂ : C, Congruent t₁ t₂) ∧
+              IsCoveredBy t C
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/634.lean#L57
+    - name: Erdos634.erdos_634.answer
+      kind: def
+      text: "def erdos_634.answer : Set ℕ := sorry"
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/634.lean#L70
+added: 2026-12-13

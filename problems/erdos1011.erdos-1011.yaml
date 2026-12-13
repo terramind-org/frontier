@@ -1,0 +1,51 @@
+schema: 1
+id: erdos1011.erdos-1011
+title: Erdős Problem 1011
+field: mathematics
+tier: proof
+statement: |-
+  Let $f_r(n)$ be minimal such that every graph on $n$ vertices with $\geq f_r(n)$ edges and
+  chromatic number $\geq r$ contains a triangle. Determine $f_r(n)$.
+ams:
+  - 5
+tags:
+  - erdos-problems
+references:
+  - label: erdosproblems.com/1011
+    url: https://www.erdosproblems.com/1011
+  - label: On minimal triangle-free 6-chromatic graphs
+    url: https://arxiv.org/abs/1707.07581
+  - label: Graph catalogue
+    url: https://houseofgraphs.org/TrianglefreeKChrom
+  - label: the five-colour threshold from order 80
+    url: https://github.com/KitaKen1/erdos-1011-lean/blob/c1a089df40579aa3cb1dc3f22c588834691d7176/lean-r5/R5Kernel/Final.lean#L6
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/1011.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/1011.lean#L53
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«1011»
+  decl: Erdos1011.erdos_1011
+  statement: "theorem erdos_1011 (r n : ℕ) : IsLeast (thresholds r n) (erdos_1011.answer r n)"
+  context:
+    - open Erdos1011
+    - open SimpleGraph
+  definitions:
+    - name: Erdos1011.thresholds
+      kind: def
+      text: |-
+        /-- Edge thresholds that force a triangle in every $n$-vertex graph of chromatic number at least
+        $r$. -/
+        def thresholds (r n : ℕ) : Set ℕ :=
+          {m | ∀ G : SimpleGraph (Fin n),
+            m ≤ G.edgeSet.ncard → r ≤ G.chromaticNumber → ¬ G.CliqueFree 3}
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/1011.lean#L40
+    - name: Erdos1011.erdos_1011.answer
+      kind: def
+      text: "def erdos_1011.answer (r n : ℕ) : ℕ := by sorry"
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/1011.lean#L46
+added: 2026-12-13

@@ -1,0 +1,44 @@
+schema: 1
+id: rotabasisconjecture.rota-basis-conjecture
+title: Rota's basis conjecture
+field: mathematics
+tier: proof
+statement: |-
+  **Rota's basis conjecture.** Let $M$ be a matroid of rank $n$ and let $B_1, \dots, B_n$ be
+  pairwise disjoint bases of $M$. Then there are pairwise disjoint bases $C_1, \dots, C_n$ of $M$
+  such that $|C_i \cap B_j| = 1$ for all $i$ and $j$.
+
+  Rota stated it in 1989; it was first published in [HR94]. It is known for $n \le 3$ [Cha95] and
+  for paving matroids [GeHu06].
+ams:
+  - 5
+tags:
+  - wikipedia
+references:
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/Rota%27s_basis_conjecture
+  - label: Open Problem Garden
+    url: http://www.openproblemgarden.org/op/rotas_basis_conjecture
+  - label: arXiv:1810.07462
+    url: https://arxiv.org/abs/1810.07462
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Wikipedia/RotaBasisConjecture.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/RotaBasisConjecture.lean#L70
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Wikipedia.RotaBasisConjecture
+  decl: RotaBasisConjecture.rota_basis_conjecture
+  statement: |-
+    theorem rota_basis_conjecture {α : Type*} (M : Matroid α) (n : ℕ) (hr : M.eRank = n)
+        (B : Fin n → Set α) (hB : ∀ i, M.IsBase (B i)) (hdisj : Pairwise (Disjoint on B)) :
+        ∃ C : Fin n → Set α, (∀ i, M.IsBase (C i)) ∧ Pairwise (Disjoint on C) ∧
+          ∀ i j, (C i ∩ B j).ncard = 1
+  context:
+    - open RotaBasisConjecture
+    - open Function
+  definitions: []
+added: 2026-12-13

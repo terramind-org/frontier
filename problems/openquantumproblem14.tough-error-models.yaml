@@ -1,0 +1,46 @@
+schema: 1
+id: openquantumproblem14.tough-error-models
+title: "Open Quantum Problem 14: Tough error models"
+field: mathematics
+tier: proof
+statement: |-
+  Open Quantum Problem 14: determine $c(e, n)$, the largest code dimension guaranteed for every
+  $e$-dimensional error model on $\mathbb{C}^n$.
+ams:
+  - 15
+  - 81
+  - 94
+tags:
+  - open-quantum-problems
+  - answer-required
+references: []
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/OpenQuantumProblems/14.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/OpenQuantumProblems/14.lean#L264
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.OpenQuantumProblems.«14»
+  decl: OpenQuantumProblem14.tough_error_models
+  statement: |-
+    theorem tough_error_models (e n : ℕ) (he : e ≤ n ^ 2) :
+        IsMaxGuaranteedCodeDim e n (tough_error_models.answer e n)
+  context:
+    - open OpenQuantumProblem14
+  definitions:
+    - name: OpenQuantumProblem14.IsMaxGuaranteedCodeDim
+      kind: def
+      text: |-
+        /-- $c$ is the largest code dimension guaranteed for every $e$-dimensional error model on
+        $\mathbb{C}^n$, i.e. $c = c(e, n)$. -/
+        def IsMaxGuaranteedCodeDim (e n c : ℕ) : Prop :=
+          GuaranteesCode e n c ∧ ∀ m : ℕ, GuaranteesCode e n m → m ≤ c
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/OpenQuantumProblems/14.lean#L114
+    - name: OpenQuantumProblem14.tough_error_models.answer
+      kind: def
+      text: "def tough_error_models.answer : ℕ → ℕ → ℕ := sorry"
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/OpenQuantumProblems/14.lean#L259
+added: 2026-12-13

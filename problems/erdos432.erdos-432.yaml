@@ -1,0 +1,55 @@
+schema: 1
+id: erdos432.erdos-432
+title: Erdős Problem 432
+field: mathematics
+tier: proof
+statement: |-
+  Let $A,B\subseteq \mathbb{N}$ be two infinite sets. How dense can $A+B$ be if all elements
+  of $A+B$ are pairwise relatively prime?
+
+  Asked by Straus, inspired by a problem of Ostmann (see Problem 431).
+
+  Here density is measured by the counting function $|(A+B)\cap\{1,\ldots,n\}|$.
+  The answer specifies the attainable asymptotic orders, up to positive constant factors,
+  represented by eventually nonnegative functions $f\colon\mathbb{N}\to\mathbb{R}$.
+ams:
+  - 11
+tags:
+  - erdos-problems
+references:
+  - label: erdosproblems.com/432
+    url: https://www.erdosproblems.com/432
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/432.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/432.lean#L64
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«432»
+  decl: Erdos432.erdos_432
+  statement: |-
+    theorem erdos_432 :
+        (erdos_432.answer : Set (ℕ → ℝ)) =
+          {f | (∀ᶠ n in atTop, 0 ≤ f n) ∧
+            ∃ A B : Set ℕ, A.Infinite ∧ B.Infinite ∧ (A + B).Pairwise Nat.Coprime ∧
+              (fun n ↦ (sumsetCounting A B n : ℝ)) =Θ[atTop] f}
+  context:
+    - open Erdos432
+    - open Filter
+    - open scoped Pointwise
+  definitions:
+    - name: Erdos432.sumsetCounting
+      kind: def
+      text: |-
+        /-- The number of distinct elements of $A+B$ in $\{1,\ldots,n\}$. -/
+        noncomputable def sumsetCounting (A B : Set ℕ) (n : ℕ) : ℕ :=
+          ((A + B) ∩ Set.Icc 1 n).ncard
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/432.lean#L36
+    - name: Erdos432.erdos_432.answer
+      kind: def
+      text: "def erdos_432.answer : Set (ℕ → ℝ) := by sorry"
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/432.lean#L51
+added: 2026-12-13

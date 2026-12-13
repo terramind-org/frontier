@@ -1,0 +1,41 @@
+schema: 1
+id: erdos1200.erdos-1200.variants.small-sieve
+title: "Erdős Problem 1200 (variant: small_sieve)"
+field: mathematics
+tier: proof
+statement: |-
+  In [ErRu80] the question is asked in the opposite direction: if $p_1<\cdots<p_k<x$ are primes
+  with $\sum\frac{1}{p_i}\leq C$ and $a_i\pmod{p_i}$ are any residue classes, must there always be
+  $\gg_C x$ many integers $1 \leq n<x$ avoiding all of them? A positive answer disproves
+  `erdos_1200`.
+ams:
+  - 11
+tags:
+  - erdos-problems
+  - variant
+references:
+  - label: erdosproblems.com/1200
+    url: https://www.erdosproblems.com/1200
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/1200.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/1200.lean#L61
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«1200»
+  decl: Erdos1200.erdos_1200.variants.small_sieve
+  statement: |-
+    theorem erdos_1200.variants.small_sieve :
+        ∀ C : ℝ, ∃ c > (0 : ℝ), ∀ᶠ x : ℕ in atTop, ∀ P : Finset ℕ, (∀ p ∈ P, p.Prime ∧ p < x) →
+          ∑ p ∈ P, (1 : ℝ) / p ≤ C → ∀ a : ℕ → ℕ,
+            c * x ≤ ((Finset.Ico 1 x).filter fun n ↦ ∀ p ∈ P, ¬ n ≡ a p [MOD p]).card
+  context:
+    - open Erdos1200
+    - open Erdos1200.erdos_1200
+    - open Erdos1200.erdos_1200.variants
+    - open Filter
+  definitions: []
+added: 2026-12-13

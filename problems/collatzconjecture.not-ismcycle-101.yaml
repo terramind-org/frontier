@@ -1,0 +1,52 @@
+schema: 1
+id: collatzconjecture.not-ismcycle-101
+title: Collatz conjecture (not_isMCycle_101)
+field: mathematics
+tier: proof
+statement: |-
+  It is open whether a non-trivial Collatz $101$-cycle exists (for $m \le 91$, see Hercher (2023)
+  [He23] and `not_isMCycle_of_le_91_of_barina`; for $m \le 95$, see Wang (2026) [Wa26]).
+ams:
+  - 11
+  - 37
+tags:
+  - wikipedia
+references:
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/Collatz_conjecture
+  - label: erdosproblems.com/1135
+    url: https://www.erdosproblems.com/1135
+  - label: DOI
+    url: https://doi.org/10.1007/s11227-025-07337-0
+  - label: DOI
+    url: https://doi.org/10.5281/zenodo.21017296
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Wikipedia/CollatzConjecture.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/CollatzConjecture.lean#L162
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Wikipedia.CollatzConjecture
+  decl: CollatzConjecture.not_isMCycle_101
+  statement: "theorem not_isMCycle_101 (n : ℕ) (hn : 2 < n) : ¬ IsMCycle 101 n"
+  context:
+    - open CollatzConjecture
+  definitions:
+    - name: CollatzConjecture.IsMCycle
+      kind: def
+      text: |-
+        /--
+        A positive integer $n$ lies on a Collatz $m$-cycle if the orbit of $n$ under `collatzShortcut` is
+        periodic with some positive period $p$ containing $p$ distinct elements and exactly $m$ local minima.
+        -/
+        def IsMCycle (m n : ℕ) : Prop :=
+          0 < n ∧ ∃ p > 0, collatzShortcut^[p] n = n ∧
+            ((List.range p).map (collatzShortcut^[·] n)).Nodup ∧
+            ((Finset.range p).filter fun i =>
+              collatzShortcut^[i + 1] n < collatzShortcut^[i] n ∧
+              collatzShortcut^[i + 1] n < collatzShortcut^[i + 2] n).card = m
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/CollatzConjecture.lean#L106
+added: 2026-12-13

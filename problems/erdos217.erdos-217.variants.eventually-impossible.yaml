@@ -1,0 +1,39 @@
+schema: 1
+id: erdos217.erdos-217.variants.eventually-impossible
+title: "Erdős Problem 217 (variant: eventually_impossible)"
+field: mathematics
+tier: proof
+statement: Erdős believed that crescent configurations do not exist for all sufficiently large $n$.
+ams:
+  - 5
+  - 52
+tags:
+  - erdos-problems
+  - variant
+references:
+  - label: Erdős Problem 217
+    url: https://www.erdosproblems.com/217
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/217.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/217.lean#L48
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«217»
+  decl: Erdos217.erdos_217.variants.eventually_impossible
+  statement: |-
+    theorem erdos_217.variants.eventually_impossible :
+        ∃ N : ℕ, ∀ n ≥ N, ¬ (0 < n ∧ ∃ P : Finset ℝ²,
+          P.card = n ∧ InGeneralPosition (P : Set ℝ²) ∧
+            (distanceSet P).card = n - 1 ∧
+            (distanceSet P).image (distanceMultiplicity P) = Finset.Icc 1 (n - 1))
+  context:
+    - open Erdos217
+    - open Erdos217.erdos_217
+    - open Erdos217.erdos_217.variants
+    - open EuclideanGeometry
+  definitions: []
+added: 2026-12-13

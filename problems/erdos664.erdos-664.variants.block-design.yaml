@@ -7,8 +7,7 @@ statement: |-
   In [Er81] the condition $\lvert A_i\cap A_j\rvert\leq 1$ for all $i\neq j$ is replaced by every
   two points in $\{1,\ldots,n\}$ being contained in exactly one $A_i$, that is,
   $A_1,\ldots,A_m$ is a pairwise balanced block design. The bound $\lvert A_i\rvert>c\sqrt{n}$ is
-  kept, only the condition $c<1$ is omitted. This weaker version remains open, although Alon
-  conjectures the answer there to also be no.
+  kept, only the condition $c<1$ is omitted. The answer is no, disproved by Jiaxi Nie [Ni26].
 ams:
   - 5
 tags:
@@ -20,20 +19,37 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/ErdosProblems/664.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/664.lean#L79
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/664.lean#L81
   licence: Apache-2.0
-upstream_status: open
+upstream_status: solved
+upstream_resolution:
+  note: |-
+    In [Er81] the condition $\lvert A_i\cap A_j\rvert\leq 1$ for all $i\neq j$ is replaced by every
+    two points in $\{1,\ldots,n\}$ being contained in exactly one $A_i$, that is,
+    $A_1,\ldots,A_m$ is a pairwise balanced block design. The bound $\lvert A_i\rvert>c\sqrt{n}$ is
+    kept, only the condition $c<1$ is omitted. The answer is no, disproved by Jiaxi Nie [Ni26].
+  references: []
+  citations:
+    - key: Er81
+      text: Erdős, P., _On the combinatorial problems which I would most like to see solved_. Combinatorica (1981), 25-42
+    - key: Ni26
+      text: Nie, Jiaxi, _Block Designs with Large Transversal–Block Intersections_. arXiv:2609.07736 (2026)
+      url: https://arxiv.org/abs/2609.07736
+  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000060&version=1
+  detected:
+    commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+    date: 2026-12-13
 lean:
   module: FormalConjectures.ErdosProblems.«664»
   decl: Erdos664.erdos_664.variants.block_design
   statement: |-
     theorem erdos_664.variants.block_design :
-        ∀ c : ℝ, 0 < c → ∃ K : ℕ, ∀ (n m : ℕ) (A : Fin m → Finset (Fin n)),
+        ¬ (∀ c : ℝ, 0 < c → ∃ K : ℕ, ∀ (n m : ℕ) (A : Fin m → Finset (Fin n)),
           (∀ i, c * √n < (A i).card) → (∀ x y : Fin n, x ≠ y → ∃! i, x ∈ A i ∧ y ∈ A i) →
             ∃ B : Finset (Fin n), (∀ i, (B ∩ A i).Nonempty) ∧
-              ∀ i, (B ∩ A i).card ≤ K
+              ∀ i, (B ∩ A i).card ≤ K)
   context:
     - open Erdos664
     - open Erdos664.erdos_664

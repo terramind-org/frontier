@@ -1,0 +1,61 @@
+schema: 1
+id: seymoursecondneighborhoodconjecture.seymour-second-neighborhood-conjecture
+title: Seymour's second neighbourhood conjecture (1990)
+field: mathematics
+tier: proof
+statement: |-
+  **Seymour's second neighbourhood conjecture (1990).**
+
+  Every finite oriented graph with at least one vertex has a vertex $v$ whose second
+  out-neighbourhood is at least as large as its first: $|N^{++}(v)| \ge |N^{+}(v)|$.
+ams:
+  - 5
+tags:
+  - wikipedia
+references:
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/Second_neighborhood_problem
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Wikipedia/SeymourSecondNeighborhoodConjecture.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/SeymourSecondNeighborhoodConjecture.lean#L66
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Wikipedia.SeymourSecondNeighborhoodConjecture
+  decl: SeymourSecondNeighborhoodConjecture.seymour_second_neighborhood_conjecture
+  statement: |-
+    theorem seymour_second_neighborhood_conjecture :
+        ∀ {V : Type} [Fintype V] [DecidableEq V] [Nonempty V] (D : Digraph V) [DecidableRel D.Adj],
+          IsOriented D → ∃ v, (outNeighbors D v).card ≤ (secondOutNeighbors D v).card
+  context:
+    - open SeymourSecondNeighborhoodConjecture
+    - open Finset
+    - "variable {V : Type*} [Fintype V] [DecidableEq V]"
+  definitions:
+    - name: SeymourSecondNeighborhoodConjecture.IsOriented
+      kind: def
+      text: |-
+        /-- A digraph is an **oriented graph** if it has no loops and no pair of opposite arcs. -/
+        def IsOriented (D : Digraph V) : Prop :=
+          (∀ v, ¬ D.Adj v v) ∧ ∀ u v, D.Adj u v → ¬ D.Adj v u
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/SeymourSecondNeighborhoodConjecture.lean#L45
+    - name: SeymourSecondNeighborhoodConjecture.outNeighbors
+      kind: def
+      text: |-
+        /-- The (first) out-neighbourhood `N⁺(v)` of `v`: the vertices `w` with an arc `v → w`. -/
+        def outNeighbors (D : Digraph V) [DecidableRel D.Adj] (v : V) : Finset V :=
+          univ.filter fun w => D.Adj v w
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/SeymourSecondNeighborhoodConjecture.lean#L49
+    - name: SeymourSecondNeighborhoodConjecture.secondOutNeighbors
+      kind: def
+      text: |-
+        /-- The **second out-neighbourhood** `N⁺⁺(v)` of `v`: the vertices at directed distance exactly
+        `2` from `v`, i.e. those `w ≠ v` that are not out-neighbours of `v` but are out-neighbours of
+        some out-neighbour of `v`. -/
+        def secondOutNeighbors (D : Digraph V) [DecidableRel D.Adj] (v : V) : Finset V :=
+          univ.filter fun w => w ≠ v ∧ ¬ D.Adj v w ∧ ∃ u, D.Adj v u ∧ D.Adj u w
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/SeymourSecondNeighborhoodConjecture.lean#L53
+added: 2026-12-13

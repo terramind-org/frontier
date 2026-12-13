@@ -1,0 +1,62 @@
+schema: 1
+id: frobergconjecture.froberg-conjecture.variants.infinite-field
+title: "The Fröberg conjecture on Hilbert series of generic ideals (variant: infinite_field)"
+field: mathematics
+tier: proof
+statement: |-
+  **Fröberg's conjecture over an infinite field** [Fr85, p. 120] (not stated separately on
+  Wikipedia): the same existence statement over an arbitrary infinite base field $K$.
+ams:
+  - 13
+  - 14
+tags:
+  - wikipedia
+  - variant
+references:
+  - label: "Wikipedia: Fröberg conjecture"
+    url: https://en.wikipedia.org/wiki/Fr%C3%B6berg_conjecture
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Wikipedia/FrobergConjecture.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/FrobergConjecture.lean#L121
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Wikipedia.FrobergConjecture
+  decl: FrobergConjecture.froberg_conjecture.variants.infinite_field
+  statement: |-
+    theorem froberg_conjecture.variants.infinite_field
+        (K : Type*) [Field K] [Infinite K]
+        (n r : ℕ) (hn : 1 ≤ n) (d : Fin r → ℕ) (hd : ∀ j, 1 ≤ d j) :
+        ∃ f : Fin r → MvPolynomial (Fin n) K,
+          (∀ j, (f j).IsHomogeneous (d j)) ∧
+          ∀ t : ℕ,
+            quotientHilbertFunction (Ideal.span (Set.range f)) t =
+              frobergTruncatedCoeff n d t
+  context:
+    - open FrobergConjecture
+    - open FrobergConjecture.froberg_conjecture
+    - open FrobergConjecture.froberg_conjecture.variants
+  definitions:
+    - name: FrobergConjecture.frobergTruncatedCoeff
+      kind: def
+      text: |-
+        /-- Fröberg's predicted Hilbert function [Fr85, p. 120]: `frobergRawCoeff n d t` while all
+        coefficients `0 ≤ u ≤ t` are strictly positive, and `0` from the first nonpositive coefficient
+        onward (since $(R / I)_u = 0$ forces $(R / I)_t = 0$ for all $t \ge u$). -/
+        def frobergTruncatedCoeff (n : ℕ) {r : ℕ} (d : Fin r → ℕ) (t : ℕ) : ℕ :=
+          if ∀ u ≤ t, 0 < frobergRawCoeff n d u then (frobergRawCoeff n d t).toNat else 0
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/FrobergConjecture.lean#L60
+    - name: FrobergConjecture.quotientHilbertFunction
+      kind: def
+      text: |-
+        /-- Degree-$t$ Hilbert function $\dim_K (K[x_1, \dots, x_n] / I)_t$ of the graded quotient by a
+        homogeneous ideal $I$, defined via `MvPolynomial.hilbertFunction`. -/
+        noncomputable def quotientHilbertFunction {K : Type*} [Field K] {n : ℕ}
+            (I : Ideal (MvPolynomial (Fin n) K)) (t : ℕ) : ℕ :=
+          Module.finrank K (MvPolynomial.homogeneousSubmodule (Fin n) K t) -
+            MvPolynomial.hilbertFunction I t
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/FrobergConjecture.lean#L66
+added: 2026-12-13

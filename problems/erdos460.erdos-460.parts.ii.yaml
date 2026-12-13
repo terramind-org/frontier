@@ -1,0 +1,40 @@
+schema: 1
+id: erdos460.erdos-460.parts.ii
+title: Erdős Problem 460 (ii)
+field: mathematics
+tier: proof
+statement: |-
+  Does the sum restricted to those $a_i$ for which $n-a_i$ is divisible by some
+  prime $\leq a_i$ tend to infinity as $n\to\infty$?
+ams:
+  - 11
+tags:
+  - erdos-problems
+references:
+  - label: erdosproblems.com/460
+    url: https://www.erdosproblems.com/460
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/460.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/460.lean#L80
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«460»
+  decl: Erdos460.erdos_460.parts.ii
+  statement: "theorem erdos_460.parts.ii : Filter.Tendsto (properSum true) Filter.atTop Filter.atTop"
+  context:
+    - open Erdos460
+    - open Erdos460.erdos_460
+    - open Erdos460.erdos_460.parts
+  definitions:
+    - name: Erdos460.properSum
+      kind: def
+      text: |-
+        noncomputable def properSum (includeZero : Bool) (n : ℕ) : ℝ := by
+          classical
+          exact ∑ a ∈ (selected includeZero n).filter (Proper n), (1 : ℝ) / (a : ℝ)
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/460.lean#L57
+added: 2026-12-13

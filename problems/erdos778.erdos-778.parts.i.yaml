@@ -1,0 +1,46 @@
+schema: 1
+id: erdos778.erdos-778.parts.i
+title: Erdős Problem 778 (i)
+field: mathematics
+tier: proof
+statement: |-
+  Does Bob have a winning strategy in the clique game on $K_n$ for every $n \ge 3$? Erdős believed
+  that he does [Gu83].
+
+  For $n = 2$ Alice wins by claiming the only edge.
+ams:
+  - 5
+  - 91
+tags:
+  - erdos-problems
+references:
+  - label: erdosproblems.com/778
+    url: https://www.erdosproblems.com/778
+  - label: arXiv:2410.18304
+    url: https://arxiv.org/abs/2410.18304
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/778.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/778.lean#L122
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«778»
+  decl: Erdos778.erdos_778.parts.i
+  statement: "theorem erdos_778.parts.i : ∀ n ≥ 3, ¬ AliceWinsClique n"
+  context:
+    - open Erdos778
+    - open Erdos778.erdos_778
+    - open Erdos778.erdos_778.parts
+  definitions:
+    - name: Erdos778.AliceWinsClique
+      kind: def
+      text: |-
+        /-- Alice wins the clique game `Clique(n)`: one edge per turn each, and Alice wins if her
+        clique number is strictly larger than Bob's. -/
+        def AliceWinsClique (n : ℕ) : Prop :=
+          BiasedFirstWins n 1 1 fun red blue ↦ (graphOf blue).cliqueNum < (graphOf red).cliqueNum
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/778.lean#L92
+added: 2026-12-13

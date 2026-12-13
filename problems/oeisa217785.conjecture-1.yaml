@@ -13,12 +13,16 @@ tags:
 references:
   - label: A217785
     url: https://oeis.org/A217785
+  - label: yingchen066/lhd-extremal-graphs-lean
+    url: https://github.com/yingchen066/lhd-extremal-graphs-lean
+  - label: PALOMAR-2026-12-04-000016
+    url: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/OEIS/217785.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/OEIS/217785.lean#L101
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/OEIS/217785.lean#L106
   licence: Apache-2.0
 upstream_status: open
 lean:
@@ -36,5 +40,5 @@ lean:
         /-- `polyP n s` is the sum $\sum_{k=0}^{n-1} (k+1) s^k$. -/
         def polyP (n s : ℕ) : ℕ :=
           ∑ k ∈ Finset.range n, (k + 1) * s ^ k
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/OEIS/217785.lean#L34
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/OEIS/217785.lean#L39
 added: 2026-11-17

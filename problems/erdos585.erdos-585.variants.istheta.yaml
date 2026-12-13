@@ -1,0 +1,56 @@
+schema: 1
+id: erdos585.erdos-585.variants.istheta
+title: "Erdős Problem 585 (variant: isTheta)"
+field: mathematics
+tier: proof
+statement: |-
+  What is the maximum number of edges that a graph on $n$ vertices can have if it does not contain
+  two edge-disjoint cycles with the same vertex set? Here the question asks for the order of growth.
+ams:
+  - 5
+tags:
+  - erdos-problems
+  - variant
+  - answer-required
+references:
+  - label: erdosproblems.com/585
+    url: https://www.erdosproblems.com/585
+  - label: arXiv:2404.07190
+    url: https://arxiv.org/abs/2404.07190
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/585.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/585.lean#L74
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«585»
+  decl: Erdos585.erdos_585.variants.isTheta
+  statement: |-
+    theorem erdos_585.variants.isTheta :
+        (fun n ↦ (maxEdges n : ℝ)) =Θ[atTop] erdos_585.variants.isTheta.answer
+  context:
+    - open Erdos585
+    - open Erdos585.erdos_585
+    - open Erdos585.erdos_585.variants
+    - open SimpleGraph Filter
+  definitions:
+    - name: Erdos585.maxEdges
+      kind: def
+      text: |-
+        /--
+        `maxEdges n` is the maximum number of edges of a graph on `n` vertices that does not contain two
+        edge-disjoint cycles with the same vertex set. The set of edge counts contains `0` (the edgeless
+        graph) and is bounded by `n.choose 2`, so the supremum is attained.
+        -/
+        noncomputable def maxEdges (n : ℕ) : ℕ :=
+          sSup {m | ∃ G : SimpleGraph (Fin n), ¬ HasTwoEdgeDisjointCyclesSameVertexSet G ∧
+            G.edgeSet.ncard = m}
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/585.lean#L48
+    - name: Erdos585.erdos_585.variants.isTheta.answer
+      kind: def
+      text: "def erdos_585.variants.isTheta.answer : ℕ → ℝ := sorry"
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/585.lean#L67
+added: 2026-12-13

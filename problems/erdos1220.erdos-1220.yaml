@@ -1,0 +1,50 @@
+schema: 1
+id: erdos1220.erdos-1220
+title: Erdős Problem 1220
+field: mathematics
+tier: proof
+statement: |-
+  Let $\lambda$ be a singular cardinal such that both $\lambda$ and $\mathrm{cf}(\lambda)$ are
+  $\aleph_0$-inaccessible. Does $\lambda \to (\lambda, \aleph_1)^2$ hold?
+
+  A cardinal $\kappa$ is $\aleph_0$-inaccessible if $\mu^{\aleph_0} < \kappa$ for every cardinal
+  $\mu < \kappa$. In the partition relation, colour $0$ asks for a homogeneous set of size
+  $\lambda$ and colour $1$ asks for one of size $\aleph_1$.
+
+  A problem of Erdős, Hajnal, and Rado [ErHa71], who note that the answer is positive under GCH.
+  The affirmative answer is not provable in ZFC: [PALOMAR-2026-09-26-000001] is a Lean 4 proof,
+  adapting the forcing of [ShSt87, §3], that some model of ZFC contains such a $\lambda$ with
+  $\lambda \not\to (\lambda, \aleph_1)^2$.
+ams:
+  - 3
+  - 5
+tags:
+  - erdos-problems
+references:
+  - label: erdosproblems.com/1220
+    url: https://www.erdosproblems.com/1220
+  - label: PALOMAR-2026-09-26-000001
+    url: https://palomar-registry.org/entry?id=PALOMAR-2026-09-26-000001&version=1
+  - label: source
+    url: https://github.com/jbaelaw/erdos1220-lean/tree/9cb81ffa48ffb766127c7e485ccef77bd4160868
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/1220.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/1220.lean#L58
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«1220»
+  decl: Erdos1220.erdos_1220
+  statement: |-
+    theorem erdos_1220 :
+        ∀ lam : Cardinal.{u}, lam.IsSingular →
+          (∀ μ < lam, μ ^ ℵ₀ < lam) → (∀ μ < lam.ord.cof, μ ^ ℵ₀ < lam.ord.cof) →
+          cardinalPartitionRel lam 2 2 (fun i => if (i : Ordinal) = 0 then lam else ℵ_ 1)
+  context:
+    - open Erdos1220
+    - open Cardinal Order Combinatorics
+  definitions: []
+added: 2026-12-13

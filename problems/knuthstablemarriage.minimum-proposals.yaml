@@ -1,0 +1,51 @@
+schema: 1
+id: knuthstablemarriage.minimum-proposals
+title: Knuth's extremal conjectures for stable marriage (minimum_proposals)
+field: mathematics
+tier: proof
+statement: |-
+  Knuth asks whether the expected number of proposals is always at least $(n+1)H_n-n$.
+  The lower bound is attained when all women have the same ranking of men.
+ams:
+  - 5
+  - 60
+  - 91
+tags:
+  - paper
+references:
+  - label: An Exact Analysis of Stable Allocation
+    url: https://doi.org/10.1006/jagm.1996.0020
+  - label: preprint
+    url: https://arxiv.org/pdf/math/9503235#page=8
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Paper/KnuthStableMarriage.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Paper/KnuthStableMarriage.lean#L71
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Paper.KnuthStableMarriage
+  decl: KnuthStableMarriage.minimum_proposals
+  statement: |-
+    theorem minimum_proposals (n : ℕ) (hn : 1 ≤ n) (Q : Priorities n) :
+        (n + 1 : ℝ) * (harmonic n : ℝ) - n ≤ expectedProposals Q
+  context:
+    - open KnuthStableMarriage
+  definitions:
+    - name: KnuthStableMarriage.Priorities
+      kind: abbrev
+      text: |-
+        /-- A fixed profile of women's rankings of men. -/
+        abbrev Priorities (n : ℕ) := Fin n → Equiv.Perm (Fin n)
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Paper/KnuthStableMarriage.lean#L37
+    - name: KnuthStableMarriage.expectedProposals
+      kind: def
+      text: |-
+        /-- Expected number of proposals, averaging over the independent uniform rankings of all men. -/
+        noncomputable def expectedProposals {n : ℕ} (Q : Priorities n) : ℝ :=
+          (∑ P : Priorities n, (StableMarriage.numProposals ⟨P, Q⟩ : ℝ)) /
+            Fintype.card (Priorities n)
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Paper/KnuthStableMarriage.lean#L40
+added: 2026-12-13

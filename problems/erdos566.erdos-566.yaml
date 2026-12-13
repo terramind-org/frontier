@@ -9,6 +9,8 @@ statement: |-
 
   In other words: if $G$ is sparse (every induced subgraph on $k$ vertices has $≤ 2k-3$ edges),
   is $G$ Ramsey size linear?
+
+  Disproved by Howe, Huffman, Kohlmeyer, and Kruer [HHKK26].
 ams:
   - 5
 tags:
@@ -16,20 +18,33 @@ tags:
 references:
   - label: erdosproblems.com/566
     url: https://www.erdosproblems.com/566
+  - label: hexagon:2611.00786v1
+    url: https://hexagonmath.org/2611.00786v1
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/ErdosProblems/566.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/566.lean#L43
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/566.lean#L50
   licence: Apache-2.0
-upstream_status: open
+upstream_status: solved
+upstream_resolution:
+  note: Disproved by Howe, Huffman, Kohlmeyer, and Kruer [HHKK26].
+  references: []
+  citations:
+    - key: HHKK26
+      text: Howe, W., Huffman, G., Kohlmeyer, J., and Kruer, L., _A locally sparse graph with superlinear Ramsey growth_, hexagon:2611.00786v1 (2026)
+      url: https://hexagonmath.org/2611.00786v1
+  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000004&version=1
+  detected:
+    commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+    date: 2026-12-13
 lean:
   module: FormalConjectures.ErdosProblems.«566»
   decl: Erdos566.erdos_566
   statement: |-
     theorem erdos_566 :
-        ∀ (p : ℕ) (G : SimpleGraph (Fin p)),
+        ¬ ∀ (p : ℕ) (G : SimpleGraph (Fin p)),
           (∀ S : Finset (Fin p), 2 ≤ S.card → (G.induce S).edgeSet.ncard ≤ 2 * S.card - 3) →
           G.IsRamseySizeLinear
   context:

@@ -4,8 +4,11 @@ title: "Hadamard's conjecture (variant: «167»)"
 field: mathematics
 tier: proof
 statement: |-
-  The smallest order for which no Hadamard matrix is presently known is $668 = 4 * 167$.
-  Is `hadamardConstant` larger than $668$?
+  There exists a Hadamard matrix of order $668 = 4 * 167$, so `hadamardConstant` is larger
+  than $668$.
+
+  See the [order-668 construction](https://x.com/__alpoge__/status/2087504785952182273)
+  by Levent Alpöge et al. (2026).
 ams:
   - 15
 tags:
@@ -18,14 +21,30 @@ references:
     url: https://teorth.github.io/optimizationproblems/constants/23a.html
   - label: Résolution d'une question relative aux déterminants
     url: https://gallica.bnf.fr/ark:/12148/bpt6k486252g/f400.image.r
+  - label: order-668 construction
+    url: https://x.com/__alpoge__/status/2087504785952182273
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/Wikipedia/Hadamard.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Wikipedia/Hadamard.lean#L212
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/Hadamard.lean#L216
   licence: Apache-2.0
-upstream_status: open
+upstream_status: solved
+upstream_resolution:
+  note: |-
+    There exists a Hadamard matrix of order $668 = 4 * 167$, so `hadamardConstant` is larger
+    than $668$.
+
+    See the [order-668 construction](https://x.com/__alpoge__/status/2087504785952182273)
+    by Levent Alpöge et al. (2026).
+  references:
+    - label: order-668 construction
+      url: https://x.com/__alpoge__/status/2087504785952182273
+  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-08-17-000002&version=1
+  detected:
+    commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+    date: 2026-12-13
 lean:
   module: FormalConjectures.Wikipedia.Hadamard
   decl: Hadamard.HadamardConjecture.variants.«167»
@@ -45,5 +64,5 @@ lean:
         @[optimization_constant "23a"]
         noncomputable def hadamardConstant : ℕ∞ :=
           ⨅ (k : ℕ) (_ : ¬ ∃ M, IsHadamard (n := 4 * k) M), (4 * k : ℕ∞)
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Wikipedia/Hadamard.lean#L156
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/Hadamard.lean#L156
 added: 2026-10-18

@@ -1,0 +1,53 @@
+schema: 1
+id: arxiv.2605.14229.lm-diameter-attains-gap-bound
+title: Linear-multiplicity rulers
+field: mathematics
+tier: proof
+statement: |-
+  Is the integer adjacent-gap lower bound for an LM ruler attained for every positive number
+  of marks? The rulers are translated so that their least mark is zero.
+ams:
+  - 5
+  - 11
+  - 94
+tags:
+  - arxiv
+references:
+  - label: Optimal Diameters of High Multiplicity $g$-Golomb Rulers
+    url: https://arxiv.org/abs/2605.14229
+  - label: OEIS A392517
+    url: https://oeis.org/A392517
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Arxiv/2605.14229/LinearMultiplicityRulers.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2605.14229/LinearMultiplicityRulers.lean#L143
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Arxiv.«2605.14229».LinearMultiplicityRulers
+  decl: Arxiv.«2605.14229».lm_diameter_attains_gap_bound
+  statement: |-
+    theorem lm_diameter_attains_gap_bound :
+        ∀ n : ℕ, 1 ≤ n → ∃ A : Finset ℕ,
+          0 ∈ A ∧ A.card = n ∧ IsLMRuler A ∧ A.sup id = gapLowerBound n
+  context:
+    - open Arxiv
+    - open Arxiv.«2605.14229»
+  definitions:
+    - name: Arxiv.«2605.14229».IsLMRuler
+      kind: def
+      text: |-
+        /-- Every positive difference $d$ occurs at most $d-1$ times. -/
+        def IsLMRuler (A : Finset ℕ) : Prop :=
+          ∀ d ∈ Finset.Icc 1 (A.sup id), differenceCount A d ≤ d - 1
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2605.14229/LinearMultiplicityRulers.lean#L43
+    - name: Arxiv.«2605.14229».gapLowerBound
+      kind: def
+      text: |-
+        /-- Sum the first $n-1$ entries in the gap list $2,3,3,4,4,4,\ldots$. -/
+        def gapLowerBound (n : ℕ) : ℕ :=
+          (((List.range n).flatMap fun i => List.replicate (i + 1) (i + 2)).take (n - 1)).sum
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2605.14229/LinearMultiplicityRulers.lean#L51
+added: 2026-12-13

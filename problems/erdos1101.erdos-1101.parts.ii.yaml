@@ -1,6 +1,6 @@
 schema: 1
 id: erdos1101.erdos-1101.parts.ii
-title: Erdős Problem 1101 (ii)
+title: Erdős Problem 1101
 field: mathematics
 tier: proof
 statement: 2. There is a good sequence with sub-exponential growth.
@@ -11,14 +11,23 @@ tags:
 references:
   - label: erdosproblems.com/1101
     url: https://www.erdosproblems.com/1101
+  - label: PALOMAR-2026-12-05-000020
+    url: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000020
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/ErdosProblems/1101.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/1101.lean#L67
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/1101.lean#L72
   licence: Apache-2.0
-upstream_status: open
+upstream_status: solved
+upstream_resolution:
+  note: formal-conjectures marks this `category research solved` and links a formal proof; its docstring adds nothing more.
+  references: []
+  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000020
+  detected:
+    commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+    date: 2026-12-13
 lean:
   module: FormalConjectures.ErdosProblems.«1101»
   decl: Erdos1101.erdos_1101.parts.ii
@@ -46,5 +55,5 @@ lean:
           ∀ ε > 0, ∀ᶠ x in atTop,
             ∀ k, A u k < x →
               (A u (k + 1) : ℝ) - A u k < (1 + ε) * (t u x : ℝ) * (∏' i : ℕ, (1 - 1 / (u i : ℝ)))⁻¹
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/1101.lean#L46
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/1101.lean#L50
 added: 2026-10-18

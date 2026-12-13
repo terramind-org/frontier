@@ -1,6 +1,6 @@
 schema: 1
 id: erdos700.erdos-700.parts.ii
-title: Erdős Problem 700 (ii)
+title: Erdős Problem 700
 field: mathematics
 tier: proof
 statement: |-
@@ -11,6 +11,12 @@ statement: |-
   Erdős–Szekeres [ErSz78] could not prove this. (Since $f(n) \ge p(n)$, the least prime factor of
   $n$, there are infinitely many $n$ — those of the form $p^2$ — with $f(n) \ge n^{1/2}$; the
   question asks for the strict inequality.) Here $f(n) > n^{1/2}$ is written as `(f n) ^ 2 > n`.
+
+  The answer is yes. A proof by GPT 5.6 Sol Pro, prompted by Price [Pr26], gives infinitely many
+  products $n = pqr$ of three primes with $f(n) = pq > n^{1/2}$; erdosproblems.com records it as
+  accepted. Tresmontant [Tr26] gives an elementary proof: $f(pqr) > (pqr)^{1/2}$ for all primes
+  $p < q < r$ with $q - p < r - q$ and $2(r - p)^2 < p$, and there are infinitely many such
+  triples.
 ams:
   - 11
 tags:
@@ -20,14 +26,41 @@ references:
     url: https://www.erdosproblems.com/700
   - label: OEIS A091963
     url: https://oeis.org/A091963
+  - label: Manuscript
+    url: https://www.overleaf.com/read/pmnwkfnhhxhn#82956e
+  - label: proof claims
+    url: https://www.erdosproblems.com/forum/thread/700/proof-claims
+  - label: Submission
+    url: https://erdosproblemaday.com/submission/yzwb6a
+  - label: review
+    url: https://erdosproblemaday.com/day/700-tresmontant-elementary-proof-of-b-checked
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/ErdosProblems/700.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/700.lean#L121
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/700.lean#L134
   licence: Apache-2.0
-upstream_status: open
+upstream_status: solved
+upstream_resolution:
+  note: |-
+    The answer is yes. A proof by GPT 5.6 Sol Pro, prompted by Price [Pr26], gives infinitely many
+    products $n = pqr$ of three primes with $f(n) = pq > n^{1/2}$; erdosproblems.com records it as
+    accepted. Tresmontant [Tr26] gives an elementary proof: $f(pqr) > (pqr)^{1/2}$ for all primes
+    $p < q < r$ with $q - p < r - q$ and $2(r - p)^2 < p$, and there are infinitely many such
+    triples.
+  references: []
+  citations:
+    - key: Pr26
+      text: GPT 5.6 Sol Pro, prompted by Price, L., _Large Binomial GCDs_ (2026). Manuscript, listed among the proof claims for this problem
+      url: https://www.overleaf.com/read/pmnwkfnhhxhn#82956e
+    - key: Tr26
+      text: Tresmontant, A., _Independent proof of part (b) of Problem 700_ (2026). Submission to Erdős Problem a Day, with its review
+      url: https://erdosproblemaday.com/submission/yzwb6a
+  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000028
+  detected:
+    commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+    date: 2026-12-13
 lean:
   module: FormalConjectures.ErdosProblems.«700»
   decl: Erdos700.erdos_700.parts.ii
@@ -47,5 +80,5 @@ lean:
         `n < 4`.) -/
         noncomputable def f (n : ℕ) : ℕ :=
           sInf {m | ∃ k, 1 < k ∧ k ≤ n / 2 ∧ m = Nat.gcd n (n.choose k)}
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/700.lean#L40
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/700.lean#L46
 added: 2026-10-18

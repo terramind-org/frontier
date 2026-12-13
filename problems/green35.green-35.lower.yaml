@@ -1,18 +1,23 @@
 schema: 1
 id: green35.green-35.lower
-title: Ben Green's Open Problem 35
+title: Ben Green's Open Problem 35 (lower)
 field: mathematics
 tier: proof
 statement: |-
   Lower bound for $c(p)$ for $1 < p \le \infty$, improving the known value $\sqrt{4/7}$ at
   $p = 2$ or the known value $0.64$ at $p = \infty$.
+
+  Martin and O'Bryant [MO07, Corollary 2.8] prove $\|f \ast f\|_2^2 \ge 1.14915$ for densities
+  supported on $[-1/4, 1/4]$, which rescales to $\|f \ast f\|_2^2 \ge 0.574575$ on $[0, 1]$. So
+  $c(2) \ge 0.758 > \sqrt{4/7}$. White [Wh22, Theorem 1] improves this to
+  $c(2)^2 \ge 0.574635728$.
+  The answer is informative only at $p = 2$ and is `0` otherwise.
 ams:
   - 26
   - 28
   - 42
 tags:
   - greens-open-problems
-  - answer-required
 references:
   - label: Ben Green's Open Problem 35
     url: https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.35
@@ -28,14 +33,29 @@ references:
     url: https://arxiv.org/abs/2511.02864
   - label: YD26
     url: https://arxiv.org/abs/2601.16175
+  - label: MO07
+    url: https://arxiv.org/abs/math/0410004
+  - label: Wh22
+    url: https://arxiv.org/abs/2210.16437
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/GreensOpenProblems/35.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/GreensOpenProblems/35.lean#L72
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/GreensOpenProblems/35.lean#L84
   licence: Apache-2.0
-upstream_status: open
+upstream_status: solved
+upstream_resolution:
+  note: |-
+    Martin and O'Bryant [MO07, Corollary 2.8] prove $\|f \ast f\|_2^2 \ge 1.14915$ for densities
+    supported on $[-1/4, 1/4]$, which rescales to $\|f \ast f\|_2^2 \ge 0.574575$ on $[0, 1]$. So
+    $c(2) \ge 0.758 > \sqrt{4/7}$. White [Wh22, Theorem 1] improves this to
+    $c(2)^2 \ge 0.574635728$.
+    The answer is informative only at $p = 2$ and is `0` otherwise.
+  references: []
+  detected:
+    commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+    date: 2026-12-13
 lean:
   module: FormalConjectures.GreensOpenProblems.«35»
   decl: Green35.green_35.lower
@@ -56,9 +76,11 @@ lean:
         /-- The infimum of $\|f \ast f\|_p$ over unit-interval densities. -/
         noncomputable def c (p : ℝ≥0∞) : ℝ≥0∞ :=
           sInf { r | ∃ f, IsUnitIntervalDensity f ∧ r = eLpNorm (f ⋆ f) p }
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/GreensOpenProblems/35.lean#L63
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/GreensOpenProblems/35.lean#L68
     - name: Green35.green_35.lower.answer
       kind: def
-      text: "def green_35.lower.answer : ℝ≥0∞ → ℝ≥0∞ := sorry"
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/GreensOpenProblems/35.lean#L67
+      text: |-
+        noncomputable def green_35.lower.answer : ℝ≥0∞ → ℝ≥0∞ :=
+          fun p ↦ if p = 2 then 0.758 else 0
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/GreensOpenProblems/35.lean#L72
 added: 2026-10-18

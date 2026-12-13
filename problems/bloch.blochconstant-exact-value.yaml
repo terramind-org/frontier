@@ -29,9 +29,9 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/Wikipedia/Bloch.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Wikipedia/Bloch.lean#L170
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/Bloch.lean#L170
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
@@ -47,8 +47,8 @@ upstream_resolution:
       text: Zhang, T., *The Bloch constant is strictly smaller than the Ahlfors–Grunsky value*, arXiv:2610.16808 (2026)
       url: https://arxiv.org/abs/2610.16808
   detected:
-    commit: 456aa8e806ab2f916496ef86b15079411a7cad62
-    date: 2026-12-09
+    commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+    date: 2026-12-13
 lean:
   module: FormalConjectures.Wikipedia.Bloch
   decl: Bloch.blochConstant_exact_value
@@ -70,5 +70,5 @@ lean:
         noncomputable def blochConstant : ℝ :=
           sSup {B : ℝ | ∀ f : ℂ → ℂ, DifferentiableOn ℂ f (ball 0 1) → deriv f 0 = 1 →
             ∃ S, IsOpen S ∧ S ⊆ ball 0 1 ∧ ∃ x, f '' S = ball x B ∧ InjOn f S}
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Wikipedia/Bloch.lean#L130
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/Bloch.lean#L130
 added: 2026-10-18

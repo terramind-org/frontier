@@ -1,0 +1,38 @@
+schema: 1
+id: erdos576.erdos-576.variants.three-dimensional
+title: "Erdős Problem 576 (variant: three_dimensional)"
+field: mathematics
+tier: proof
+statement: |-
+  In [Er74c], [Er81], and [Er93], Erdős asked whether
+  $\mathrm{ex}(n;Q_3)\asymp n^{8/5}$.
+ams:
+  - 5
+tags:
+  - erdos-problems
+  - variant
+references:
+  - label: erdosproblems.com/576
+    url: https://www.erdosproblems.com/576
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/576.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/576.lean#L64
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«576»
+  decl: Erdos576.erdos_576.variants.three_dimensional
+  statement: |-
+    theorem erdos_576.variants.three_dimensional :
+        (fun n : ℕ => (extremalNumber n (hypercube 3) : ℝ)) =Θ[atTop]
+            (fun n : ℕ => (n : ℝ) ^ (8 / 5 : ℝ))
+  context:
+    - open Erdos576
+    - open Erdos576.erdos_576
+    - open Erdos576.erdos_576.variants
+    - open Asymptotics Filter SimpleGraph
+  definitions: []
+added: 2026-12-13

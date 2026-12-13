@@ -1,0 +1,48 @@
+schema: 1
+id: erdos404.erdos-404.parts.ii
+title: Erdős Problem 404 (ii)
+field: mathematics
+tier: proof
+statement: |-
+  If $f(a,p)$ is the greatest such $k$, how does this function behave?
+
+  The function takes values in $\mathbb{N}\cup\{\infty\}$, allowing unbounded exponents.
+ams:
+  - 11
+tags:
+  - erdos-problems
+references:
+  - label: erdosproblems.com/404
+    url: https://www.erdosproblems.com/404
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/404.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/404.lean#L87
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«404»
+  decl: Erdos404.erdos_404.parts.ii
+  statement: |-
+    theorem erdos_404.parts.ii :
+        (fun (a : ℕ+) (p : Nat.Primes) => f a p) = erdos_404.parts.ii.answer
+  context:
+    - open Erdos404
+    - open Erdos404.erdos_404
+    - open Erdos404.erdos_404.parts
+    - open Filter
+  definitions:
+    - name: Erdos404.f
+      kind: def
+      text: |-
+        /-- The supremum of the attainable exponents, with $\infty$ for unbounded exponents. -/
+        noncomputable def f (a p : ℕ) : ℕ∞ :=
+          sSup {v : ℕ∞ | ∃ k : ℕ, Achievable a p k ∧ v = (k : ℕ∞)}
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/404.lean#L39
+    - name: Erdos404.erdos_404.parts.ii.answer
+      kind: def
+      text: "def erdos_404.parts.ii.answer : ℕ+ → Nat.Primes → ℕ∞ := by sorry"
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/404.lean#L79
+added: 2026-12-13

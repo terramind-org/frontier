@@ -1,0 +1,42 @@
+schema: 1
+id: arxiv.2312.06629.every-period-occurs
+title: A family of iterated maps on natural numbers (every_period_occurs)
+field: mathematics
+tier: proof
+statement: |-
+  For every `l ≥ 2`, there are a prime `p` and `k ≥ 1` such that the orbit of `p` under `φ_k` is
+  eventually periodic with period exactly `l`.
+ams:
+  - 11
+tags:
+  - arxiv
+references:
+  - label: A Family of Iterated Maps on Natural Numbers
+    url: https://arxiv.org/abs/2312.06629
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Arxiv/2312.06629/IteratedPrimeMaps.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2312.06629/IteratedPrimeMaps.lean#L57
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Arxiv.«2312.06629».IteratedPrimeMaps
+  decl: Arxiv.«2312.06629».every_period_occurs
+  statement: |-
+    theorem every_period_occurs :
+        ∀ l : ℕ, 2 ≤ l → ∃ p : ℕ, p.Prime ∧ ∃ k : ℕ, 0 < k ∧
+          ∃ n : ℕ, Function.minimalPeriod (phi k) ((phi k)^[n] p) = l
+  context:
+    - open Arxiv
+    - open Arxiv.«2312.06629»
+  definitions:
+    - name: Arxiv.«2312.06629».phi
+      kind: def
+      text: |-
+        /-- The map `φ_k` on integers `x ≥ 2`: `x + k` for a prime `x`, and the largest prime divisor of
+        `x` for a composite `x`. -/
+        def phi (k x : ℕ) : ℕ := if x.Prime then x + k else x.primeFactors.sup id
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2312.06629/IteratedPrimeMaps.lean#L39
+added: 2026-12-13

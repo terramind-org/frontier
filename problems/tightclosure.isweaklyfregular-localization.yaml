@@ -1,0 +1,45 @@
+schema: 1
+id: tightclosure.isweaklyfregular-localization
+title: Tight closure and localization of weak $F$-regularity
+field: mathematics
+tier: proof
+statement: |-
+  **Localization problem for weak $F$-regularity** [HH90]: does weak $F$-regularity of a
+  Noetherian commutative ring $R$ of prime characteristic $p$ always pass to localizations
+  $S^{-1} R$ (making $R$ $F$-regular)? (When $0 \in S$, `Localization S` is the zero ring, in
+  which every ideal equals $\top$ and `IsWeaklyFRegular` holds trivially.)
+ams:
+  - 13
+tags:
+  - wikipedia
+references:
+  - label: "Wikipedia: Tight closure"
+    url: https://en.wikipedia.org/wiki/Tight_closure
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Wikipedia/TightClosure.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/TightClosure.lean#L148
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Wikipedia.TightClosure
+  decl: TightClosure.isWeaklyFRegular_localization
+  statement: |-
+    theorem isWeaklyFRegular_localization :
+        ∀ (p : ℕ) [Fact p.Prime] (R : Type) [CommRing R] [IsNoetherianRing R] [CharP R p]
+          (S : Submonoid R),
+          IsWeaklyFRegular p R → IsWeaklyFRegular p (Localization S)
+  context:
+    - open TightClosure
+  definitions:
+    - name: TightClosure.IsWeaklyFRegular
+      kind: def
+      text: |-
+        /-- A commutative ring `R` of prime characteristic `p` is *weakly $F$-regular* if every ideal
+        `I` of `R` is tightly closed ($I^* = I$). -/
+        def IsWeaklyFRegular (p : ℕ) (R : Type*) [CommRing R] : Prop :=
+          ∀ (I : Ideal R) (x : R), InTightClosure p I x → x ∈ I
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/TightClosure.lean#L60
+added: 2026-12-13

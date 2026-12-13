@@ -1,0 +1,46 @@
+schema: 1
+id: oeisa98550.below-diagonal-density
+title: The Yellowstone permutation
+field: mathematics
+tier: proof
+statement: |-
+  OEIS Conjecture 6 states:
+  "6. The value of |{k=1,..,n: a(k)<=k}|/n tends to 1/2."
+  Thus $\#\{1\le k\le n : a(k)\le k\}/n \to 1/2$, including fixed points.
+ams:
+  - 11
+tags:
+  - oeis
+references:
+  - label: OEIS A098550
+    url: https://oeis.org/A098550
+  - label: The Yellowstone Permutation
+    url: https://arxiv.org/abs/1501.01669
+  - label: Official initial terms
+    url: https://oeis.org/A098550/b098550.txt
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/OEIS/98550.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/OEIS/98550.lean#L186
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.OEIS.«98550»
+  decl: OeisA98550.below_diagonal_density
+  statement: |-
+    theorem below_diagonal_density :
+        Filter.Tendsto (fun n : ℕ => (belowDiagonalCount n : ℝ) / (n : ℝ))
+          Filter.atTop (nhds (1 / 2 : ℝ))
+  context:
+    - open OeisA98550
+  definitions:
+    - name: OeisA98550.belowDiagonalCount
+      kind: def
+      text: |-
+        /-- The number of official indices through $n$ whose term is at or below the diagonal. -/
+        def belowDiagonalCount (n : ℕ) : ℕ :=
+          ((Finset.Icc 1 n).filter (fun k => a k ≤ k)).card
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/OEIS/98550.lean#L159
+added: 2026-12-13

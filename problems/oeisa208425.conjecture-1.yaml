@@ -17,9 +17,9 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/OEIS/208425.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/OEIS/208425.lean#L62
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/OEIS/208425.lean#L62
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
@@ -27,8 +27,8 @@ upstream_resolution:
   references: []
   formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000046&version=1
   detected:
-    commit: 456aa8e806ab2f916496ef86b15079411a7cad62
-    date: 2026-12-09
+    commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+    date: 2026-12-13
 lean:
   module: FormalConjectures.OEIS.«208425»
   decl: OeisA208425.conjecture_1
@@ -45,5 +45,5 @@ lean:
         $a(n) = \sum_{k=0}^n \binom{n}{k} \binom{n-k}{k} \binom{n+k}{k}$. -/
         def a (n : ℕ) : ℕ :=
           ∑ k ∈ Finset.range (n + 1), n.choose k * (n - k).choose k * (n + k).choose k
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/OEIS/208425.lean#L35
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/OEIS/208425.lean#L35
 added: 2026-11-17

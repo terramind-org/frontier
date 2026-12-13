@@ -8,6 +8,9 @@ statement: |-
   $f:\{A : A\subseteq X\}\to X$ so that for every $Y\subseteq X$ with $\lvert Y\rvert \geq H(n)$
   we have $\left\{ f(A) : A\subseteq Y\right\}=X$.
   Prove that $H(n)-\log_2 n \to \infty$.
+
+  This is false (Howe, Huffman, Kohlmeyer, and Kruer, 2026): $H(n) - \log_2 n = O(1)$
+  (the linked formal proof establishes $H(2^{8k}) \le 8k + 31$ for all $k \ge 30$).
 ams:
   - 5
 tags:
@@ -18,17 +21,26 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/ErdosProblems/624.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/624.lean#L60
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/624.lean#L65
   licence: Apache-2.0
-upstream_status: open
+upstream_status: solved
+upstream_resolution:
+  note: |-
+    This is false (Howe, Huffman, Kohlmeyer, and Kruer, 2026): $H(n) - \log_2 n = O(1)$
+    (the linked formal proof establishes $H(2^{8k}) \le 8k + 31$ for all $k \ge 30$).
+  references: []
+  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000016&version=1
+  detected:
+    commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+    date: 2026-12-13
 lean:
   module: FormalConjectures.ErdosProblems.«624»
   decl: Erdos624.erdos_624
   statement: |-
     theorem erdos_624 :
-        atTop.Tendsto (fun n : ℕ => H n - Real.logb 2 (n : ℝ)) atTop
+        ¬ atTop.Tendsto (fun n : ℕ => H n - Real.logb 2 (n : ℝ)) atTop
   context:
     - open Erdos624
     - open Filter Finset
@@ -45,5 +57,5 @@ lean:
           if 0 < n then
             sInf {m : ℕ | ExistsEventuallySurjective n m}
           else 0
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/624.lean#L43
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/624.lean#L43
 added: 2026-10-18

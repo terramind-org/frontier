@@ -4,12 +4,15 @@ title: The Petersen colouring conjecture (Jaeger 1988)
 field: mathematics
 tier: proof
 statement: |-
-  **The Petersen colouring conjecture (Jaeger 1988).**
+  **Disproof of the Petersen colouring conjecture (Jaeger 1988).**
 
-  Every bridgeless cubic graph has a Petersen colouring: an edge colouring by the edges of the
-  Petersen graph such that the three edges at each vertex are mapped onto the three edges at
-  some vertex of the Petersen graph. Jaeger showed that this conjecture implies both the
-  Berge–Fulkerson conjecture and the cycle double cover conjecture.
+  Jaeger conjectured that every bridgeless cubic graph has a Petersen colouring: an edge colouring
+  by the edges of the Petersen graph such that the three edges at each vertex are mapped onto the
+  three edges at some vertex of the Petersen graph. Jaeger showed that this conjecture would imply
+  both the Berge–Fulkerson conjecture and the cycle double cover conjecture.
+
+  The conjecture is **false**, disproved in 2026 by Goedgebeur, Jooken, Máčajová, Mattiolo,
+  Mazzuoccolo, and Ulyanov [GJMMMU26] via an explicit `52`-vertex bridgeless cubic counterexample.
 ams:
   - 5
 tags:
@@ -20,19 +23,39 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/Wikipedia/PetersenColoringConjecture.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Wikipedia/PetersenColoringConjecture.lean#L63
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/PetersenColoringConjecture.lean#L70
   licence: Apache-2.0
-upstream_status: open
+upstream_status: solved
+upstream_resolution:
+  note: |-
+    **Disproof of the Petersen colouring conjecture (Jaeger 1988).**
+
+    Jaeger conjectured that every bridgeless cubic graph has a Petersen colouring: an edge colouring
+    by the edges of the Petersen graph such that the three edges at each vertex are mapped onto the
+    three edges at some vertex of the Petersen graph. Jaeger showed that this conjecture would imply
+    both the Berge–Fulkerson conjecture and the cycle double cover conjecture.
+
+    The conjecture is **false**, disproved in 2026 by Goedgebeur, Jooken, Máčajová, Mattiolo,
+    Mazzuoccolo, and Ulyanov [GJMMMU26] via an explicit `52`-vertex bridgeless cubic counterexample.
+  references: []
+  citations:
+    - key: GJMMMU26
+      text: 'Goedgebeur, J., Jooken, J., Máčajová, E., Mattiolo, D., Mazzuoccolo, G., and Ulyanov, N. (2026). "Disproving the Petersen Coloring Conjecture: Theoretical Analysis and an Infinite Family of Counterexamples." arXiv:2608.10028'
+      url: https://arxiv.org/abs/2608.10028
+  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000061&version=1
+  detected:
+    commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+    date: 2026-12-13
 lean:
   module: FormalConjectures.Wikipedia.PetersenColoringConjecture
   decl: PetersenColoringConjecture.petersen_coloring_conjecture
   statement: |-
     theorem petersen_coloring_conjecture :
-        ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
+        ¬ (∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
           (∀ v, G.degree v = 3) → G.IsBridgeless →
-          ∃ φ : Sym2 V → Sym2 PetersenVertex, IsPetersenColoring G φ
+          ∃ φ : Sym2 V → Sym2 PetersenVertex, IsPetersenColoring G φ)
   context:
     - open PetersenColoringConjecture
     - open SimpleGraph Finset
@@ -51,5 +74,5 @@ lean:
           ∀ v : V, ∃ w : PetersenVertex,
             (G.incidenceFinset v).image φ = petersenGraph.incidenceFinset w ∧
               Set.InjOn φ (G.incidenceFinset v : Set (Sym2 V))
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Wikipedia/PetersenColoringConjecture.lean#L43
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/PetersenColoringConjecture.lean#L46
 added: 2026-11-17

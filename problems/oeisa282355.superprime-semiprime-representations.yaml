@@ -1,0 +1,40 @@
+schema: 1
+id: oeisa282355.superprime-semiprime-representations
+title: Sums of a prime with prime index and a semiprime
+field: mathematics
+tier: proof
+statement: '"Conjecture: $a(n) > 0$ for all $n > 527$"'
+ams:
+  - 11
+tags:
+  - oeis
+references:
+  - label: A282355
+    url: https://oeis.org/A282355
+  - label: A006450
+    url: https://oeis.org/A006450
+  - label: A001358
+    url: https://oeis.org/A001358
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/OEIS/282355.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/OEIS/282355.lean#L103
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.OEIS.«282355»
+  decl: OeisA282355.superprime_semiprime_representations
+  statement: "theorem superprime_semiprime_representations : ∀ n : ℕ, 527 < n → 0 < a n"
+  context:
+    - open OeisA282355
+  definitions:
+    - name: OeisA282355.a
+      kind: def
+      text: |-
+        /-- The number of superprime summands $p \le n$ for which $n-p$ is semiprime. -/
+        def a (n : ℕ) : ℕ :=
+          ((Finset.range (n + 1)).filter fun p => IsSuperprime p ∧ Nat.IsSemiprime (n - p)).card
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/OEIS/282355.lean#L42
+added: 2026-12-13

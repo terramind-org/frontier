@@ -1,0 +1,49 @@
+schema: 1
+id: erdos404.erdos-404.parts.i
+title: Erdős Problem 404 (i)
+field: mathematics
+tier: proof
+statement: |-
+  For which integers $a\geq 1$ and primes $p$ is there a finite upper bound on those $k$
+  such that there are $a=a_1<\cdots<a_n$ with
+  $$p^k \mid (a_1!+\cdots+a_n!)?$$
+ams:
+  - 11
+tags:
+  - erdos-problems
+references:
+  - label: erdosproblems.com/404
+    url: https://www.erdosproblems.com/404
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/404.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/404.lean#L74
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«404»
+  decl: Erdos404.erdos_404.parts.i
+  statement: |-
+    theorem erdos_404.parts.i :
+        {(a, p) : ℕ × ℕ | 1 ≤ a ∧ p.Prime ∧
+          ∃ K : ℕ, ∀ k : ℕ, Achievable a p k → k ≤ K} = erdos_404.parts.i.answer
+  context:
+    - open Erdos404
+    - open Erdos404.erdos_404
+    - open Erdos404.erdos_404.parts
+    - open Filter
+  definitions:
+    - name: Erdos404.Achievable
+      kind: def
+      text: |-
+        /-- Some sum of distinct factorials starting at $a!$ is divisible by $p^k$. -/
+        def Achievable (a p k : ℕ) : Prop :=
+          ∃ s : Finset ℕ, a ∈ s ∧ (∀ n ∈ s, a ≤ n) ∧ p ^ k ∣ ∑ n ∈ s, n.factorial
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/404.lean#L35
+    - name: Erdos404.erdos_404.parts.i.answer
+      kind: def
+      text: "def erdos_404.parts.i.answer : Set (ℕ × ℕ) := by sorry"
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/404.lean#L66
+added: 2026-12-13

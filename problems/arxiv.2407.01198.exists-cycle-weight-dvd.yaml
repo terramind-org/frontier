@@ -1,0 +1,46 @@
+schema: 1
+id: arxiv.2407.01198.exists-cycle-weight-dvd
+title: Cycles of weight divisible by $k$
+field: mathematics
+tier: proof
+statement: |-
+  **Conjecture.** For $k \ge 2$, every finite simple graph with minimum degree at least
+  $k + 1$ and any integer weights on its vertices and edges has a cycle whose weight is divisible
+  by $k$.
+ams:
+  - 5
+tags:
+  - arxiv
+references:
+  - label: Cycles of weight divisible by $k$
+    url: https://arxiv.org/abs/2407.01198
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Arxiv/2407.01198/CyclesOfWeightDivisibleByK.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2407.01198/CyclesOfWeightDivisibleByK.lean#L51
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Arxiv.«2407.01198».CyclesOfWeightDivisibleByK
+  decl: Arxiv.«2407.01198».exists_cycle_weight_dvd
+  statement: |-
+    theorem exists_cycle_weight_dvd (k : ℕ) (hk : 2 ≤ k) {V : Type*} [Fintype V] (G : SimpleGraph V)
+        [DecidableRel G.Adj] (hG : k + 1 ≤ G.minDegree) (wv : V → ℤ) (we : Sym2 V → ℤ) :
+        ∃ (v : V) (c : G.Walk v v), c.IsCycle ∧ (k : ℤ) ∣ cycleWeight wv we c
+  context:
+    - open Arxiv
+    - open Arxiv.«2407.01198»
+    - open SimpleGraph
+  definitions:
+    - name: Arxiv.«2407.01198».cycleWeight
+      kind: def
+      text: |-
+        /-- The weight of a cycle $c$ in a graph with vertex weights `wv` and edge weights `we`: the sum
+        of the weights of the vertices and of the edges on $c$. -/
+        def cycleWeight {V : Type*} {G : SimpleGraph V} {v : V} (wv : V → ℤ) (we : Sym2 V → ℤ)
+            (c : G.Walk v v) : ℤ :=
+          (c.support.tail.map wv).sum + (c.edges.map we).sum
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2407.01198/CyclesOfWeightDivisibleByK.lean#L41
+added: 2026-12-13

@@ -1,0 +1,55 @@
+schema: 1
+id: arxiv.1602.03722.binary-golay-other-lengths
+title: Binary Golay pair lengths
+field: mathematics
+tier: proof
+statement: |-
+  Is there a binary Golay pair whose length is outside the family $2^a10^b26^c$?
+  This is Question 5.2.4 of Schmidt's survey.
+ams:
+  - 5
+  - 94
+tags:
+  - arxiv
+references:
+  - label: Sequences with small correlation
+    url: https://doi.org/10.1007/s10623-015-0154-7
+  - label: Author's text
+    url: https://arxiv.org/abs/1602.03722
+  - label: OEIS A036975
+    url: https://oeis.org/A036975
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Arxiv/1602.03722/BinaryGolayLengths.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/1602.03722/BinaryGolayLengths.lean#L119
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Arxiv.«1602.03722».BinaryGolayLengths
+  decl: Arxiv.«1602.03722».binary_golay_other_lengths
+  statement: |-
+    theorem binary_golay_other_lengths :
+        ∃ a b : List ℤ, IsBinaryGolayPair a b ∧ ¬ KnownLength a.length
+  context:
+    - open Arxiv
+    - open Arxiv.«1602.03722»
+  definitions:
+    - name: Arxiv.«1602.03722».IsBinaryGolayPair
+      kind: def
+      text: |-
+        /-- A positive-length binary pair whose autocorrelations cancel at every nonzero lag. -/
+        def IsBinaryGolayPair (a b : List ℤ) : Prop :=
+          0 < a.length ∧ a.length = b.length ∧ IsBinarySequence a ∧ IsBinarySequence b ∧
+            ∀ k ∈ Finset.Ico 1 a.length,
+              aperiodicAutocorrelation a k + aperiodicAutocorrelation b k = 0
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/1602.03722/BinaryGolayLengths.lean#L47
+    - name: Arxiv.«1602.03722».KnownLength
+      kind: def
+      text: |-
+        /-- The multiplicative family of known binary Golay pair lengths. -/
+        def KnownLength (n : ℕ) : Prop :=
+          ∃ a b c : ℕ, n = 2 ^ a * 10 ^ b * 26 ^ c
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/1602.03722/BinaryGolayLengths.lean#L57
+added: 2026-12-13

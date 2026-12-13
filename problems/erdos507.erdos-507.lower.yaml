@@ -3,7 +3,11 @@ id: erdos507.erdos-507.lower
 title: Erdős Problem 507 (lower)
 field: mathematics
 tier: proof
-statement: Estimate a lower bound for$\alpha(n)$.
+statement: |-
+  Estimate a lower bound for$\alpha(n)$.
+
+  OpenAI [OAI26, Theorem 1.1] claims the answer $n \mapsto n^{-2+\eta}$ for some $\eta > 0$, in an
+  unrefereed preprint (`erdos_507.variants.lower_power`).
 ams:
   - 51
 tags:
@@ -15,9 +19,9 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/ErdosProblems/507.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/507.lean#L85
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/507.lean#L91
   licence: Apache-2.0
 upstream_status: open
 lean:
@@ -41,17 +45,17 @@ lean:
         noncomputable def α (n : ℕ) : ℝ :=
           sSup (minTriangleArea '' { S : Finset ℝ² |
             S.card = n ∧ ↑S ⊆ Metric.closedBall (0 : ℝ²) 1 ∧ ¬ Collinear ℝ (S : Set ℝ²) })
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/507.lean#L51
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/507.lean#L54
     - name: Erdos507.lowerBest
       kind: def
       text: |-
         /--
-        Current best lower bound [KPS82].
+        The lower bound of [KPS82].
         -/
         noncomputable def lowerBest (n : ℕ) : ℝ := Real.log n / (n : ℝ) ^ 2
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/507.lean#L58
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/507.lean#L61
     - name: Erdos507.erdos_507.lower.answer
       kind: def
       text: "def erdos_507.lower.answer : ℕ → ℝ := sorry"
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/507.lean#L79
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/507.lean#L82
 added: 2026-10-18

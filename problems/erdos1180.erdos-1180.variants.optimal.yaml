@@ -16,14 +16,14 @@ tags:
 references:
   - label: erdosproblems.com/1180
     url: https://www.erdosproblems.com/1180
-  - label: PALOMAR-2026-10-12-000005
-    url: https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-12-000005&version=1
+  - label: Lean proofs of the quantitative bounds
+    url: https://github.com/linrock/math-proofs/blob/ba96303b34a95ac458958c1eb0bbdee54733484a/erdos-1180/Solution.lean#L83-L103
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/ErdosProblems/1180.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/1180.lean#L116
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/1180.lean#L125
   licence: Apache-2.0
 upstream_status: open
 lean:
@@ -49,5 +49,5 @@ lean:
         def Represents (ε : ℝ) (p : ℕ) (a : ZMod p) (s : Multiset ℕ) : Prop :=
           (∀ n ∈ s, 1 ≤ n ∧ (n : ℝ) ≤ (p : ℝ) ^ ε ∧ n.Coprime p) ∧
             (s.map fun n : ℕ ↦ (n : ZMod p)⁻¹).sum = a
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/1180.lean#L40
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/1180.lean#L40
 added: 2026-10-18

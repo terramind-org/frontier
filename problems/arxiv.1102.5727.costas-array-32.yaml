@@ -1,0 +1,43 @@
+schema: 1
+id: arxiv.1102.5727.costas-array-32
+title: A Costas array of order 32
+field: mathematics
+tier: proof
+statement: Does a Costas array of order $32$ exist?
+ams:
+  - 5
+  - 94
+tags:
+  - arxiv
+references:
+  - label: Open problems in Costas arrays
+    url: https://arxiv.org/abs/1102.5727
+  - label: Universal Costas Matrices
+    url: https://arxiv.org/abs/2602.03407
+  - label: OEIS A008404
+    url: https://oeis.org/A008404
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Arxiv/1102.5727/CostasArray32.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/1102.5727/CostasArray32.lean#L94
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Arxiv.«1102.5727».CostasArray32
+  decl: Arxiv.«1102.5727».costas_array_32
+  statement: "theorem costas_array_32 : ∃ f : Equiv.Perm (Fin 32), IsCostas f"
+  context:
+    - open Arxiv
+    - open Arxiv.«1102.5727»
+  definitions:
+    - name: Arxiv.«1102.5727».IsCostas
+      kind: def
+      text: |-
+        /-- Distinct pairs of dots, ordered by column, have distinct displacement vectors. -/
+        def IsCostas {n : ℕ} (f : Equiv.Perm (Fin n)) : Prop :=
+          ∀ i j k l : Fin n, i < j → k < l →
+            displacement f i j = displacement f k l → i = k ∧ j = l
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/1102.5727/CostasArray32.lean#L43
+added: 2026-12-13

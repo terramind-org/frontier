@@ -1,0 +1,46 @@
+schema: 1
+id: cubicalgridtriangles.normalized-count-has-limit
+title: A limit for the number of triangle shapes in a cubical grid
+field: mathematics
+tier: proof
+statement: |-
+  Huber asks: "It is natural to ask whether" $a(n)\sqrt{\log n}/n^6$ "has a limit."
+  Does this normalized number of congruence classes converge to a finite real number?
+ams:
+  - 5
+  - 11
+  - 51
+tags:
+  - paper
+references:
+  - label: Congruence Classes of Triangles in a Cubical Grid
+    url: https://zenodo.org/records/23158188
+  - label: OEIS A400001
+    url: https://oeis.org/A400001
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Paper/CubicalGridTriangles.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Paper/CubicalGridTriangles.lean#L166
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Paper.CubicalGridTriangles
+  decl: CubicalGridTriangles.normalized_count_has_limit
+  statement: |-
+    theorem normalized_count_has_limit :
+        ∃ L : ℝ, Tendsto (fun n : ℕ =>
+          (a n : ℝ) * Real.sqrt (Real.log (n : ℝ)) / (n : ℝ) ^ 6) atTop (𝓝 L)
+  context:
+    - open CubicalGridTriangles
+    - open Filter
+    - open scoped Topology
+  definitions:
+    - name: CubicalGridTriangles.a
+      kind: def
+      text: |-
+        /-- The number of congruence classes, with the official index starting at zero. -/
+        def a (n : ℕ) : ℕ := (triangleClasses n).card
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Paper/CubicalGridTriangles.lean#L82
+added: 2026-12-13

@@ -1,0 +1,53 @@
+schema: 1
+id: albertcyclicityproblem.albert-cyclicity-problem
+title: Albert's cyclicity problem for prime-degree division algebras
+field: mathematics
+tier: proof
+statement: |-
+  **Albert's cyclicity problem**: is every prime-degree central division $K$-algebra $D$ with
+  prime degree $p \ge 5$ ($\dim_K D = p^2$) a cyclic division algebra?
+ams:
+  - 12
+  - 16
+tags:
+  - wikipedia
+references:
+  - label: "Wikipedia: Brauer group"
+    url: https://en.wikipedia.org/wiki/Brauer_group#Cyclic_algebras
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Wikipedia/AlbertCyclicityProblem.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/AlbertCyclicityProblem.lean#L118
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Wikipedia.AlbertCyclicityProblem
+  decl: AlbertCyclicityProblem.albert_cyclicity_problem
+  statement: |-
+    theorem albert_cyclicity_problem :
+        ∀ (p : ℕ), p.Prime → 5 ≤ p →
+          ∀ (K D : Type) [Field K] [DivisionRing D] [Algebra K D]
+            [Algebra.IsCentral K D] [FiniteDimensional K D],
+            Module.finrank K D = p ^ 2 → IsCyclicDivisionAlgebra K D
+  context:
+    - open AlbertCyclicityProblem
+  definitions:
+    - name: AlbertCyclicityProblem.IsCyclicDivisionAlgebra
+      kind: def
+      text: |-
+        /-- A finite-dimensional division $K$-algebra $D$ is *cyclic* if it admits a $K$-algebra
+        embedding from a finite cyclic Galois extension $L / K$ satisfying $[L : K]^2 = [D : K]$
+        (a cyclic maximal subfield when $D$ is central over $K$; see [GS17, Proposition 2.5.2]). Centrality
+        (`Algebra.IsCentral K D`) is assumed separately in the theorems below rather than bundled into this
+        predicate. -/
+        def IsCyclicDivisionAlgebra (K : Type u) [Field K] (D : Type u) [DivisionRing D]
+            [Algebra K D] : Prop :=
+          ∃ (L : Type u) (_ : Field L) (_ : Algebra K L) (_ : FiniteDimensional K L),
+            Nonempty (L →ₐ[K] D) ∧
+            IsGalois K L ∧
+            IsCyclic (L ≃ₐ[K] L) ∧
+            Module.finrank K L ^ 2 = Module.finrank K D
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/AlbertCyclicityProblem.lean#L49
+added: 2026-12-13

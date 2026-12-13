@@ -26,9 +26,9 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/ErdosProblems/111.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/111.lean#L89
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/111.lean#L89
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
@@ -42,8 +42,8 @@ upstream_resolution:
       url: https://github.com/plasma-ai/erdos-111
   formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-19-000007
   detected:
-    commit: 456aa8e806ab2f916496ef86b15079411a7cad62
-    date: 2026-12-09
+    commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+    date: 2026-12-13
 lean:
   module: FormalConjectures.ErdosProblems.«111»
   decl: Erdos111.erdos_111
@@ -65,5 +65,5 @@ lean:
         after deleting at most $h_G(n)$ edges." -/
         noncomputable def hG {V : Type*} (G : SimpleGraph V) (n : ℕ) : ℕ :=
           sSup {k : ℕ | ∃ S : Set V, S.ncard = n ∧ bipartiteDistance (G.induce S) = k}
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/111.lean#L65
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/111.lean#L65
 added: 2026-11-17

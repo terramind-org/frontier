@@ -1,0 +1,40 @@
+schema: 1
+id: oeisa166.perfect-power
+title: Derangement numbers
+field: mathematics
+tier: proof
+statement: |-
+  "Conjecture: a(n) with n > 2 is a perfect power only for n = 4 with a(4) = 3^2."
+  — Zhi-Wei Sun, January 9, 2025, [A000166](https://oeis.org/A000166).
+
+  For $n>2$, the only perfect power among the derangement numbers is $a(4)=3^2$.
+ams:
+  - 5
+  - 11
+tags:
+  - oeis
+references:
+  - label: A000166
+    url: https://oeis.org/A000166
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/OEIS/166.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/OEIS/166.lean#L86
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.OEIS.«166»
+  decl: OeisA166.perfect_power
+  statement: "theorem perfect_power : ∀ n : ℕ, 2 < n → Nat.IsPerfectPower (a n) → n = 4"
+  context:
+    - open OeisA166
+  definitions:
+    - name: OeisA166.a
+      kind: def
+      text: |-
+        /-- The number of permutations of $n$ elements with no fixed points. -/
+        def a (n : ℕ) : ℕ := numDerangements n
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/OEIS/166.lean#L35
+added: 2026-12-13

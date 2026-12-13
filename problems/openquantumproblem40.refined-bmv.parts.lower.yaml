@@ -1,0 +1,63 @@
+schema: 1
+id: openquantumproblem40.refined-bmv.parts.lower
+title: "Open Quantum Problem 40: Refinement of the Bessis–Moussa–Villani conjecture"
+field: mathematics
+tier: proof
+statement: |-
+  **Open Quantum Problem 40, lower bound.** Is
+  $p_{nm}(A, B) \ge \operatorname{tr} \exp(n \log A + m \log B)$ for all positive definite $A, B$
+  and $n, m \ge 0$?
+
+  The problem page states the conjecture for positive semidefinite matrices. We take $A, B$ positive
+  definite, so that $\log A$ and $\log B$ are defined. Both sides are real, so we compare real parts.
+ams:
+  - 15
+  - 47
+  - 81
+tags:
+  - open-quantum-problems
+references:
+  - label: DOI
+    url: https://doi.org/10.1063/1.522463
+  - label: arXiv:2603.19927
+    url: https://arxiv.org/abs/2603.19927
+  - label: DOI
+    url: https://doi.org/10.1103/PhysRev.137.B1127
+  - label: DOI
+    url: https://doi.org/10.1023/B:JOSS.0000019811.15510.27
+  - label: DOI
+    url: https://doi.org/10.1007/s11511-013-0104-z
+  - label: DOI
+    url: https://doi.org/10.1063/1.1704727
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/OpenQuantumProblems/40.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/OpenQuantumProblems/40.lean#L117
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.OpenQuantumProblems.«40»
+  decl: OpenQuantumProblem40.refined_bmv.parts.lower
+  statement: |-
+    theorem refined_bmv.parts.lower :
+        ∀ (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ), A.PosDef → B.PosDef → ∀ n m : ℕ,
+          (cfc Real.exp ((n : ℝ) • cfc Real.log A + (m : ℝ) • cfc Real.log B)).trace.re ≤
+            (wordTraceAverage A B n m).re
+  context:
+    - open OpenQuantumProblem40
+    - open OpenQuantumProblem40.refined_bmv
+    - open OpenQuantumProblem40.refined_bmv.parts
+    - open scoped Matrix ComplexOrder
+    - "variable {d : ℕ}"
+  definitions:
+    - name: OpenQuantumProblem40.wordTraceAverage
+      kind: def
+      text: |-
+        /-- The average $p_{nm}(A, B)$ of $\operatorname{tr} W$ over all $\binom{n+m}{n}$ words $W$ with
+        $n$ letters $A$ and $m$ letters $B$. -/
+        noncomputable def wordTraceAverage (A B : Matrix (Fin d) (Fin d) ℂ) (n m : ℕ) : ℂ :=
+          wordTraceSum A B n m / (n + m).choose n
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/OpenQuantumProblems/40.lean#L73
+added: 2026-12-13

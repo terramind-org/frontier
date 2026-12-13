@@ -3,7 +3,12 @@ id: koethe.kotherconjecture.variants.le-kotherradical
 title: "Köthe conjecture (variant: le_KotherRadical)"
 field: mathematics
 tier: proof
-statement: "The **Köthe conjecture**: every left nil radical is contained in the Köthe radical."
+statement: |-
+  The **Köthe conjecture**: every nil left ideal is contained in the Köthe radical.
+
+  This is false, since it implies the general matrix form
+  (`KotherConjecture.variants.general_matrix_of_le_KotherRadical`, through
+  `KotherConjecture.variants.KotheConjecture_of_le_KotherRadical` [Kr72]), which [Ad26] refutes.
 ams:
   - 16
 tags:
@@ -12,20 +17,43 @@ tags:
 references:
   - label: Wikipedia
     url: https://en.wikipedia.org/wiki/K%C3%B6the_conjecture
+  - label: arXiv:2609.07996
+    url: https://arxiv.org/abs/2609.07996
+  - label: arXiv:2609.15080
+    url: https://arxiv.org/abs/2609.15080
+  - label: doi:10.4064/fm-76-2-121-130
+    url: https://doi.org/10.4064/fm-76-2-121-130
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/Wikipedia/Koethe.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Wikipedia/Koethe.lean#L120
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/Koethe.lean#L178
   licence: Apache-2.0
-upstream_status: open
+upstream_status: solved
+upstream_resolution:
+  note: |-
+    The **Köthe conjecture**: every nil left ideal is contained in the Köthe radical.
+
+    This is false, since it implies the general matrix form
+    (`KotherConjecture.variants.general_matrix_of_le_KotherRadical`, through
+    `KotherConjecture.variants.KotheConjecture_of_le_KotherRadical` [Kr72]), which [Ad26] refutes.
+  references: []
+  citations:
+    - key: Kr72
+      text: J. Krempa, *Logical connections between some open problems concerning nil rings*, Fund. Math. 76 (1972), 121-130, doi:10.4064/fm-76-2-121-130
+      url: https://doi.org/10.4064/fm-76-2-121-130
+    - key: Ad26
+      text: T. Adamczewski, *Machine-checked disproof of the Köthe conjecture in Lean 4*, < (2026)
+      url: https://github.com/tadamcz/koethe
+  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000015&version=1
+  detected:
+    commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+    date: 2026-12-13
 lean:
   module: FormalConjectures.Wikipedia.Koethe
   decl: Koethe.KotherConjecture.variants.le_KotherRadical
-  statement: |-
-    theorem KotherConjecture.variants.le_KotherRadical {I : Ideal R} (hI : IsNil I) :
-        (I : Set R) ⊆ KotheRadical R
+  statement: "theorem KotherConjecture.variants.le_KotherRadical : ¬ LeKotheRadicalStatement.{u}"
   context:
     - open Koethe
     - open Koethe.KotherConjecture
@@ -36,17 +64,12 @@ lean:
     - variable [Ring R]
     - local notation "Nil* " R => KotheRadical R
   definitions:
-    - name: Koethe.IsNil
+    - name: Koethe.LeKotheRadicalStatement
       kind: def
       text: |-
-        /-- Say a subset `I` of a ring `R` is nilpotent if all its elements are nilpotent. -/
-        def IsNil {S : Type*} [SetLike S R] (I : S) := ∀ i ∈ I, IsNilpotent i
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Wikipedia/Koethe.lean#L40
-    - name: Koethe.KotheRadical
-      kind: def
-      text: |-
-        /-- The *Kothe Radical* of a ring `R` is the sum of all (two-sided) nil ideals of `R`.
-        Tags: Kothe Radical, upper nilradical-/
-        def KotheRadical : TwoSidedIdeal R := sSup {I : TwoSidedIdeal R | IsNil I}
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Wikipedia/Koethe.lean#L46
+        /-- The form of the Köthe conjecture, for rings in universe `u`, that every nil left ideal is
+        contained in the Köthe radical. -/
+        def LeKotheRadicalStatement : Prop :=
+          ∀ {R : Type u} [Ring R] {I : Ideal R}, IsNil I → (I : Set R) ⊆ KotheRadical R
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/Koethe.lean#L136
 added: 2026-10-18

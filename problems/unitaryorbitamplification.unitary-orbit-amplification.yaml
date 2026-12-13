@@ -16,12 +16,14 @@ references:
     url: https://doi.org/10.1016/j.jfa.2020.108778
   - label: Corollary 3.5
     url: https://arxiv.org/html/2508.13834v1#S3.SS5
+  - label: Corollary 2
+    url: https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/ecc57b82bbcb33aa37dd403530669f74bdf2ec30/references/holden-spectral-2026-09-12/SP-09/proof.md#corollary-2
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/Paper/UnitaryOrbitAmplification.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Paper/UnitaryOrbitAmplification.lean#L214
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Paper/UnitaryOrbitAmplification.lean#L259
   licence: Apache-2.0
 upstream_status: open
 lean:
@@ -43,7 +45,7 @@ lean:
         /-- The operator-norm distance from $A$ to the unitary similarity orbit of $B$. -/
         noncomputable def orbitDist (A B : Mat ι) : ℝ :=
           ⨅ U : Matrix.unitaryGroup ι ℂ, ‖A - star (U : Mat ι) * B * (U : Mat ι)‖
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Paper/UnitaryOrbitAmplification.lean#L41
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Paper/UnitaryOrbitAmplification.lean#L44
     - name: UnitaryOrbitAmplification.amplify
       kind: def
       text: |-
@@ -55,5 +57,5 @@ lean:
             simp only [Algebra.algebraMap_eq_smul_one]
             exact (Matrix.blockDiagonal_smul z (1 : Fin k → Mat ι)).trans (by rw [Matrix.blockDiagonal_one])
           map_star' A := (Matrix.blockDiagonal_conjTranspose (fun _ : Fin k ↦ A)).symm
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Paper/UnitaryOrbitAmplification.lean#L106
-added: 2026-12-09
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Paper/UnitaryOrbitAmplification.lean#L109
+added: 2026-12-13

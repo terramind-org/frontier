@@ -1,0 +1,44 @@
+schema: 1
+id: erdos468.erdos-468.parts.i
+title: Erdős Problem 468 (i)
+field: mathematics
+tier: proof
+statement: |-
+  For any $n$ let $D_n$ be the set of sums of the shape
+  $d_1,d_1+d_2,d_1+d_2+d_3,\ldots$ where $1<d_1<d_2<\cdots$ are the divisors of $n$.
+  What is the size of $D_n\backslash \cup_{m<n}D_m$?
+ams:
+  - 11
+tags:
+  - erdos-problems
+references:
+  - label: erdosproblems.com/468
+    url: https://www.erdosproblems.com/468
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/468.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/468.lean#L112
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«468»
+  decl: Erdos468.erdos_468.parts.i
+  statement: "theorem erdos_468.parts.i : newCount = erdos_468.parts.i.answer"
+  context:
+    - open Erdos468
+    - open Erdos468.erdos_468
+    - open Erdos468.erdos_468.parts
+  definitions:
+    - name: Erdos468.newCount
+      kind: def
+      text: |-
+        /-- The size of $D_n \setminus \bigcup_{m<n} D_m$. -/
+        def newCount (n : ℕ) : ℕ := (newValues n).card
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/468.lean#L51
+    - name: Erdos468.erdos_468.parts.i.answer
+      kind: def
+      text: "def erdos_468.parts.i.answer : ℕ → ℕ := by sorry"
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/468.lean#L106
+added: 2026-12-13

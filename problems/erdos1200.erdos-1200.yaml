@@ -1,0 +1,42 @@
+schema: 1
+id: erdos1200.erdos-1200
+title: Erdős Problem 1200
+field: mathematics
+tier: proof
+statement: |-
+  There exists a constant $C$ such that for all large $x$ there is a collection of primes
+  $p_1<\cdots<p_k<x$ with $\sum\frac{1}{p_i}<C$ together with a system of congruences
+  $a_i\pmod{p_i}$ such that every integer $1 \leq n<x$ satisfies at least one of these congruences.
+
+  A conjecture of Erdős and Ruzsa, which Erdős described in [Er80] as 'surprising'.
+
+  It suffices to consider integer $x$, since for real $x$ the primes $p < x$ and the integers
+  $n < x$ are the same as those below $\lceil x \rceil$.
+ams:
+  - 11
+tags:
+  - erdos-problems
+references:
+  - label: erdosproblems.com/1200
+    url: https://www.erdosproblems.com/1200
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/1200.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/1200.lean#L48
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«1200»
+  decl: Erdos1200.erdos_1200
+  statement: |-
+    theorem erdos_1200 :
+        ∃ C : ℝ, ∀ᶠ x : ℕ in atTop, ∃ P : Finset ℕ, (∀ p ∈ P, p.Prime ∧ p < x) ∧
+          ∑ p ∈ P, (1 : ℝ) / p < C ∧
+          ∃ a : ℕ → ℕ, ∀ n, 1 ≤ n → n < x → ∃ p ∈ P, n ≡ a p [MOD p]
+  context:
+    - open Erdos1200
+    - open Filter
+  definitions: []
+added: 2026-12-13

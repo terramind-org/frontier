@@ -1,0 +1,38 @@
+schema: 1
+id: erdos460.erdos-460.parts.iii
+title: Erdős Problem 460 (iii)
+field: mathematics
+tier: proof
+statement: Does the complementary reciprocal subsum tend to infinity as $n\to\infty$?
+ams:
+  - 11
+tags:
+  - erdos-problems
+references:
+  - label: erdosproblems.com/460
+    url: https://www.erdosproblems.com/460
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/460.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/460.lean#L84
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«460»
+  decl: Erdos460.erdos_460.parts.iii
+  statement: "theorem erdos_460.parts.iii : Filter.Tendsto (roughSum true) Filter.atTop Filter.atTop"
+  context:
+    - open Erdos460
+    - open Erdos460.erdos_460
+    - open Erdos460.erdos_460.parts
+  definitions:
+    - name: Erdos460.roughSum
+      kind: def
+      text: |-
+        noncomputable def roughSum (includeZero : Bool) (n : ℕ) : ℝ := by
+          classical
+          exact ∑ a ∈ (selected includeZero n).filter (Rough n), (1 : ℝ) / (a : ℝ)
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/460.lean#L61
+added: 2026-12-13

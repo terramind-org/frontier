@@ -1,0 +1,58 @@
+schema: 1
+id: arxiv.2312.00464.dittert-conjecture
+title: Dittert conjecture
+field: mathematics
+tier: proof
+statement: |-
+  **Dittert conjecture.** For every positive $n$, $J_n$ belongs to $K_n$ and is the unique
+  maximizer of $\varphi$ on $K_n$. The conjecture is known for $n = 2$, $n = 3$, and $n = 4$.
+ams:
+  - 5
+  - 15
+tags:
+  - arxiv
+references:
+  - label: "Wikipedia: Dittert conjecture"
+    url: https://en.wikipedia.org/wiki/Dittert_conjecture
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Arxiv/2312.00464/DittertConjecture.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2312.00464/DittertConjecture.lean#L81
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Arxiv.«2312.00464».DittertConjecture
+  decl: Arxiv.«2312.00464».dittert_conjecture
+  statement: |-
+    theorem dittert_conjecture (n : ℕ) (hn : 1 ≤ n) :
+        MemKn (J n) ∧
+          ∀ A : Matrix (Fin n) (Fin n) ℝ, MemKn A →
+            phi A ≤ phi (J n) ∧ (phi A = phi (J n) ↔ A = J n)
+  context:
+    - open Arxiv
+    - open Arxiv.«2312.00464»
+  definitions:
+    - name: Arxiv.«2312.00464».MemKn
+      kind: def
+      text: |-
+        /-- Membership in $K_n$: all entries are nonnegative and their total sum is $n$. -/
+        def MemKn {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=
+          (∀ i j, 0 ≤ A i j) ∧ entrySum A = n
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2312.00464/DittertConjecture.lean#L40
+    - name: Arxiv.«2312.00464».phi
+      kind: def
+      text: |-
+        /-- Dittert's objective function. -/
+        def phi {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : ℝ :=
+          (∏ i, rowSum A i) + (∏ j, columnSum A j) - A.permanent
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2312.00464/DittertConjecture.lean#L52
+    - name: Arxiv.«2312.00464».J
+      kind: def
+      text: |-
+        /-- The $n \times n$ matrix all of whose entries are $1 / n$. -/
+        def J (n : ℕ) : Matrix (Fin n) (Fin n) ℝ :=
+          fun _ _ ↦ 1 / n
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2312.00464/DittertConjecture.lean#L56
+added: 2026-12-13

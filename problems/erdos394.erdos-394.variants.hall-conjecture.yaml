@@ -15,19 +15,26 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/ErdosProblems/394.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/394.lean#L102
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/394.lean#L103
   licence: Apache-2.0
-upstream_status: open
+upstream_status: solved
+upstream_resolution:
+  note: formal-conjectures marks this `category research solved` and links a formal proof; its docstring adds nothing more.
+  references: []
+  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000005&version=1
+  detected:
+    commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+    date: 2026-12-13
 lean:
   module: FormalConjectures.ErdosProblems.«394»
   decl: Erdos394.erdos_394.variants.hall_conjecture
   statement: |-
     theorem erdos_394.variants.hall_conjecture :
-        ∀ c < Real.log 2, (fun x ↦ ∑ n ∈ Icc 1 ⌊x⌋₊,
+        ¬ (∀ c < Real.log 2, (fun x ↦ ∑ n ∈ Icc 1 ⌊x⌋₊,
         (t 2 n : ℝ)) =o[atTop]
-        (fun x ↦ x ^ 2 / (Real.log x) ^ c)
+        (fun x ↦ x ^ 2 / (Real.log x) ^ c))
   context:
     - open Erdos394
     - open Erdos394.erdos_394
@@ -43,5 +50,5 @@ lean:
         -/
         noncomputable def t (k n : ℕ) : ℕ :=
           sInf { m : ℕ | 0 < m ∧ n ∣ ∏ i ∈ range k, (m + i) }
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/394.lean#L38
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/394.lean#L38
 added: 2026-10-18

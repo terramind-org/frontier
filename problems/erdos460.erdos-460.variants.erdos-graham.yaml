@@ -1,0 +1,40 @@
+schema: 1
+id: erdos460.erdos-460.variants.erdos-graham
+title: "Erdős Problem 460 (variant: erdos_graham)"
+field: mathematics
+tier: proof
+statement: |-
+  The formulation in [ErGr80] omits the gcd test against $a_0$. Does its truncated
+  reciprocal sum tend to infinity as $n\to\infty$?
+ams:
+  - 11
+tags:
+  - erdos-problems
+  - variant
+references:
+  - label: erdosproblems.com/460
+    url: https://www.erdosproblems.com/460
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/460.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/460.lean#L89
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«460»
+  decl: Erdos460.erdos_460.variants.erdos_graham
+  statement: "theorem erdos_460.variants.erdos_graham : Filter.Tendsto (totalSum false) Filter.atTop Filter.atTop"
+  context:
+    - open Erdos460
+    - open Erdos460.erdos_460
+    - open Erdos460.erdos_460.variants
+  definitions:
+    - name: Erdos460.totalSum
+      kind: def
+      text: |-
+        noncomputable def totalSum (includeZero : Bool) (n : ℕ) : ℝ :=
+          ∑ a ∈ selected includeZero n, (1 : ℝ) / (a : ℝ)
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/460.lean#L54
+added: 2026-12-13

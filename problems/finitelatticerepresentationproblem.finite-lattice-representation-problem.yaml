@@ -1,0 +1,49 @@
+schema: 1
+id: finitelatticerepresentationproblem.finite-lattice-representation-problem
+title: Finite lattice representation problem
+field: mathematics
+tier: proof
+statement: |-
+  **Finite lattice representation problem** (Pálfy–Pudlák subgroup-interval form [PP80]). Is
+  every finite nonempty lattice $L$ order-isomorphic to `Set.Icc H K` inside $\operatorname{Sub}(G)$
+  for some finite group $G$? Lean's `Lattice` typeclass permits an empty carrier, so `[Nonempty L]`
+  is included to match standard mathematical lattices.
+ams:
+  - 6
+  - 20
+tags:
+  - wikipedia
+references:
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/Finite_lattice_representation_problem
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Algebra
+  - label: DOI 10.1007/BF02483080
+    url: https://doi.org/10.1007/BF02483080
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Wikipedia/FiniteLatticeRepresentationProblem.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/FiniteLatticeRepresentationProblem.lean#L163
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Wikipedia.FiniteLatticeRepresentationProblem
+  decl: FiniteLatticeRepresentationProblem.finite_lattice_representation_problem
+  statement: |-
+    theorem finite_lattice_representation_problem :
+        ∀ (L : Type) [Lattice L] [Finite L] [Nonempty L], IsSubgroupLatticeInterval L
+  context:
+    - open FiniteLatticeRepresentationProblem
+  definitions:
+    - name: FiniteLatticeRepresentationProblem.IsSubgroupLatticeInterval
+      kind: def
+      text: |-
+        /-- A lattice `L` is representable as a finite-group subgroup interval if there exist a finite
+        group `G` and subgroups `H ≤ K` of `G` with `L` order-isomorphic to `Set.Icc H K`. -/
+        def IsSubgroupLatticeInterval (L : Type*) [Lattice L] : Prop :=
+          ∃ (G : Type) (_ : Group G) (_ : Finite G) (H K : Subgroup G),
+            H ≤ K ∧ Nonempty (L ≃o Set.Icc H K)
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/FiniteLatticeRepresentationProblem.lean#L45
+added: 2026-12-13

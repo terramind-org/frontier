@@ -1,6 +1,6 @@
 schema: 1
 id: erdos1101.erdos-1101.parts.i
-title: Erdős Problem 1101 (i)
+title: Erdős Problem 1101
 field: mathematics
 tier: proof
 statement: 1. There is NO good sequence with polynomial growth.
@@ -11,12 +11,14 @@ tags:
 references:
   - label: erdosproblems.com/1101
     url: https://www.erdosproblems.com/1101
+  - label: PALOMAR-2026-12-05-000020
+    url: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000020
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/ErdosProblems/1101.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/1101.lean#L61
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/1101.lean#L65
   licence: Apache-2.0
 upstream_status: open
 lean:
@@ -46,5 +48,5 @@ lean:
           ∀ ε > 0, ∀ᶠ x in atTop,
             ∀ k, A u k < x →
               (A u (k + 1) : ℝ) - A u k < (1 + ε) * (t u x : ℝ) * (∏' i : ℕ, (1 - 1 / (u i : ℝ)))⁻¹
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/1101.lean#L46
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/1101.lean#L50
 added: 2026-10-18

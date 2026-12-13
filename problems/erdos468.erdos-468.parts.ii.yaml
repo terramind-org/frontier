@@ -1,0 +1,45 @@
+schema: 1
+id: erdos468.erdos-468.parts.ii
+title: Erdős Problem 468 (ii)
+field: mathematics
+tier: proof
+statement: |-
+  If $f(N)$ is the minimal $n$ such that $N\in D_n$ then is it true that $f(N)=o(N)$?
+
+  The witness formulation requires eventual representability and avoids assigning a value to
+  $f(N)$ when $N$ has no preimage.
+ams:
+  - 11
+tags:
+  - erdos-problems
+references:
+  - label: erdosproblems.com/468
+    url: https://www.erdosproblems.com/468
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/468.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/468.lean#L120
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«468»
+  decl: Erdos468.erdos_468.parts.ii
+  statement: |-
+    theorem erdos_468.parts.ii :
+        ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, 2 ≤ N₀ ∧
+          ∀ N : ℕ, N₀ ≤ N → SmallWitness N ε
+  context:
+    - open Erdos468
+    - open Erdos468.erdos_468
+    - open Erdos468.erdos_468.parts
+  definitions:
+    - name: Erdos468.SmallWitness
+      kind: def
+      text: |-
+        /-- There is a preimage of $N$ at most $\varepsilon N$. -/
+        def SmallWitness (N : ℕ) (ε : ℝ) : Prop :=
+          ∃ n : ℕ, N ∈ D n ∧ (n : ℝ) ≤ ε * (N : ℝ)
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/468.lean#L61
+added: 2026-12-13

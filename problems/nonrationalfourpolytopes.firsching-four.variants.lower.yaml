@@ -1,0 +1,47 @@
+schema: 1
+id: nonrationalfourpolytopes.firsching-four.variants.lower
+title: "The smallest nonrational four-polytope (variant: lower)"
+field: mathematics
+tier: proof
+statement: Can the lower bound be raised from $11$ to $12$?
+ams:
+  - 52
+tags:
+  - arxiv
+  - variant
+references:
+  - label: The complete enumeration of 4-polytopes and 3-spheres with nine vertices
+    url: https://arxiv.org/abs/1803.05205
+  - label: Small nonrational four-polytopes
+    url: https://caiusfolkerts.com/research/papers/nonrational-four-polytopes/
+  - label: Lean statements of both results
+    url: https://github.com/caiusdfolkerts/research/blob/01f80411c2142b5de06bdc9140a626461b545292/small_nonrational/source/papers/small_nonrational.lean#L46
+  - label: A nonrational four-polytope with fifteen vertices
+    url: https://github.com/caiusdfolkerts/nonrational-four-polytope
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Arxiv/1803.05205/NonrationalFourPolytopes.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/1803.05205/NonrationalFourPolytopes.lean#L68
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Arxiv.«1803.05205».NonrationalFourPolytopes
+  decl: NonrationalFourPolytopes.firsching_four.variants.lower
+  statement: "theorem firsching_four.variants.lower : 11 ∉ vertexCounts"
+  context:
+    - open NonrationalFourPolytopes
+    - open NonrationalFourPolytopes.firsching_four
+    - open NonrationalFourPolytopes.firsching_four.variants
+  definitions:
+    - name: NonrationalFourPolytopes.vertexCounts
+      kind: def
+      text: |-
+        /-- Vertex counts for which some combinatorial type has no rational realization. -/
+        def vertexCounts : Set ℕ :=
+          {n | ∃ V : Finset (Fin 4 → ℝ), IsVertexSet V ∧ V.card = n ∧
+            ¬ ∃ W : Finset (Fin 4 → ℝ), IsVertexSet W ∧
+              (∀ w ∈ W, ∀ i, ∃ q : ℚ, (q : ℝ) = w i) ∧ Nonempty (Faces V ≃o Faces W)}
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/1803.05205/NonrationalFourPolytopes.lean#L53
+added: 2026-12-13

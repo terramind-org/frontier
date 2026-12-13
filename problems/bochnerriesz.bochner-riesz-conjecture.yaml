@@ -1,0 +1,57 @@
+schema: 1
+id: bochnerriesz.bochner-riesz-conjecture
+title: Bochner-Riesz conjecture (bochner_riesz_conjecture)
+field: mathematics
+tier: proof
+statement: |-
+  Bochner-Riesz conjecture.
+  For $4\le n$, $1<p<\infty$, and $\delta > \max\{0, n|1/2 - 1/p|- 1/2\}$,  there is a constant
+  $C > 0$, such that for any Schwartz map $f: {\mathbb{R}^n} \to \mathbb{C}$, we have
+  $\|B_\delta f(x)\|_{L^p} \le C\|f(x)\|_{L^p}$.
+ams:
+  - 42
+tags:
+  - wikipedia
+references:
+  - label: OpenAI
+    url: https://github.com/openai/math/tree/main/preprints/Bochner-Riesz-Multipliers-in-Three-Dimensions-September-24-2026
+  - label: source
+    url: https://en.wikipedia.org/wiki/Bochner%E2%80%93Riesz_mean
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Wikipedia/BochnerRieszConjecture.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/BochnerRieszConjecture.lean#L77
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Wikipedia.BochnerRieszConjecture
+  decl: BochnerRiesz.bochner_riesz_conjecture
+  statement: |-
+    theorem bochner_riesz_conjecture {n : ℕ} {δ : ℝ} {p : NNReal} (hp : 1 < p)
+      (hn : 4 ≤ n) (hδ : δ > max (n * |1/2 - 1/(p:ℝ)| - 1/2) 0) :
+      ∃ C : NNReal, C > 0 ∧ ∀ f : SchwartzMap (EuclideanSpace ℝ (Fin n)) ℂ,
+      eLpNorm (bochnerRieszMean δ f) p ≤ C * eLpNorm f p
+  context:
+    - open BochnerRiesz
+    - open scoped SchwartzMap
+    - open scoped InnerProductSpace
+    - open FourierTransform
+    - open MeasureTheory
+    - open Complex
+  definitions:
+    - name: BochnerRiesz.bochnerRieszMean
+      kind: def
+      text: |-
+        /--
+        Bochner-Riesz mean of a Schwartz function defined as
+        $B_\delta f(x) = \int_{\mathbb{R}^n} e^{2\pi i x\cdot\xi} (1 - |\xi|^2)_+^\delta
+        \widehat{f}(\xi)d\xi$ for a Schwartz map $f: {\mathbb{R}^n} \to \mathbb{C}$.
+        -/
+        noncomputable def bochnerRieszMean {n : ℕ} (δ : ℝ)
+            (f : SchwartzMap (EuclideanSpace ℝ (Fin n)) ℂ) :=
+            (fun x : (EuclideanSpace ℝ (Fin n)) =>
+            ∫ ξ, (𝓕 f ξ)  * (bochnerRieszSymbol δ ξ) * exp (2 * Real.pi * I * ⟪x, ξ⟫_ℝ))
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/BochnerRieszConjecture.lean#L60
+added: 2026-12-13

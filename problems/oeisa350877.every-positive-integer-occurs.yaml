@@ -1,0 +1,39 @@
+schema: 1
+id: oeisa350877.every-positive-integer-occurs
+title: The Sisyphus sequence
+field: mathematics
+tier: proof
+statement: '"Will every positive integer appear in S?" — [A350877](https://oeis.org/A350877).'
+ams:
+  - 11
+tags:
+  - oeis
+references:
+  - label: A350877
+    url: https://oeis.org/A350877
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/OEIS/350877.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/OEIS/350877.lean#L167
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.OEIS.«350877»
+  decl: OeisA350877.every_positive_integer_occurs
+  statement: |-
+    theorem every_positive_integer_occurs :
+        ∀ m : ℕ, 0 < m → ∃ n : ℕ, 1 ≤ n ∧ a n = m
+  context:
+    - open OeisA350877
+  definitions:
+    - name: OeisA350877.a
+      kind: def
+      text: |-
+        /-- The Sisyphus sequence, with its official one-based indexing and the extension $a(0)=0$. -/
+        def a : ℕ → ℕ
+          | 0 => 0
+          | n + 1 => (state n).current
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/OEIS/350877.lean#L90
+added: 2026-12-13

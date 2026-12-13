@@ -12,6 +12,8 @@ statement: |-
   In the spirit of related conjectures of Erdős and others, presumably
   some kind of assumption that the points are in general position
   (e.g. no three on a line and no four on a circle) was intended.
+
+  The answer is **yes**: the linked Lean proof proves the statement below.
 ams:
   - 5
   - 52
@@ -24,11 +26,18 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/ErdosProblems/655.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/655.lean#L67
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/655.lean#L70
   licence: Apache-2.0
-upstream_status: open
+upstream_status: solved
+upstream_resolution:
+  note: "The answer is **yes**: the linked Lean proof proves the statement below."
+  references: []
+  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000042&version=1
+  detected:
+    commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+    date: 2026-12-13
 lean:
   module: FormalConjectures.ErdosProblems.«655»
   decl: Erdos655.erdos_655.variants.general_position
@@ -49,5 +58,5 @@ lean:
         no circle whose centre is one of the $x_i$ contains three other points. -/
         def IsValid (X : Finset ℝ²) : Prop :=
           ∀ᵉ (x ∈ X) (r > 0), ¬3 ≤ (Metric.sphere x r ∩ X).ncard
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/655.lean#L32
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/655.lean#L32
 added: 2026-10-18

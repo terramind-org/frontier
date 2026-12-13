@@ -1,0 +1,43 @@
+schema: 1
+id: giugasequences.problem9
+title: Open problems on Giuga sequences (problem9)
+field: mathematics
+tier: proof
+statement: "Problem 9: can each integer be a factor in a Giuga sequence?"
+ams:
+  - 11
+tags:
+  - paper
+references: []
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Paper/GiugaSequences.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Paper/GiugaSequences.lean#L95
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Paper.GiugaSequences
+  decl: GiugaSequences.problem9
+  statement: |-
+    theorem problem9 :
+        ∀ n, 2 ≤ n → ∃ S : Finset ℕ, ∃ v, IsGiugaSequence S v ∧ n ∈ S
+  context:
+    - open GiugaSequences
+  definitions:
+    - name: GiugaSequences.IsGiugaSequence
+      kind: def
+      text: |-
+        /--
+        `S` is a Giuga sequence of value `v`: its elements are integers `> 1` and
+        `∑_{x ∈ S} 1/x - ∏_{x ∈ S} 1/x = v`.
+
+        Formalisation note: we require `0 < v`. With `v = 0` allowed, every singleton `{n}` would be a
+        Giuga sequence (`1/n - 1/n = 0`), which would make Problem 9 trivial; the sequences studied in the
+        reference all have positive value.
+        -/
+        def IsGiugaSequence (S : Finset ℕ) (v : ℕ) : Prop :=
+          0 < v ∧ (∀ x ∈ S, 1 < x) ∧ (∑ x ∈ S, (x : ℚ)⁻¹) - (∏ x ∈ S, (x : ℚ))⁻¹ = v
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Paper/GiugaSequences.lean#L36
+added: 2026-12-13

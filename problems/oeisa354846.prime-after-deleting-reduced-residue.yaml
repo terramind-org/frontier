@@ -1,0 +1,39 @@
+schema: 1
+id: oeisa354846.prime-after-deleting-reduced-residue
+title: A prime after deleting one reduced residue
+field: mathematics
+tier: proof
+statement: '"Conjecture: for every composite $k$ there is at least one such prime."'
+ams:
+  - 11
+tags:
+  - oeis
+references:
+  - label: OEIS A354846
+    url: https://oeis.org/A354846
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/OEIS/354846.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/OEIS/354846.lean#L118
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.OEIS.«354846»
+  decl: OeisA354846.prime_after_deleting_reduced_residue
+  statement: |-
+    theorem prime_after_deleting_reduced_residue :
+        ∀ k : ℕ, Nat.Composite k → 0 < primeSumCount k
+  context:
+    - open OeisA354846
+    - open scoped BigOperators
+  definitions:
+    - name: OeisA354846.primeSumCount
+      kind: def
+      text: |-
+        /-- The number of prime sums obtained by deleting one reduced residue. -/
+        def primeSumCount (k : ℕ) : ℕ :=
+          ((residues k).filter fun r => (∑ t ∈ (residues k).erase r, t).Prime).card
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/OEIS/354846.lean#L41
+added: 2026-12-13

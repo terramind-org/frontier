@@ -1,0 +1,37 @@
+schema: 1
+id: arxiv.2402.04572.harvey-conjecture
+title: Thomassen's chord conjecture and Zhan's bound vertex conjecture (harvey_conjecture)
+field: mathematics
+tier: proof
+statement: |-
+  **Harvey's conjecture** (2017): every longest cycle in a 2-connected graph with minimum
+  degree at least `3` has a chord. It implies Thomassen's chord conjecture.
+ams:
+  - 5
+tags:
+  - arxiv
+references:
+  - label: A conjecture implying Thomassen's chord conjecture in graph theory
+    url: https://arxiv.org/abs/2402.04572
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Arxiv/2402.04572/ThomassenChord.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2402.04572/ThomassenChord.lean#L57
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Arxiv.«2402.04572».ThomassenChord
+  decl: Arxiv.«2402.04572».harvey_conjecture
+  statement: |-
+    theorem harvey_conjecture {V : Type*} [Fintype V] [DecidableEq V]
+        (G : SimpleGraph V) [DecidableRel G.Adj] (hG : IsKConnected G 2) (hδ : 3 ≤ G.minDegree)
+        {a : V} (C : G.Walk a a) (hC : C.IsCycle) (hlen : C.length = G.circumference) :
+        ∃ e, C.IsChord e
+  context:
+    - open Arxiv
+    - open Arxiv.«2402.04572»
+    - open SimpleGraph
+  definitions: []
+added: 2026-12-13

@@ -1,0 +1,60 @@
+schema: 1
+id: arxiv.2412.12041.supernatural-primes-knuth-factorial
+title: The supernatural primes conjecture (supernatural_primes_knuth_factorial)
+field: mathematics
+tier: proof
+statement: |-
+  **The extended supernatural primes conjecture** (Remark 3.4 of the reference). Every function
+  of the extended class with infinite image takes a value that is not prime.
+ams:
+  - 11
+tags:
+  - arxiv
+references:
+  - label: arxiv/2412.12041
+    url: https://arxiv.org/abs/2412.12041
+  - label: doi:10.7546/CRABS.2025.11.01
+    url: https://doi.org/10.7546/CRABS.2025.11.01
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Arxiv/2412.12041/SupernaturalPrimes.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2412.12041/SupernaturalPrimes.lean#L124
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Arxiv.«2412.12041».SupernaturalPrimes
+  decl: Arxiv.«2412.12041».supernatural_primes_knuth_factorial
+  statement: |-
+    theorem supernatural_primes_knuth_factorial (f : ℕ+ → ℕ) (hf : IsKnuthFactorial f)
+        (hi : (Set.range f).Infinite) : ∃ n, ¬(f n).Prime
+  context:
+    - open Arxiv
+    - open Arxiv.«2412.12041»
+  definitions:
+    - name: Arxiv.«2412.12041».IsKnuthFactorial
+      kind: inductive
+      text: |-
+        /-- The class of Remark 3.4 of the reference: functions built from the identity and the positive
+        constants by pointwise addition, multiplication, Knuth's up-arrows $\uparrow^k$ for every
+        $k \ge 1$, and the factorial. Here $a \uparrow^k b$ is `hyperoperation (k + 2) a b`, so that
+        $\uparrow^1$ is exponentiation. All values are positive. -/
+        inductive IsKnuthFactorial : (ℕ+ → ℕ) → Prop
+          /-- The identity is in the class. -/
+          | id : IsKnuthFactorial fun n => (n : ℕ)
+          /-- Positive constants are in the class. -/
+          | const (c : ℕ) (hc : 0 < c) : IsKnuthFactorial fun _ => c
+          /-- The class is closed under pointwise addition. -/
+          | add {f g : ℕ+ → ℕ} : IsKnuthFactorial f → IsKnuthFactorial g →
+              IsKnuthFactorial fun n => f n + g n
+          /-- The class is closed under pointwise multiplication. -/
+          | mul {f g : ℕ+ → ℕ} : IsKnuthFactorial f → IsKnuthFactorial g →
+              IsKnuthFactorial fun n => f n * g n
+          /-- The class is closed under Knuth's up-arrow $\uparrow^k$ for every $k \ge 1$. -/
+          | arrow (k : ℕ) (hk : 1 ≤ k) {f g : ℕ+ → ℕ} : IsKnuthFactorial f → IsKnuthFactorial g →
+              IsKnuthFactorial fun n => hyperoperation (k + 2) (f n) (g n)
+          /-- The class is closed under the factorial. -/
+          | fact {f : ℕ+ → ℕ} : IsKnuthFactorial f → IsKnuthFactorial fun n => (f n).factorial
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2412.12041/SupernaturalPrimes.lean#L83
+added: 2026-12-13

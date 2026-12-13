@@ -7,6 +7,9 @@ statement: |-
   Let $\mathfrak{m}$ be an infinite cardinal and $G$ be a graph with chromatic number $\mathfrak{m}$.
   Let $r\geq 1$. Must $G$ contain a subgraph of chromatic number $\mathfrak{m}$ which does not contain
   any odd cycle of length $\leq r$?
+
+  The answer is no (Johan Land, 2026): there is a graph of chromatic number $\aleph_1$ whose
+  triangle-free subgraphs all have at most countable chromatic number (failing at $r = 3$).
 ams:
   - 5
 tags:
@@ -17,17 +20,26 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/ErdosProblems/740.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/740.lean#L42
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/740.lean#L47
   licence: Apache-2.0
-upstream_status: open
+upstream_status: solved
+upstream_resolution:
+  note: |-
+    The answer is no (Johan Land, 2026): there is a graph of chromatic number $\aleph_1$ whose
+    triangle-free subgraphs all have at most countable chromatic number (failing at $r = 3$).
+  references: []
+  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000014&version=1
+  detected:
+    commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+    date: 2026-12-13
 lean:
   module: FormalConjectures.ErdosProblems.«740»
   decl: Erdos740.erdos_740
   statement: |-
     theorem erdos_740 :
-        ∀ (V : Type*) (G : SimpleGraph V),
+        ¬ ∀ (V : Type*) (G : SimpleGraph V),
           ℵ₀ ≤ G.chromaticCardinal →
             ∀ (r : ℕ),
               ∃ (H : G.Subgraph), H.coe.chromaticCardinal = G.chromaticCardinal ∧
@@ -42,5 +54,5 @@ lean:
         /-- A graph avoids odd cycles of length $\leq r$ if it contains no odd cycles of length at most $r$. -/
         def NoShortOddCycle {V : Type*} (G : SimpleGraph V) (r : ℕ) : Prop :=
           ∀ (v : V) (c : G.Walk v v), c.IsCycle → Odd c.length → c.length > r
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/740.lean#L32
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/740.lean#L32
 added: 2026-10-18

@@ -1,0 +1,42 @@
+schema: 1
+id: arxiv.2404.02329.wagstaffratio-limsup
+title: Wagstaff's conjecture on the least prime in an arithmetic progression, refined (wagstaffRatio_limsup)
+field: mathematics
+tier: proof
+statement: |-
+  **Fiori's conjecture (limsup)**: the ratio `P(n) / (φ(n) log n log φ(n))` has `limsup`
+  equal to `2`.
+ams:
+  - 11
+tags:
+  - arxiv
+references:
+  - label: The Least Prime in Arithmetic an Progression
+    url: https://arxiv.org/abs/2404.02329
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Arxiv/2404.02329/LeastPrimeInAP.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2404.02329/LeastPrimeInAP.lean#L70
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Arxiv.«2404.02329».LeastPrimeInAP
+  decl: Arxiv.«2404.02329».wagstaffRatio_limsup
+  statement: |-
+    theorem wagstaffRatio_limsup :
+        Filter.limsup wagstaffRatio Filter.atTop = 2
+  context:
+    - open Arxiv
+    - open Arxiv.«2404.02329»
+    - open Nat
+  definitions:
+    - name: Arxiv.«2404.02329».wagstaffRatio
+      kind: def
+      text: |-
+        /-- The normalized quantity `P(n) / (φ(n) log n log φ(n))`. -/
+        noncomputable def wagstaffRatio (n : ℕ) : ℝ :=
+          (maxLeastPrime n : ℝ) / (n.totient * Real.log n * Real.log n.totient)
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2404.02329/LeastPrimeInAP.lean#L49
+added: 2026-12-13

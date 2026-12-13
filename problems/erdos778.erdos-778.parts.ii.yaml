@@ -1,0 +1,44 @@
+schema: 1
+id: erdos778.erdos-778.parts.ii
+title: Erdős Problem 778 (ii)
+field: mathematics
+tier: proof
+statement: |-
+  If Bob claims two edges for each edge that Alice claims, and Bob needs a strictly larger clique
+  than Alice, does Bob have a winning strategy for every $n > 3$?
+ams:
+  - 5
+  - 91
+tags:
+  - erdos-problems
+references:
+  - label: erdosproblems.com/778
+    url: https://www.erdosproblems.com/778
+  - label: arXiv:2410.18304
+    url: https://arxiv.org/abs/2410.18304
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/778.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/778.lean#L130
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«778»
+  decl: Erdos778.erdos_778.parts.ii
+  statement: "theorem erdos_778.parts.ii : ∀ n > 3, ¬ AliceWinsBiasedClique 2 n"
+  context:
+    - open Erdos778
+    - open Erdos778.erdos_778
+    - open Erdos778.erdos_778.parts
+  definitions:
+    - name: Erdos778.AliceWinsBiasedClique
+      kind: def
+      text: |-
+        /-- Alice wins the biased clique game `Clique_{(1,q)}(n)`: Bob claims `q` edges per turn, and
+        Bob wins if his clique number is strictly larger than Alice's. -/
+        def AliceWinsBiasedClique (q n : ℕ) : Prop :=
+          BiasedFirstWins n 1 q fun red blue ↦ (graphOf blue).cliqueNum ≤ (graphOf red).cliqueNum
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/778.lean#L97
+added: 2026-12-13

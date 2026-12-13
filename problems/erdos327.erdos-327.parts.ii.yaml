@@ -1,0 +1,41 @@
+schema: 1
+id: erdos327.erdos-327.parts.ii
+title: Erdős Problem 327 (ii)
+field: mathematics
+tier: proof
+statement: What if $a,b\in A$ with $a\neq b$ implies $a+b\nmid 2ab$? Must $\lvert A\rvert=o(N)$?
+ams:
+  - 11
+tags:
+  - erdos-problems
+references:
+  - label: erdosproblems.com/327
+    url: https://www.erdosproblems.com/327
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/327.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/327.lean#L73
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«327»
+  decl: Erdos327.erdos_327.parts.ii
+  statement: "theorem erdos_327.parts.ii : Question2"
+  context:
+    - open Erdos327
+    - open Erdos327.erdos_327
+    - open Erdos327.erdos_327.parts
+  definitions:
+    - name: Erdos327.Question2
+      kind: def
+      text: |-
+        /-- **Question 2** (open on the problem page): must every `A ⊆ {1,…,N}` with the second
+        condition have `|A| = o(N)`, uniformly in `A`?  I.e. for every `ε > 0`, for all large `N`,
+        every such `A` has `|A| ≤ ε N`. -/
+        def Question2 : Prop :=
+          ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ A : Finset ℕ,
+            A ⊆ Finset.Icc 1 N → Admissible2 A → (A.card : ℝ) ≤ ε * (N : ℝ)
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/327.lean#L46
+added: 2026-12-13

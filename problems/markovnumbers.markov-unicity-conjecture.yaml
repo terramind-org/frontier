@@ -1,0 +1,53 @@
+schema: 1
+id: markovnumbers.markov-unicity-conjecture
+title: Markov numbers
+field: mathematics
+tier: proof
+statement: |-
+  The *unicity conjecture*, posed by Frobenius, says that for every positive natural number $c$,
+  if $c$ is a Markov number, then there is exactly one Markov triple whose largest entry is $c$.
+ams:
+  - 11
+tags:
+  - wikipedia
+references:
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/Markov_number
+  - label: OEIS A002559
+    url: https://oeis.org/A002559
+  - label: arXiv:2611.01007
+    url: https://arxiv.org/abs/2611.01007
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Wikipedia/MarkovNumbers.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/MarkovNumbers.lean#L69
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Wikipedia.MarkovNumbers
+  decl: MarkovNumbers.markov_unicity_conjecture
+  statement: |-
+    theorem markov_unicity_conjecture :
+        ∀ c, IsMarkovNumber c → ∃! q : ℕ × ℕ, IsMarkovTriple q.1 q.2 c
+  context:
+    - open MarkovNumbers
+  definitions:
+    - name: MarkovNumbers.IsMarkovTriple
+      kind: def
+      text: |-
+        /-- A *Markov triple* consists of three positive natural numbers $x, y, z$ such that
+        $x \leq y \leq z$ and we have the Markov equality $x^2 + y^2 + z^2 = 3xyz$. -/
+        def IsMarkovTriple (x y z : ℕ) : Prop :=
+          0 < x ∧ x ≤ y ∧ y ≤ z ∧ x ^ 2 + y ^ 2 + z ^ 2 = 3 * x * y * z
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/MarkovNumbers.lean#L48
+    - name: MarkovNumbers.IsMarkovNumber
+      kind: def
+      text: |-
+        /-- A natural number $n$ is a *Markov number* if it is the smallest entry of some Markov triple.
+        This is equivalent to $n$ appearing anywhere in some Markov triple. -/
+        def IsMarkovNumber (n : ℕ) : Prop :=
+          ∃ a b : ℕ, IsMarkovTriple n a b
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/MarkovNumbers.lean#L53
+added: 2026-12-13

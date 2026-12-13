@@ -1,0 +1,45 @@
+schema: 1
+id: arxiv.2604.22375.isregular-preimage-of-isvpl
+title: Visibly pushdown sets in groups
+field: mathematics
+tier: proof
+statement: |-
+  **Conjecture 1 (Ciobanu-Turaev, 2026).** In every group, every $\mathrm{VPL}^\forall$ set is
+  recognisable: if $G$ has a finite generating set $X$ and the full preimage $\pi^{-1}(S)$ of
+  $S \subseteq G$ is a visibly pushdown language, then $\pi^{-1}(S)$ is regular.
+ams:
+  - 20
+  - 68
+tags:
+  - arxiv
+references:
+  - label: arxiv/2604.22375
+    url: https://arxiv.org/abs/2604.22375
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Arxiv/2604.22375/VisiblyPushdownGroups.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2604.22375/VisiblyPushdownGroups.lean#L110
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Arxiv.«2604.22375».VisiblyPushdownGroups
+  decl: Arxiv.«2604.22375».isRegular_preimage_of_isVPL
+  statement: |-
+    theorem isRegular_preimage_of_isVPL (X : Set G) (hX : X.Finite)
+        (hgen : Subgroup.closure X = ⊤) (S : Set G) (h : (preimage X S).IsVPL) :
+        (preimage X S).IsRegular
+  context:
+    - open Arxiv
+    - open Arxiv.«2604.22375»
+    - "variable {G : Type*} [Group G]"
+  definitions:
+    - name: Arxiv.«2604.22375».preimage
+      kind: def
+      text: |-
+        /-- The full preimage $\pi^{-1}(S) \subseteq \Sigma^*$ of a set $S \subseteq G$. -/
+        def preimage (X : Set G) (S : Set G) : Language (X × Bool) :=
+          {w | proj X w ∈ S}
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2604.22375/VisiblyPushdownGroups.lean#L61
+added: 2026-12-13

@@ -1,0 +1,45 @@
+schema: 1
+id: erdos327.erdos-327.parts.i
+title: Erdős Problem 327 (i)
+field: mathematics
+tier: proof
+statement: |-
+  Suppose $A\subseteq \{1,\ldots,N\}$ is such that if $a,b\in A$ and $a\neq b$ then
+  $a+b\nmid ab$. Can $A$ be 'substantially more' than the odd numbers?
+
+  Here this means that a fixed positive density improvement over $1/2$ is possible
+  for arbitrarily large $N$.
+ams:
+  - 11
+tags:
+  - erdos-problems
+references:
+  - label: erdosproblems.com/327
+    url: https://www.erdosproblems.com/327
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/327.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/327.lean#L66
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«327»
+  decl: Erdos327.erdos_327.parts.i
+  statement: "theorem erdos_327.parts.i : Question1Weak"
+  context:
+    - open Erdos327
+    - open Erdos327.erdos_327
+    - open Erdos327.erdos_327.parts
+  definitions:
+    - name: Erdos327.Question1Weak
+      kind: def
+      text: |-
+        /-- **Question 1**, weak reading: the same, but only for *infinitely many* `N`
+        (i.e. `limsup f₁(N)/N > 1/2`). -/
+        def Question1Weak : Prop :=
+          ∃ ε : ℝ, 0 < ε ∧ ∀ N₀ : ℕ, ∃ N ≥ N₀, ∃ A : Finset ℕ,
+            A ⊆ Finset.Icc 1 N ∧ Admissible1 A ∧ (1 / 2 + ε) * (N : ℝ) ≤ (A.card : ℝ)
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/327.lean#L40
+added: 2026-12-13

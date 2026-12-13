@@ -6,22 +6,48 @@ tier: proof
 statement: |-
   Let `V(x)` count the number of `n≤x` such that `ϕ(m)=n` is solvable.
   Is there an asymptotic formula for `V(x)`?
+
+  Yes. An internal OpenAI model proved in September 2026 that
+  $V(x) \sim \frac{x}{\log x} G_m A(1; \theta)$ [OAI26a, Theorem 2.1]. Here $x G_m / \log x$ is
+  Ford's counting scale, and $A(1; \cdot)$ is a function of the phase $\theta \in [0, 1)$ that is
+  bounded away from $0$ and $\infty$; see `MainTerm.mainTerm`. The
+  [Lean proof](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/TotientAsymptotic/UnconditionalMain.lean#L12)
+  of [OAI26a] proves this with the definitions that are copied in `MainTerm`.
 ams:
   - 11
 tags:
   - erdos-problems
-  - answer-required
 references:
   - label: erdosproblems.com/416
     url: https://www.erdosproblems.com/416
+  - label: 0, 1)$ that is bounded away from $0$ and $\infty$; see `MainTerm.mainTerm`. The [Lean proof
+    url: https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/TotientAsymptotic/UnconditionalMain.lean#L12
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/ErdosProblems/416.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/416.lean#L74
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/416.lean#L214
   licence: Apache-2.0
-upstream_status: open
+upstream_status: solved
+upstream_resolution:
+  note: |-
+    Yes. An internal OpenAI model proved in September 2026 that
+    $V(x) \sim \frac{x}{\log x} G_m A(1; \theta)$ [OAI26a, Theorem 2.1]. Here $x G_m / \log x$ is
+    Ford's counting scale, and $A(1; \cdot)$ is a function of the phase $\theta \in [0, 1)$ that is
+    bounded away from $0$ and $\infty$; see `MainTerm.mainTerm`. The
+    [Lean proof](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/TotientAsymptotic/UnconditionalMain.lean#L12)
+    of [OAI26a] proves this with the definitions that are copied in `MainTerm`.
+  references:
+    - label: 0, 1)$ that is bounded away from $0$ and $\infty$; see `MainTerm.mainTerm`. The [Lean proof
+      url: https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/TotientAsymptotic/UnconditionalMain.lean#L12
+  citations:
+    - key: OAI26a
+      text: OpenAI, *An asymptotic formula for the number of totients*. OpenAI Math Release preprint (2026)
+      url: https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/An-asymptotic-formula-for-the-number-of-totients-September-25-2026/An-asymptotic-formula-for-the-number-of-totients-September-25-2026.pdf
+  detected:
+    commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+    date: 2026-12-13
 lean:
   module: FormalConjectures.ErdosProblems.«416»
   decl: Erdos416.erdos_416.parts.ii
@@ -40,9 +66,9 @@ lean:
       text: |-
         /-- Let `V(x)` count the number of `n≤x` such that `ϕ(m)=n` is solvable. -/
         noncomputable abbrev V (x : ℝ) : ℝ :=
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/416.lean#L37
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/416.lean#L37
     - name: Erdos416.erdos_416.parts.ii.answer
       kind: def
-      text: "def erdos_416.parts.ii.answer : ℝ → ℝ := sorry"
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/416.lean#L67
+      text: "noncomputable def erdos_416.parts.ii.answer : ℝ → ℝ := MainTerm.mainTerm"
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/416.lean#L200
 added: 2026-10-18

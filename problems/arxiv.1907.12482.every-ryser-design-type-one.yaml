@@ -1,0 +1,52 @@
+schema: 1
+id: arxiv.1907.12482.every-ryser-design-type-one
+title: The Ryser design conjecture
+field: mathematics
+tier: proof
+statement: Every Ryser design is of Type-1.
+ams:
+  - 5
+  - 51
+tags:
+  - arxiv
+references:
+  - label: Some results on the Ryser design conjecture
+    url: https://doi.org/10.1002/jcd.21699
+  - label: Author's text
+    url: https://arxiv.org/html/1907.12482v3
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Arxiv/1907.12482/RyserDesign.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/1907.12482/RyserDesign.lean#L116
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Arxiv.«1907.12482».RyserDesign
+  decl: Arxiv.«1907.12482».every_ryser_design_type_one
+  statement: |-
+    theorem every_ryser_design_type_one :
+        ∀ (v lam : ℕ) (D : Finset (Finset (Fin v))), IsRyserDesign lam D → IsTypeOne D
+  context:
+    - open Arxiv
+    - open Arxiv.«1907.12482»
+    - open scoped symmDiff
+  definitions:
+    - name: Arxiv.«1907.12482».IsRyserDesign
+      kind: def
+      text: |-
+        /-- A Ryser design has constant block intersections and nonconstant block sizes. -/
+        def IsRyserDesign {v : ℕ} (lam : ℕ) (D : Finset (Finset (Fin v))) : Prop :=
+          0 < lam ∧ D.card = v ∧ (∀ B ∈ D, lam < B.card) ∧
+            (∀ B ∈ D, ∀ C ∈ D, B ≠ C → (B ∩ C).card = lam) ∧
+            ∃ B ∈ D, ∃ C ∈ D, B.card ≠ C.card
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/1907.12482/RyserDesign.lean#L47
+    - name: Arxiv.«1907.12482».IsTypeOne
+      kind: def
+      text: |-
+        /-- Complementing at a suitable block produces a symmetric design. -/
+        def IsTypeOne {v : ℕ} (D : Finset (Finset (Fin v))) : Prop :=
+          ∃ A ∈ D, ∃ k lam : ℕ, IsSymmetricDesign k lam (complementAt D A)
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/1907.12482/RyserDesign.lean#L68
+added: 2026-12-13

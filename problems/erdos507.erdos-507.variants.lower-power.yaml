@@ -1,0 +1,50 @@
+schema: 1
+id: erdos507.erdos-507.variants.lower-power
+title: "Erdős Problem 507 (variant: lower_power)"
+field: mathematics
+tier: proof
+statement: |-
+  There is $\eta > 0$ with $\alpha(n) \gg n^{-2+\eta}$. OpenAI states this as [OAI26, Theorem 1.1]
+  in an unrefereed preprint. The theorem places $n$ points in the unit square, and a translate of
+  the unit square lies in the unit disk. This would improve `erdos_507.variants.lower_kps82` by a
+  power of $n$.
+ams:
+  - 51
+tags:
+  - erdos-problems
+  - variant
+references:
+  - label: erdosproblems.com/507
+    url: https://www.erdosproblems.com/507
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/507.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/507.lean#L137
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«507»
+  decl: Erdos507.erdos_507.variants.lower_power
+  statement: |-
+    theorem erdos_507.variants.lower_power :
+        ∃ η > (0 : ℝ), α ≫ (fun n ↦ (n : ℝ) ^ (-2 + η))
+  context:
+    - open Erdos507
+    - open Erdos507.erdos_507
+    - open Erdos507.erdos_507.variants
+    - open Asymptotics Filter Topology
+    - open scoped EuclideanGeometry
+  definitions:
+    - name: Erdos507.α
+      kind: def
+      text: |-
+        /--
+        $\alpha(n)$ is the supremum of `minTriangleArea S` over all sets `S` of $n$ points in the unit disk.
+        -/
+        noncomputable def α (n : ℕ) : ℝ :=
+          sSup (minTriangleArea '' { S : Finset ℝ² |
+            S.card = n ∧ ↑S ⊆ Metric.closedBall (0 : ℝ²) 1 ∧ ¬ Collinear ℝ (S : Set ℝ²) })
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/507.lean#L54
+added: 2026-12-13

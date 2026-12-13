@@ -1,0 +1,51 @@
+schema: 1
+id: erdos778.erdos-778.parts.iii
+title: Erdős Problem 778 (iii)
+field: mathematics
+tier: proof
+statement: |-
+  In the degree game Alice wins if the maximum degree of the red graph is larger than the maximum
+  degree of the blue graph. Who wins?
+ams:
+  - 5
+  - 91
+tags:
+  - erdos-problems
+  - answer-required
+references:
+  - label: erdosproblems.com/778
+    url: https://www.erdosproblems.com/778
+  - label: arXiv:2410.18304
+    url: https://arxiv.org/abs/2410.18304
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/778.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/778.lean#L141
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«778»
+  decl: Erdos778.erdos_778.parts.iii
+  statement: "theorem erdos_778.parts.iii : {n | AliceWinsStar n} = erdos_778.parts.iii.answer"
+  context:
+    - open Erdos778
+    - open Erdos778.erdos_778
+    - open Erdos778.erdos_778.parts
+  definitions:
+    - name: Erdos778.AliceWinsStar
+      kind: def
+      text: |-
+        /-- Alice wins the degree game `Star(n)`: one edge per turn each, and Alice wins if the maximum
+        degree of her graph is strictly larger than that of Bob's graph. -/
+        def AliceWinsStar (n : ℕ) : Prop :=
+          BiasedFirstWins n 1 1 fun red blue ↦ (graphOf blue).maxDegree < (graphOf red).maxDegree
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/778.lean#L103
+    - name: Erdos778.erdos_778.parts.iii.answer
+      kind: def
+      text: |-
+        /-- The set of $n$ for which Alice wins the degree game on $K_n$. -/
+        def erdos_778.parts.iii.answer : Set ℕ := sorry
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/778.lean#L133
+added: 2026-12-13

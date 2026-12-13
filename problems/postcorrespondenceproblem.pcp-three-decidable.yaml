@@ -1,0 +1,38 @@
+schema: 1
+id: postcorrespondenceproblem.pcp-three-decidable
+title: Post correspondence problem for a fixed number of word pairs (pcp_three_decidable)
+field: mathematics
+tier: proof
+statement: Is the Post correspondence problem for $3$ pairs of words decidable?
+ams:
+  - 3
+  - 68
+tags:
+  - wikipedia
+references:
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/Post_correspondence_problem
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Wikipedia/PostCorrespondenceProblem.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/PostCorrespondenceProblem.lean#L161
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Wikipedia.PostCorrespondenceProblem
+  decl: PostCorrespondenceProblem.pcp_three_decidable
+  statement: "theorem pcp_three_decidable : ComputablePred (HasFixedSizePCPSolution 3)"
+  context:
+    - open PostCorrespondenceProblem
+  definitions:
+    - name: PostCorrespondenceProblem.HasFixedSizePCPSolution
+      kind: def
+      text: |-
+        /-- Instance predicate for the Post correspondence problem restricted to lists of `n` word
+        pairs. -/
+        def HasFixedSizePCPSolution (n : ℕ) (pairs : List (List Bool × List Bool)) : Prop :=
+          pairs.length = n ∧ HasPCPSolution pairs
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/PostCorrespondenceProblem.lean#L56
+added: 2026-12-13

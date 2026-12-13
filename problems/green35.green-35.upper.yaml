@@ -1,6 +1,6 @@
 schema: 1
 id: green35.green-35.upper
-title: Ben Green's Open Problem 35
+title: Ben Green's Open Problem 35 (upper)
 field: mathematics
 tier: proof
 statement: |-
@@ -28,12 +28,16 @@ references:
     url: https://arxiv.org/abs/2511.02864
   - label: YD26
     url: https://arxiv.org/abs/2601.16175
+  - label: MO07
+    url: https://arxiv.org/abs/math/0410004
+  - label: Wh22
+    url: https://arxiv.org/abs/2210.16437
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/GreensOpenProblems/35.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/GreensOpenProblems/35.lean#L85
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/GreensOpenProblems/35.lean#L97
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
@@ -65,11 +69,11 @@ lean:
         /-- The infimum of $\|f \ast f\|_p$ over unit-interval densities. -/
         noncomputable def c (p : ℝ≥0∞) : ℝ≥0∞ :=
           sInf { r | ∃ f, IsUnitIntervalDensity f ∧ r = eLpNorm (f ⋆ f) p }
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/GreensOpenProblems/35.lean#L63
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/GreensOpenProblems/35.lean#L68
     - name: Green35.green_35.upper.answer
       kind: def
       text: |-
         noncomputable def green_35.upper.answer : ℝ≥0∞ → ℝ≥0∞ :=
           fun p ↦ if p = ∞ then 0.7515 else ⊤
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/GreensOpenProblems/35.lean#L78
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/GreensOpenProblems/35.lean#L90
 added: 2026-10-18

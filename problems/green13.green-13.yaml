@@ -1,0 +1,58 @@
+schema: 1
+id: green13.green-13
+title: Green's Open Problem 13
+field: mathematics
+tier: proof
+statement: |-
+  Suppose that $A \subset \mathbb{Z}/N\mathbb{Z}$ has density $\alpha$ and is Fourier uniform (that
+  is, all Fourier coefficients of $1_A - \alpha$ are $o(N)$). Does $A$ contain at least
+  $\gg \alpha^{100} N^2$ 4-term arithmetic progressions?
+
+  At most $4N$ pairs $(n, d)$ have $d = 0$, $2d = 0$ or $3d = 0$ in $\mathbb{Z}/N\mathbb{Z}$, so
+  counting these degenerate progressions does not change the answer.
+  The answer is no for every exponent below $5$ (`green_13.variants.shi_dong`).
+ams:
+  - 5
+  - 11
+tags:
+  - greens-open-problems
+references:
+  - label: Green, Ben. "100 open problems." (2024).
+    url: https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.13
+  - label: arXiv:2307.06914
+    url: https://arxiv.org/abs/2307.06914
+  - label: arXiv:2607.20752
+    url: https://arxiv.org/abs/2607.20752
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/GreensOpenProblems/13.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/GreensOpenProblems/13.lean#L81
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.GreensOpenProblems.«13»
+  decl: Green13.green_13
+  statement: "theorem green_13 : ManyFourAPs 100"
+  context:
+    - open Green13
+    - open Finset
+  definitions:
+    - name: Green13.ManyFourAPs
+      kind: def
+      text: |-
+        /--
+        There is an absolute constant $c > 0$ such that, for every $\alpha \in (0, 1]$, every
+        sufficiently Fourier-uniform set $A \subseteq \mathbb{Z}/N\mathbb{Z}$ with $|A| \geq \alpha N$
+        and $N$ large contains at least $c \alpha^C N^2$ 4-term arithmetic progressions.
+
+        The quantifiers follow Gowers's conjecture as stated in [DTZ25, Conjecture 1.1]: the uniformity
+        parameter `η` and the threshold `N₀` may depend on `α`, the constant `c` may not.
+        -/
+        def ManyFourAPs (C : ℝ) : Prop :=
+          ∃ c > (0 : ℝ), ∀ α : ℝ, 0 < α → α ≤ 1 → ∃ η > (0 : ℝ), ∃ N₀ : ℕ,
+            ∀ N : ℕ, N₀ ≤ N → ∀ [NeZero N], ∀ A : Finset (ZMod N),
+              α * N ≤ #A → IsFourierUniform η A → c * α ^ C * (N : ℝ) ^ 2 ≤ fourAPCount A
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/GreensOpenProblems/13.lean#L58
+added: 2026-12-13

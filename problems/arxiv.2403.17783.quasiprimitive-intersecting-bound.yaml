@@ -1,0 +1,57 @@
+schema: 1
+id: arxiv.2403.17783.quasiprimitive-intersecting-bound
+title: Intersecting subsets in quasiprimitive permutation groups
+field: mathematics
+tier: proof
+statement: |-
+  **Conjecture of Li, Pantangi, Song and Xie**: there is an absolute constant `C` such that for
+  every quasiprimitive permutation group `G ≤ Sym(Ω)`, every intersecting subset `S` of `G` has size
+  at most `C |G_ω| |Ω|^{1/2}`.
+ams:
+  - 5
+  - 20
+tags:
+  - arxiv
+references:
+  - label: Intersecting subsets in finite permutation groups
+    url: https://arxiv.org/abs/2403.17783
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Arxiv/2403.17783/QuasiprimitiveIntersecting.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2403.17783/QuasiprimitiveIntersecting.lean#L59
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Arxiv.«2403.17783».QuasiprimitiveIntersecting
+  decl: Arxiv.«2403.17783».quasiprimitive_intersecting_bound
+  statement: |-
+    theorem quasiprimitive_intersecting_bound :
+        ∃ C : ℝ, 0 < C ∧ ∀ (Ω : Type) [Finite Ω] [Nonempty Ω] (G : Subgroup (Equiv.Perm Ω)),
+          IsQuasiprimitive Ω G → ∀ S : Set G, IsIntersecting Ω G S → ∀ ω : Ω,
+            (S.ncard : ℝ) ≤ C * Nat.card (MulAction.stabilizer G ω) * Real.sqrt (Nat.card Ω)
+  context:
+    - open Arxiv
+    - open Arxiv.«2403.17783»
+    - "variable (Ω : Type) [Finite Ω]"
+    - variable {Ω}
+  definitions:
+    - name: Arxiv.«2403.17783».IsQuasiprimitive
+      kind: def
+      text: |-
+        /-- A permutation group `G ≤ Sym(Ω)` is *quasiprimitive* if it is transitive and every nontrivial
+        normal subgroup of `G` is transitive on `Ω`. -/
+        def IsQuasiprimitive (G : Subgroup (Equiv.Perm Ω)) : Prop :=
+          MulAction.IsPretransitive G Ω ∧
+            ∀ N : Subgroup G, N.Normal → N ≠ ⊥ → MulAction.IsPretransitive N Ω
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2403.17783/QuasiprimitiveIntersecting.lean#L42
+    - name: Arxiv.«2403.17783».IsIntersecting
+      kind: def
+      text: |-
+        /-- A subset `S` of a permutation group `G ≤ Sym(Ω)` is *intersecting* if `x y⁻¹` fixes a point
+        of `Ω` for all `x, y ∈ S`. -/
+        def IsIntersecting (G : Subgroup (Equiv.Perm Ω)) (S : Set G) : Prop :=
+          ∀ x ∈ S, ∀ y ∈ S, ∃ ω : Ω, ((x * y⁻¹ : G) : Equiv.Perm Ω) ω = ω
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2403.17783/QuasiprimitiveIntersecting.lean#L48
+added: 2026-12-13

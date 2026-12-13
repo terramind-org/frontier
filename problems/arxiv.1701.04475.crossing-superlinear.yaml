@@ -1,0 +1,62 @@
+schema: 1
+id: arxiv.1701.04475.crossing-superlinear
+title: Naslund's crossing problem
+field: mathematics
+tier: proof
+statement: |-
+  **Naslund's crossing problem** ([Nas20, Problem 12](https://arxiv.org/pdf/1701.04475#page=8)):
+  does the tensor $\delta(x_1, x_4)\delta(x_2, x_3)$ on $[n]^4$ have $\mathcal{P}$-rank
+  $\gg n^{1 + \varepsilon}$ for some $\varepsilon > 0$ as $n$ grows?
+
+  The source does not restrict the field, so the statement is for an arbitrary field $\mathbb{F}$.
+ams:
+  - 15
+  - 68
+tags:
+  - arxiv
+references:
+  - label: arxiv/1701.04475
+    url: https://arxiv.org/abs/1701.04475
+  - label: arxiv/2310.11356
+    url: https://arxiv.org/abs/2310.11356
+  - label: Nas20, Problem 12
+    url: https://arxiv.org/pdf/1701.04475#page=8
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Arxiv/1701.04475/CrossingPartitionRank.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/1701.04475/CrossingPartitionRank.lean#L92
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Arxiv.«1701.04475».CrossingPartitionRank
+  decl: Arxiv.«1701.04475».crossing_superlinear
+  statement: |-
+    theorem crossing_superlinear (F : Type*) [Field F] :
+        ∃ ε > (0 : ℝ), ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop, ∀ r s : ℕ,
+          IsSumOfPRankOne (crossing F n) r s → c * (n : ℝ) ^ (1 + ε) ≤ r + s
+  context:
+    - open Arxiv
+    - open Arxiv.«1701.04475»
+    - open Filter Matrix
+    - "variable {F : Type*} [Field F] {n : ℕ}"
+  definitions:
+    - name: Arxiv.«1701.04475».crossing
+      kind: def
+      text: |-
+        /-- The tensor $\delta(x_1, x_4)\delta(x_2, x_3)$ on $[n]^4$. -/
+        def crossing (F : Type*) [Field F] (n : ℕ) : Fin n → Fin n → Fin n → Fin n → F :=
+          fun x₁ x₂ x₃ x₄ ↦ if x₁ = x₄ ∧ x₂ = x₃ then 1 else 0
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/1701.04475/CrossingPartitionRank.lean#L67
+    - name: Arxiv.«1701.04475».IsSumOfPRankOne
+      kind: def
+      text: |-
+        /-- `IsSumOfPRankOne T r s` states that the tensor $T$ on $[n]^4$ is a sum of $r$ tensors
+        $a(x_1, x_2) b(x_3, x_4)$ and $s$ tensors $c(x_1, x_3) d(x_2, x_4)$. The $\mathcal{P}$-rank of $T$
+        is the least $r + s$ for which this holds. -/
+        def IsSumOfPRankOne (T : Fin n → Fin n → Fin n → Fin n → F) (r s : ℕ) : Prop :=
+          ∃ (a b : Fin r → Fin n → Fin n → F) (c d : Fin s → Fin n → Fin n → F),
+            ∀ x₁ x₂ x₃ x₄, T x₁ x₂ x₃ x₄ = ∑ i, a i x₁ x₂ * b i x₃ x₄ + ∑ j, c j x₁ x₃ * d j x₂ x₄
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/1701.04475/CrossingPartitionRank.lean#L71
+added: 2026-12-13

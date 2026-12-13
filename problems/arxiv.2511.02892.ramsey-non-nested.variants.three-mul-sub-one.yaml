@@ -1,0 +1,59 @@
+schema: 1
+id: arxiv.2511.02892.ramsey-non-nested.variants.three-mul-sub-one
+title: "Monochromatic non-nested matchings in ordered complete graphs (variant: three_mul_sub_one)"
+field: mathematics
+tier: proof
+statement: |-
+  Every $2$-coloured ordered complete graph on $3n - 1$ vertices contains a monochromatic
+  non-nested matching of size $n$ ([Conjecture 2.5](https://arxiv.org/pdf/2210.10135#page=5) of
+  Barát, Gyárfás and Tóth). Since some $2$-colouring of $K_{3n-2}$ has no monochromatic matching of
+  size $n$, the conjecture says that the answer to
+  [Problem 1.1](https://arxiv.org/pdf/2511.02892#page=2) is $3n - 1$.
+ams:
+  - 5
+tags:
+  - arxiv
+  - variant
+references:
+  - label: arXiv:2511.02892
+    url: https://arxiv.org/abs/2511.02892
+  - label: arXiv:2210.10135
+    url: https://arxiv.org/abs/2210.10135
+  - label: arXiv:2512.15461
+    url: https://arxiv.org/abs/2512.15461
+  - label: Conjecture 2.5
+    url: https://arxiv.org/pdf/2210.10135#page=5
+  - label: Problem 1.1
+    url: https://arxiv.org/pdf/2511.02892#page=2
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Arxiv/2511.02892/NonNestedMatching.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2511.02892/NonNestedMatching.lean#L98
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Arxiv.«2511.02892».NonNestedMatching
+  decl: Arxiv.«2511.02892».ramsey_non_nested.variants.three_mul_sub_one
+  statement: |-
+    theorem ramsey_non_nested.variants.three_mul_sub_one (n : ℕ) (hn : 1 ≤ n) :
+        IsLeast {m | HasMonoNonNestedMatching m n} (3 * n - 1)
+  context:
+    - open Arxiv
+    - open Arxiv.«2511.02892»
+    - open Arxiv.«2511.02892».ramsey_non_nested
+    - open Arxiv.«2511.02892».ramsey_non_nested.variants
+    - "variable {α : Type*} [LinearOrder α]"
+  definitions:
+    - name: Arxiv.«2511.02892».HasMonoNonNestedMatching
+      kind: def
+      text: |-
+        /-- Every red/blue colouring of the edges of the ordered complete graph on `Fin m` has a
+        monochromatic non-nested matching with `n` edges. The colour of the edge with endpoints `i < j`
+        is `c (i, j)`; the values of `c` at other pairs are not used. -/
+        def HasMonoNonNestedMatching (m n : ℕ) : Prop :=
+          ∀ c : Fin m × Fin m → Bool, ∃ M : Finset (Fin m × Fin m),
+            M.card = n ∧ IsNonNestedMatching M ∧ ∃ b, ∀ e ∈ M, c e = b
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2511.02892/NonNestedMatching.lean#L69
+added: 2026-12-13

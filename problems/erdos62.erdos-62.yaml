@@ -1,0 +1,39 @@
+schema: 1
+id: erdos62.erdos-62
+title: Erdős Problem 62
+field: mathematics
+tier: proof
+statement: |-
+  If $G_1, G_2$ are two graphs with chromatic number $\aleph_1$, must there exist a graph $G$
+  with chromatic number $4$ which is a subgraph of both $G_1$ and $G_2$?
+
+  "Subgraph" means a copy up to isomorphism, expressed by `SimpleGraph.IsContained` (`⊑`).
+ams:
+  - 3
+  - 5
+tags:
+  - erdos-problems
+references:
+  - label: erdosproblems.com/62
+    url: https://www.erdosproblems.com/62
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/62.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/62.lean#L48
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«62»
+  decl: Erdos62.erdos_62
+  statement: |-
+    theorem erdos_62 :
+        ∀ (V₁ V₂ : Type) (G₁ : SimpleGraph V₁) (G₂ : SimpleGraph V₂),
+            G₁.chromaticCardinal = ℵ_ 1 → G₂.chromaticCardinal = ℵ_ 1 →
+              ∃ (W : Type) (G : SimpleGraph W), G.chromaticCardinal = 4 ∧ G ⊑ G₁ ∧ G ⊑ G₂
+  context:
+    - open Erdos62
+    - open Cardinal SimpleGraph
+  definitions: []
+added: 2026-12-13

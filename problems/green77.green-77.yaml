@@ -6,6 +6,12 @@ tier: proof
 statement: |-
   Given $n$ points in the unit disc, must there be a triangle of area at most $n^{-2+o(1)}$
   determined by them?
+
+  No. OpenAI [OAI26] gives a Lean proof that there are $\eta > 0$ and an unbounded sequence of
+  sizes $n$ for which some $n$ points in the unit square determine only triangles of area at least
+  $n^{-2+\eta}$. A translate of the unit square lies in the unit disc, so
+  $\alpha(n) \ge n^{-2+\eta}$ for these $n$. [OAI26, Theorem 1.1] states the bound for all large
+  $n$ (`Erdos507.erdos_507.variants.lower_power`).
 ams:
   - 5
   - 52
@@ -17,17 +23,33 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/GreensOpenProblems/77.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/GreensOpenProblems/77.lean#L39
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/GreensOpenProblems/77.lean#L49
   licence: Apache-2.0
-upstream_status: open
+upstream_status: solved
+upstream_resolution:
+  note: |-
+    No. OpenAI [OAI26] gives a Lean proof that there are $\eta > 0$ and an unbounded sequence of
+    sizes $n$ for which some $n$ points in the unit square determine only triangles of area at least
+    $n^{-2+\eta}$. A translate of the unit square lies in the unit disc, so
+    $\alpha(n) \ge n^{-2+\eta}$ for these $n$. [OAI26, Theorem 1.1] states the bound for all large
+    $n$ (`Erdos507.erdos_507.variants.lower_power`).
+  references: []
+  citations:
+    - key: OAI26
+      text: OpenAI, *A power improvement in the Heilbronn triangle lower bound*. OpenAI Math Release preprint (2026)
+      url: https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-power-improvement-in-the-Heilbronn-triangle-lower-bound-September-25-2026/main.pdf
+  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000019&version=1
+  detected:
+    commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+    date: 2026-12-13
 lean:
   module: FormalConjectures.GreensOpenProblems.«77»
   decl: Green77.green_77
   statement: |-
     theorem green_77 :
-        ∃ (o : ℕ → ℝ), Tendsto o atTop (𝓝 0) ∧
+        ¬ ∃ (o : ℕ → ℝ), Tendsto o atTop (𝓝 0) ∧
           α ≪ fun n ↦ n ^ (-2 + o n)
   context:
     - open Green77

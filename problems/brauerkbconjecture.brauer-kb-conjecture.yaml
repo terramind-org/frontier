@@ -1,0 +1,69 @@
+schema: 1
+id: brauerkbconjecture.brauer-kb-conjecture
+title: Brauer's $k(B)$ Conjecture
+field: mathematics
+tier: proof
+statement: |-
+  **Brauer's $k(B)$ Conjecture** (1946): For any finite group $G$, prime $p$, $p$-block $B$ of
+  $G$, and defect subgroup $D$ of $B$, the cardinality $|B|$ of ordinary characters in $B$ satisfies
+  $|B| \le |D|$.
+ams:
+  - 20
+tags:
+  - wikipedia
+references:
+  - label: "Wikipedia: Brauer's k(B)"
+    url: https://en.wikipedia.org/wiki/Brauer%27s_k%28B%29_conjecture
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Wikipedia/BrauerKBConjecture.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/BrauerKBConjecture.lean#L186
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Wikipedia.BrauerKBConjecture
+  decl: BrauerKBConjecture.brauer_kB_conjecture
+  statement: |-
+    theorem brauer_kB_conjecture {G : Type} [Group G] [Fintype G]
+        (p : ℕ) (P : Ideal AlgIntRing) (B : Finset (G → ℂ)) (D : Subgroup G)
+        (hB : IsPBlock p P B) (hD : IsDefectGroup p P B D) :
+        B.card ≤ Nat.card D
+  context:
+    - open BrauerKBConjecture
+  definitions:
+    - name: BrauerKBConjecture.AlgIntRing
+      kind: def
+      text: |-
+        /-- Subring of algebraic integers inside $\mathbb{C}$. -/
+        def AlgIntRing : Subring ℂ := (integralClosure ℤ ℂ).toSubring
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/BrauerKBConjecture.lean#L56
+    - name: BrauerKBConjecture.IsPBlock
+      kind: def
+      text: |-
+        /-- Osima's characterization (Isaacs 1976, Theorem 15.27) of a $p$-block
+        $B \subseteq \operatorname{Irr}(G)$ relative to a maximal ideal $\mathfrak{P}$ of `AlgIntRing`
+        containing $p$. -/
+        def IsPBlock {G : Type*} [Group G] [Fintype G]
+            (p : ℕ) (P : Ideal AlgIntRing) (B : Finset (G → ℂ)) : Prop :=
+          p.Prime ∧ P.IsMaximal ∧ (p : AlgIntRing) ∈ P ∧ B.Nonempty ∧
+            (∀ χ ∈ B, IsIrrCharacter G χ) ∧
+            (∀ g : G, InLocalRing P (blockIdempotentCoeff B g)) ∧
+            ∀ B' ⊂ B, B'.Nonempty → ∃ g : G, ¬ InLocalRing P (blockIdempotentCoeff B' g)
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/BrauerKBConjecture.lean#L87
+    - name: BrauerKBConjecture.IsDefectGroup
+      kind: def
+      text: |-
+        /-- Brauer's defect-class characterization (Isaacs 1976, Definition 15.35) of a defect subgroup
+        $D \le G$ of a $p$-block $B$: $D$ is a Sylow $p$-subgroup of $C_G(x)$ for an element $x \in G$ whose
+        conjugacy class is a defect class for $B$. -/
+        def IsDefectGroup {G : Type*} [Group G] [Fintype G]
+            (p : ℕ) (P : Ideal AlgIntRing) (B : Finset (G → ℂ)) (D : Subgroup G) : Prop :=
+          IsPGroup p D ∧ ∃ x : G,
+            ¬ InLocalMaxIdeal P (blockIdempotentCoeff B x) ∧
+            (∃ χ ∈ B, ¬ InLocalMaxIdeal P (centralCharVal χ x)) ∧
+            D ≤ Subgroup.centralizer {x} ∧
+            ∀ Q : Subgroup G, IsPGroup p Q → D ≤ Q → Q ≤ Subgroup.centralizer {x} → Q = D
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/BrauerKBConjecture.lean#L97
+added: 2026-12-13

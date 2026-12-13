@@ -1,6 +1,6 @@
 schema: 1
 id: erdos161.erdos-161.parts.i
-title: Erdős Problem 161 (i)
+title: Erdős Problem 161
 field: mathematics
 tier: proof
 statement: |-
@@ -11,7 +11,9 @@ statement: |-
   $F^{(t)}(n,\alpha)$ increase continuously or are there jumps? Only one jump?
 
   Here growth is compared up to constant factors as $n\to\infty$. At $\alpha=0$,
-  each color must occur, following the source's Ramsey convention.
+  each color must occur, following the source's Ramsey convention. For $t \ge 4$, $\alpha = 0$ is
+  the only jump by [Mu26, Corollary 3], while the jump at $\alpha = 0$ for triples ($t = 3$) remains
+  open.
 ams:
   - 5
 tags:
@@ -20,12 +22,20 @@ tags:
 references:
   - label: erdosproblems.com/161
     url: https://www.erdosproblems.com/161
+  - label: arXiv:2611.33108v1
+    url: https://arxiv.org/abs/2611.33108v1
+  - label: arXiv:math/0703554
+    url: https://arxiv.org/abs/math/0703554
+  - label: PALOMAR-2026-12-08-000005
+    url: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000005&version=1
+  - label: imperialsailren-netizen/erdos-161-lean
+    url: https://github.com/imperialsailren-netizen/erdos-161-lean
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/ErdosProblems/161.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/161.lean#L50
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/161.lean#L64
   licence: Apache-2.0
 upstream_status: open
 lean:
@@ -47,5 +57,5 @@ lean:
     - name: Erdos161.erdos_161.parts.i.answer
       kind: def
       text: "def erdos_161.parts.i.answer : ℕ → Set (ℝ × ℝ) := sorry"
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/161.lean#L37
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/161.lean#L49
 added: 2026-10-18

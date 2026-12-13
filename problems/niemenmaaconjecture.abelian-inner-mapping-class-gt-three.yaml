@@ -1,0 +1,72 @@
+schema: 1
+id: niemenmaaconjecture.abelian-inner-mapping-class-gt-three
+title: Niemenmaa's Conjecture on Inner Mapping Groups of Loops (abelian_inner_mapping_class_gt_three)
+field: mathematics
+tier: proof
+statement: |-
+  **Csörgő-Type Loops of Nilpotency Class Above $3$**: Does there exist a centrally nilpotent
+  loop $Q$ whose inner mapping group $\operatorname{Inn}(Q)$ is abelian and whose central nilpotency
+  class exceeds $3$?
+ams:
+  - 20
+tags:
+  - wikipedia
+references:
+  - label: "Wikipedia: List of problems in loop theory and quasigroup theory"
+    url: https://en.wikipedia.org/wiki/List_of_problems_in_loop_theory_and_quasigroup_theory
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Wikipedia/NiemenmaaConjecture.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/NiemenmaaConjecture.lean#L240
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Wikipedia.NiemenmaaConjecture
+  decl: NiemenmaaConjecture.abelian_inner_mapping_class_gt_three
+  statement: |-
+    theorem abelian_inner_mapping_class_gt_three :
+        ∃ (Q : Type) (_ : Mul Q) (_ : One Q) (hQ : IsLoop Q),
+          (∀ σ τ : loopInnGroup Q hQ, σ * τ = τ * σ) ∧
+          (∃ c : ℕ, IsCentrallyNilpotentLoopLe c Q) ∧
+          ¬ IsCentrallyNilpotentLoopLe 3 Q
+  context:
+    - open NiemenmaaConjecture
+  definitions:
+    - name: NiemenmaaConjecture.IsLoop
+      kind: structure
+      text: |-
+        /-- A loop $(Q, \cdot, 1)$ is a set with a binary operation and two-sided neutral element $1$ in
+        which every left translation and every right translation is bijective. -/
+        structure IsLoop (Q : Type*) [Mul Q] [One Q] : Prop where
+          one_mul : ∀ x : Q, 1 * x = x
+          mul_one : ∀ x : Q, x * 1 = x
+          leftMul_bijective : ∀ a : Q, Function.Bijective (a * ·)
+          rightMul_bijective : ∀ a : Q, Function.Bijective (· * a)
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/NiemenmaaConjecture.lean#L50
+    - name: NiemenmaaConjecture.loopInnGroup
+      kind: def
+      text: |-
+        /-- Inner mapping group $\operatorname{Inn}(Q) = \operatorname{Mlt}(Q)_1$, consisting of elements of
+        $\operatorname{Mlt}(Q)$ fixing $1 \in Q$. -/
+        noncomputable def loopInnGroup (Q : Type*) [Mul Q] [One Q] (hQ : IsLoop Q) :
+            Subgroup (Equiv.Perm Q) :=
+          loopMltGroup Q hQ ⊓ MulAction.stabilizer (Equiv.Perm Q) (1 : Q)
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/NiemenmaaConjecture.lean#L66
+    - name: NiemenmaaConjecture.IsCentrallyNilpotentLoopLe
+      kind: def
+      text: |-
+        /-- Inductive predicate that $Q$ is a centrally nilpotent loop of class at most $c$: class $0$
+        means $Q$ is a subsingleton loop, and class at most $c + 1$ means $Q$ admits a surjective
+        multiplicative homomorphism onto a loop $Q'$ of class at most $c$ whose kernel lies in
+        `loopCenter Q`. -/
+        def IsCentrallyNilpotentLoopLe : ℕ → ∀ (Q : Type u) [Mul Q] [One Q], Prop
+          | 0, Q, _, _ => IsLoop Q ∧ Subsingleton Q
+          | c + 1, Q, _, _ =>
+              IsLoop Q ∧ ∃ (Q' : Type u) (_ : Mul Q') (_ : One Q') (f : Q →ₙ* Q'),
+                Function.Surjective f ∧
+                  (∀ x : Q, f x = 1 → x ∈ loopCenter Q) ∧
+                  @IsCentrallyNilpotentLoopLe c Q' _ _
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/NiemenmaaConjecture.lean#L81
+added: 2026-12-13

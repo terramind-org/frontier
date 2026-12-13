@@ -1,0 +1,47 @@
+schema: 1
+id: shubsmaletauconjecture.shub-smale-tau-conjecture
+title: The Shub–Smale $\tau$-conjecture
+field: mathematics
+tier: proof
+statement: |-
+  **Shub–Smale $\tau$-conjecture** [SS95, Bu00]: there exists a universal constant
+  $c \in \mathbb{N}$ such that every nonzero polynomial $f \in \mathbb{Z}[X]$ has at most
+  $(1 + \tau(f))^c$ distinct integer roots. Following [SS95] and [Bu00, p. 141], we count distinct
+  integer roots (since $(X - 1)^{2^k}$ has root multiplicity $2^k$ with $\tau \le k + 1$) and write
+  $(1 + \tau(f))^c$ rather than Wikipedia's shorthand $\tau(f)^c$ so that $\tau(X) = 0$ is
+  included.
+ams:
+  - 12
+  - 68
+tags:
+  - wikipedia
+references:
+  - label: "Wikipedia: Smale's problems"
+    url: https://en.wikipedia.org/wiki/Smale%27s_problems
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Wikipedia/ShubSmaleTauConjecture.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/ShubSmaleTauConjecture.lean#L221
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Wikipedia.ShubSmaleTauConjecture
+  decl: ShubSmaleTauConjecture.shub_smale_tau_conjecture
+  statement: |-
+    theorem shub_smale_tau_conjecture :
+        ∃ c : ℕ, ∀ f : Polynomial ℤ, f ≠ 0 →
+          f.roots.toFinset.card ≤ (1 + tauComplexity f) ^ c
+  context:
+    - open ShubSmaleTauConjecture
+  definitions:
+    - name: ShubSmaleTauConjecture.tauComplexity
+      kind: def
+      text: |-
+        /-- Straight-line program complexity $\tau(f)$: the minimum number of arithmetic steps needed to
+        construct $f \in \mathbb{Z}[X]$ from $1$ and $X$. -/
+        noncomputable def tauComplexity (f : Polynomial ℤ) : ℕ :=
+          Nat.find (exists_slpBuilds f)
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/ShubSmaleTauConjecture.lean#L163
+added: 2026-12-13

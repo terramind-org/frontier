@@ -1,0 +1,51 @@
+schema: 1
+id: green13.green-13.variants.symmetriccolouringconjecture
+title: "Green's Open Problem 13 (variant: symmetricColouringConjecture)"
+field: mathematics
+tier: proof
+statement: |-
+  [DTZ25, Conjecture 1.6]. If true, the answer to Green's question is no
+  (`green_13.variants.of_symmetricColouringConjecture`).
+ams:
+  - 5
+  - 11
+tags:
+  - greens-open-problems
+  - variant
+references:
+  - label: Green, Ben. "100 open problems." (2024).
+    url: https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.13
+  - label: arXiv:2307.06914
+    url: https://arxiv.org/abs/2307.06914
+  - label: arXiv:2607.20752
+    url: https://arxiv.org/abs/2607.20752
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/GreensOpenProblems/13.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/GreensOpenProblems/13.lean#L134
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.GreensOpenProblems.«13»
+  decl: Green13.green_13.variants.symmetricColouringConjecture
+  statement: "theorem green_13.variants.symmetricColouringConjecture : SymmetricColouringConjecture"
+  context:
+    - open Green13
+    - open Green13.green_13
+    - open Green13.green_13.variants
+    - open Finset
+  definitions:
+    - name: Green13.SymmetricColouringConjecture
+      kind: def
+      text: |-
+        /--
+        For all $N$, there exists an $N^{o(1)}$-colouring of $\{1, \dots, N\}$ without symmetrically
+        coloured 4-term arithmetic progressions [DTZ25, Conjecture 1.6].
+        -/
+        def SymmetricColouringConjecture : Prop :=
+          ∀ ε > (0 : ℝ), ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
+            ∃ k : ℕ, (k : ℝ) ≤ (N : ℝ) ^ ε ∧ ∃ χ : ℕ → Fin k, NoSymmetricFourAP N χ
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/GreensOpenProblems/13.lean#L123
+added: 2026-12-13

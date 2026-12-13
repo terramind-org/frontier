@@ -1,0 +1,51 @@
+schema: 1
+id: mersenne.lenstra-pomerance-wagstaff-conjecture
+title: Conjectures about Mersenne primes (lenstra_pomerance_wagstaff_conjecture)
+field: mathematics
+tier: proof
+statement: |-
+  The *Lenstra–Pomerance–Wagstaff conjecture* states that the number of exponents $p < y$
+  such that $2^p - 1$ is a Mersenne prime is asymptotic to $e^\gamma \log_2 y$ as $y \to \infty$,
+  where $\gamma$ is the Euler–Mascheroni constant.
+ams:
+  - 11
+tags:
+  - wikipedia
+references:
+  - label: "Wikipedia: Mersenne conjectures"
+    url: https://en.wikipedia.org/wiki/Mersenne_conjectures
+  - label: "Wikipedia: Catalan's Mersenne conjecture"
+    url: https://en.wikipedia.org/wiki/Catalan%27s_Mersenne_conjecture
+  - label: "Wikipedia: List of unsolved problems in mathematics"
+    url: https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Prime_numbers
+  - label: "Wikipedia: Wieferich prime"
+    url: https://en.wikipedia.org/wiki/Wieferich_prime
+  - label: "MathWorld: Catalan-Mersenne Number"
+    url: https://mathworld.wolfram.com/Catalan-MersenneNumber.html
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Wikipedia/Mersenne.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/Mersenne.lean#L153
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Wikipedia.Mersenne
+  decl: Mersenne.lenstra_pomerance_wagstaff_conjecture
+  statement: |-
+    theorem lenstra_pomerance_wagstaff_conjecture :
+        (fun y => (mersenneExponentCount y : ℝ)) ~[atTop]
+          (fun y => Real.exp Real.eulerMascheroniConstant * Real.logb 2 y)
+  context:
+    - open Mersenne
+    - open Filter Asymptotics
+  definitions:
+    - name: Mersenne.mersenneExponentCount
+      kind: def
+      text: |-
+        /-- `mersenneExponentCount y` counts the exponents $p < y$ such that $2^p - 1$ is a
+        Mersenne prime. -/
+        def mersenneExponentCount (y : ℕ) : ℕ := Nat.count (fun p => (mersenne p).Prime) y
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/Mersenne.lean#L144
+added: 2026-12-13

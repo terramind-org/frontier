@@ -1,0 +1,54 @@
+schema: 1
+id: erdos436.erdos-436.parts.iii
+title: Erdős Problem 436 (iii)
+field: mathematics
+tier: proof
+statement: |-
+  How large are they? Determine the growth rate of $\Lambda(k, 2)$ and $\Lambda(k, 3)$ as
+  functions of $k$.
+
+  Here growth is specified up to positive constant factors, with the second function
+  restricted to odd $k$. The comparison takes place in $\mathbb{N}\cup\{\infty\}$, so it
+  also records infinite values without assuming an answer to the finiteness question.
+ams:
+  - 11
+tags:
+  - erdos-problems
+references:
+  - label: erdosproblems.com/436
+    url: https://www.erdosproblems.com/436
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/436.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/436.lean#L168
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«436»
+  decl: Erdos436.erdos_436.parts.iii
+  statement: |-
+    theorem erdos_436.parts.iii :
+        let f : (ℕ → ℕ∞) × (ℕ → ℕ∞) := erdos_436.parts.iii.answer
+        ∃ C D : ℕ, 0 < C ∧ 0 < D ∧ ∀ᶠ k : ℕ in atTop,
+          runLimsup k 2 ≤ C * f.1 k ∧ f.1 k ≤ D * runLimsup k 2 ∧
+            (Odd k → runLimsup k 3 ≤ C * f.2 k ∧ f.2 k ≤ D * runLimsup k 3)
+  context:
+    - open Erdos436
+    - open Erdos436.erdos_436
+    - open Erdos436.erdos_436.parts
+    - open Filter
+  definitions:
+    - name: Erdos436.runLimsup
+      kind: def
+      text: |-
+        /-- $\Lambda(k, m) = \limsup_{p \to \infty} r(k, m, p)$, where $p$ runs over the primes. -/
+        noncomputable def runLimsup (k m : ℕ) : ℕ∞ :=
+          limsup (r k m) (atTop ⊓ 𝓟 {p | p.Prime})
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/436.lean#L62
+    - name: Erdos436.erdos_436.parts.iii.answer
+      kind: def
+      text: "def erdos_436.parts.iii.answer : (ℕ → ℕ∞) × (ℕ → ℕ∞) := by sorry"
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/436.lean#L157
+added: 2026-12-13

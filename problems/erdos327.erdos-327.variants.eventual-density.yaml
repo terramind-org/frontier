@@ -1,0 +1,44 @@
+schema: 1
+id: erdos327.erdos-327.variants.eventual-density
+title: "Erdős Problem 327 (variant: eventual_density)"
+field: mathematics
+tier: proof
+statement: |-
+  Does the first condition allow a fixed positive density improvement over $1/2$
+  for every sufficiently large $N$?
+ams:
+  - 11
+tags:
+  - erdos-problems
+  - variant
+references:
+  - label: erdosproblems.com/327
+    url: https://www.erdosproblems.com/327
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/327.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/327.lean#L79
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«327»
+  decl: Erdos327.erdos_327.variants.eventual_density
+  statement: "theorem erdos_327.variants.eventual_density : Question1"
+  context:
+    - open Erdos327
+    - open Erdos327.erdos_327
+    - open Erdos327.erdos_327.variants
+  definitions:
+    - name: Erdos327.Question1
+      kind: def
+      text: |-
+        /-- **Question 1** (open, as stated on the problem page), in the strong reading of
+        "substantially more than the odd numbers": there is a uniform `ε > 0` such that for
+        *every sufficiently large* `N` some admissible `A ⊆ {1,…,N}` has `|A| ≥ (1/2 + ε) N`. -/
+        def Question1 : Prop :=
+          ∃ ε : ℝ, 0 < ε ∧ ∃ N₀ : ℕ, ∀ N ≥ N₀, ∃ A : Finset ℕ,
+            A ⊆ Finset.Icc 1 N ∧ Admissible1 A ∧ (1 / 2 + ε) * (N : ℝ) ≤ (A.card : ℝ)
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/327.lean#L33
+added: 2026-12-13

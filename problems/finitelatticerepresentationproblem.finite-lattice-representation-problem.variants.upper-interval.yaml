@@ -1,0 +1,44 @@
+schema: 1
+id: finitelatticerepresentationproblem.finite-lattice-representation-problem.variants.upper-interval
+title: "Finite lattice representation problem (variant: upper_interval)"
+field: mathematics
+tier: proof
+statement: |-
+  **Upper-interval variant** ([PP80]; see `isSubgroupLatticeInterval_iff_exists_Icc_top`). Is
+  every finite nonempty lattice $L$ order-isomorphic to the overgroup interval `Set.Icc H ⊤` for
+  some finite group $G$ and subgroup $H \le G$? (Stated in [PP80] rather than on Wikipedia.)
+ams:
+  - 6
+  - 20
+tags:
+  - wikipedia
+  - variant
+references:
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/Finite_lattice_representation_problem
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Algebra
+  - label: DOI 10.1007/BF02483080
+    url: https://doi.org/10.1007/BF02483080
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Wikipedia/FiniteLatticeRepresentationProblem.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/FiniteLatticeRepresentationProblem.lean#L171
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Wikipedia.FiniteLatticeRepresentationProblem
+  decl: FiniteLatticeRepresentationProblem.finite_lattice_representation_problem.variants.upper_interval
+  statement: |-
+    theorem finite_lattice_representation_problem.variants.upper_interval :
+        ∀ (L : Type) [Lattice L] [Finite L] [Nonempty L],
+          ∃ (G : Type) (_ : Group G) (_ : Finite G) (H : Subgroup G),
+            Nonempty (L ≃o Set.Icc H ⊤)
+  context:
+    - open FiniteLatticeRepresentationProblem
+    - open FiniteLatticeRepresentationProblem.finite_lattice_representation_problem
+    - open FiniteLatticeRepresentationProblem.finite_lattice_representation_problem.variants
+  definitions: []
+added: 2026-12-13

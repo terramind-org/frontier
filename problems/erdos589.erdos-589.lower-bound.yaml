@@ -1,0 +1,52 @@
+schema: 1
+id: erdos589.erdos-589.lower-bound
+title: Erdős Problem 589 (lower_bound)
+field: mathematics
+tier: proof
+statement: |-
+  Let $g(n)$ be maximal such that in any set of $n$ points in $\mathbb{R}^2$ with no four
+  points on a line there exists a subset on $g(n)$ points with no three points on a line.
+  Estimate $g(n)$.
+
+  This asks for an asymptotic lower bound.
+ams:
+  - 5
+  - 52
+tags:
+  - erdos-problems
+references:
+  - label: erdosproblems.com/589
+    url: https://www.erdosproblems.com/589
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/589.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/589.lean#L64
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«589»
+  decl: Erdos589.erdos_589.lower_bound
+  statement: |-
+    theorem erdos_589.lower_bound :
+        (erdos_589.lower_bound.answer : ℕ → ℝ) =O[atTop] (fun n => (g n : ℝ))
+  context:
+    - open Erdos589
+    - open Erdos589.erdos_589
+    - open EuclideanGeometry Filter Asymptotics
+  definitions:
+    - name: Erdos589.g
+      kind: def
+      text: |-
+        /-- The largest $m \leq n$ such that every set of $n$ points in $\mathbb{R}^2$ with no
+        four points on a line contains a subset of $m$ points with no three points on a line. -/
+        noncomputable def g (n : ℕ) : ℕ :=
+          sSup {m | m ≤ n ∧ ∀ S : Finset ℝ², S.card = n → NonCollinearFor 4 (S : Set ℝ²) →
+            ∃ T ⊆ S, T.card = m ∧ NonCollinearFor 3 (T : Set ℝ²)}
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/589.lean#L37
+    - name: Erdos589.erdos_589.lower_bound.answer
+      kind: def
+      text: "def erdos_589.lower_bound.answer : ℕ → ℝ := by sorry"
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/589.lean#L54
+added: 2026-12-13

@@ -1,0 +1,38 @@
+schema: 1
+id: erdos738.erdos-738
+title: Erdős Problem 738
+field: mathematics
+tier: proof
+statement: |-
+  If $G$ has infinite chromatic number and is triangle-free (contains no $K_3$) then must $G$
+  contain every tree as an induced subgraph?
+
+  A conjecture of Gyárfás. The graph $G$ may be infinite; infinite chromatic number means that $G$
+  has no proper colouring with finitely many colours. By the de Bruijn–Erdős theorem this would
+  follow from the triangle-free case of the Gyárfás–Sumner conjecture
+  (see `GyarfasSumnerConjecture.gyarfas_sumner_conjecture`).
+ams:
+  - 5
+tags:
+  - erdos-problems
+references:
+  - label: erdosproblems.com/738
+    url: https://www.erdosproblems.com/738
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/738.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/738.lean#L43
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«738»
+  decl: Erdos738.erdos_738
+  statement: |-
+    theorem erdos_738 : ∀ {V : Type} (G : SimpleGraph V), G.chromaticNumber = ⊤ → G.CliqueFree 3 →
+        ∀ {W : Type} [Fintype W] (T : SimpleGraph W), T.IsTree → T.IsIndContained G
+  context:
+    - open Erdos738
+  definitions: []
+added: 2026-12-13

@@ -1,0 +1,58 @@
+schema: 1
+id: knuthstablemarriage.cyclic-maximizers
+title: Knuth's extremal conjectures for stable marriage (cyclic_maximizers)
+field: mathematics
+tier: proof
+statement: |-
+  The uniqueness part of Knuth's cyclic-maximizer conjecture, restricted to $n \ge 3$.
+  For $n=2$, every priority profile has the same expected proposal count, including noncyclic ones.
+ams:
+  - 5
+  - 60
+  - 91
+tags:
+  - paper
+references:
+  - label: An Exact Analysis of Stable Allocation
+    url: https://doi.org/10.1006/jagm.1996.0020
+  - label: preprint
+    url: https://arxiv.org/pdf/math/9503235#page=8
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Paper/KnuthStableMarriage.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Paper/KnuthStableMarriage.lean#L86
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Paper.KnuthStableMarriage
+  decl: KnuthStableMarriage.cyclic_maximizers
+  statement: |-
+    theorem cyclic_maximizers (n : ℕ) (hn : 3 ≤ n) (Q : Priorities n) :
+        (∀ R : Priorities n, expectedProposals R ≤ expectedProposals Q) ↔ IsCyclic Q
+  context:
+    - open KnuthStableMarriage
+  definitions:
+    - name: KnuthStableMarriage.Priorities
+      kind: abbrev
+      text: |-
+        /-- A fixed profile of women's rankings of men. -/
+        abbrev Priorities (n : ℕ) := Fin n → Equiv.Perm (Fin n)
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Paper/KnuthStableMarriage.lean#L37
+    - name: KnuthStableMarriage.expectedProposals
+      kind: def
+      text: |-
+        /-- Expected number of proposals, averaging over the independent uniform rankings of all men. -/
+        noncomputable def expectedProposals {n : ℕ} (Q : Priorities n) : ℝ :=
+          (∑ P : Priorities n, (StableMarriage.numProposals ⟨P, Q⟩ : ℝ)) /
+            Fintype.card (Priorities n)
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Paper/KnuthStableMarriage.lean#L40
+    - name: KnuthStableMarriage.IsCyclic
+      kind: def
+      text: |-
+        /-- A profile is cyclic if relabeling both sides gives the cyclic preference lists. -/
+        def IsCyclic {n : ℕ} (Q : Priorities n) : Prop :=
+          ∃ men women : Equiv.Perm (Fin n), ∀ j k, Q (women j) (men (finCycle j k)) = k
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Paper/KnuthStableMarriage.lean#L49
+added: 2026-12-13

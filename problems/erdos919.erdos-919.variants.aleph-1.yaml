@@ -1,0 +1,45 @@
+schema: 1
+id: erdos919.erdos-919.variants.aleph-1
+title: "Erdős Problem 919 (variant: aleph_1)"
+field: mathematics
+tier: proof
+statement: |-
+  What if instead we ask for $G$ to have chromatic number $\aleph_1$?
+
+  By `erdos_919.variants.aleph_1_iff` this asks whether there is a graph on $\aleph_2$ vertices with
+  uncountable chromatic number all of whose subgraphs on $\aleph_1$ vertices have chromatic number
+  $\leq \aleph_0$. The answer is yes under CH (`erdos_919.variants.aleph_1_of_CH`) and whenever
+  the $\aleph_2$ question has a positive answer (`erdos_919.variants.aleph_2_imp_aleph_1`).
+ams:
+  - 3
+  - 5
+tags:
+  - erdos-problems
+  - variant
+references:
+  - label: erdosproblems.com/919
+    url: https://www.erdosproblems.com/919
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/919.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/919.lean#L76
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«919»
+  decl: Erdos919.erdos_919.variants.aleph_1
+  statement: |-
+    theorem erdos_919.variants.aleph_1 :
+        ∃ G : SimpleGraph (ω_ 2 ^ 2 : Ordinal.{u}).ToType, G.chromaticCardinal = ℵ₁ ∧
+          ∀ X : Set (ω_ 2 ^ 2 : Ordinal.{u}).ToType, typeLT X < ω_ 2 ^ 2 →
+            (G.induce X).chromaticCardinal ≤ ℵ₀
+  context:
+    - open Erdos919
+    - open Erdos919.erdos_919
+    - open Erdos919.erdos_919.variants
+    - open Cardinal Ordinal
+    - open scoped Cardinal Ordinal
+  definitions: []
+added: 2026-12-13

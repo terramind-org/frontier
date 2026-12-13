@@ -1,0 +1,55 @@
+schema: 1
+id: erdos475.erdos-475
+title: Erdős Problem 475
+field: mathematics
+tier: proof
+statement: |-
+  Let $p$ be a prime. Given any finite set $A\subseteq \mathbb{F}_p\backslash \{0\}$, is there always
+  a rearrangement $A=\{a_1,\ldots,a_t\}$ such that all partial sums $\sum_{1\leq k\leq m}a_k$ are
+  distinct, for all $1\leq m\leq t$?
+
+  This is a problem of Graham, who proved it when $t=p-1$. Such an ordering is often called a valid
+  ordering. It is known for $t\leq 12$ and for $p-3\leq t\leq p-1$, and it is known for all
+  sufficiently large primes.
+ams:
+  - 5
+  - 11
+tags:
+  - erdos-problems
+references:
+  - label: erdosproblems.com/475
+    url: https://www.erdosproblems.com/475
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/475.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/475.lean#L192
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«475»
+  decl: Erdos475.erdos_475
+  statement: |-
+    theorem erdos_475 : ∀ (p : ℕ), p.Prime → ∀ A : Finset (ZMod p), 0 ∉ A →
+          ∃ l : List (ZMod p), IsValidOrdering A l
+  context:
+    - open Erdos475
+  definitions:
+    - name: Erdos475.IsValidOrdering
+      kind: abbrev
+      text: |-
+        /--
+        The list $l$ is a *valid ordering* of $A\subseteq \mathbb{F}_p$ if it lists each element of $A$
+        once, as $a_1,\ldots,a_t$, and the partial sums $\sum_{1\leq k\leq m}a_k$ are distinct for all
+        $1\leq m\leq t$.
+
+        The empty partial sum is not one of the partial sums compared here. Thus an intermediate or the
+        total partial sum may be $0$, provided the positive-length partial sums remain pairwise distinct.
+        -/
+        abbrev IsValidOrdering {p : ℕ} (A : Finset (ZMod p)) (l : List (ZMod p)) : Prop :=
+          l.Nodup ∧ l.toFinset = A ∧
+            ∀ m ∈ Finset.Icc 1 l.length, ∀ n ∈ Finset.Icc 1 l.length,
+              (l.take m).sum = (l.take n).sum → m = n
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/475.lean#L32
+added: 2026-12-13

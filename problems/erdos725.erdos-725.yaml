@@ -8,11 +8,12 @@ statement: |-
 
   The formula $F(k,n)$ must satisfy $L(k,n)\sim F(k,n)$ as $n\to\infty$ for every choice of
   $k=k(n)\leq n$, so it also covers Latin squares ($k=n$).
+
+  The formula `erdos_725.answer` has this property [Mi26].
 ams:
   - 5
 tags:
   - erdos-problems
-  - answer-required
 references:
   - label: erdosproblems.com/725
     url: https://www.erdosproblems.com/725
@@ -20,14 +21,27 @@ references:
     url: https://www.renyi.hu/~p_erdos/1981-16.pdf
   - label: PDF
     url: https://www.renyi.hu/~p_erdos/1946-12.pdf
+  - label: MrMineev/erdos725
+    url: https://github.com/MrMineev/erdos725
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/ErdosProblems/725.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/725.lean#L74
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/725.lean#L89
   licence: Apache-2.0
-upstream_status: open
+upstream_status: solved
+upstream_resolution:
+  note: The formula `erdos_725.answer` has this property [Mi26].
+  references: []
+  citations:
+    - key: Mi26
+      text: Mineev, D. A. and Devin (an AI agent), Lean proof of an asymptotic formula for the number of $k\times n$ Latin rectangles for all $k\leq n$. MrMineev/erdos725 (2026)
+      url: https://github.com/MrMineev/erdos725
+  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000074
+  detected:
+    commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+    date: 2026-12-13
 lean:
   module: FormalConjectures.ErdosProblems.«725»
   decl: Erdos725.erdos_725
@@ -45,9 +59,19 @@ lean:
         labelled and the rows are ordered. It is $0$ for $k>n\geq 1$ and $1$ for $k=0$. -/
         noncomputable def L (k n : ℕ) : ℕ :=
           Nat.card {M : Fin k → Fin n → Fin n // IsLatinRectangle M}
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/725.lean#L45
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/725.lean#L48
     - name: Erdos725.erdos_725.answer
       kind: def
-      text: "def erdos_725.answer : ℕ → ℕ → ℝ := sorry"
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/725.lean#L65
+      text: |-
+        /-- The formula
+        $$\Phi(k,n)=(n!)^k\Big(\frac{n!}{(n-k)!}\Big)^{2n}\frac{((n-k)n)!}{(n^2)!}e^{-k/2+k/(3n)}$$
+        for $k<n$, and $\Phi(n-1,n)$ for $k\geq n$, since $L(n,n)=L(n-1,n)$. This is the formula
+        of [Mi26]. -/
+        noncomputable def erdos_725.answer : ℕ → ℕ → ℝ := fun k n ↦
+          let Φ : ℕ → ℝ := fun k ↦
+            (n.factorial : ℝ) ^ k * ((n.factorial : ℝ) / ((n - k).factorial : ℝ)) ^ (2 * n)
+              * (((n - k) * n).factorial : ℝ) / ((n * n).factorial : ℝ)
+              * Real.exp (-(k : ℝ) / 2 + k / (3 * (n : ℝ)))
+          if k < n then Φ k else Φ (n - 1)
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/725.lean#L68
 added: 2026-11-17

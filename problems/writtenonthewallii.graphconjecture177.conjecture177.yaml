@@ -1,0 +1,43 @@
+schema: 1
+id: writtenonthewallii.graphconjecture177.conjecture177
+title: Written on the Wall II - Conjecture 177
+field: mathematics
+tier: proof
+statement: |-
+  WOWII [Conjecture 177](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html):
+
+  For a simple connected graph $G$ on at least two vertices,
+  $$L_s(G) + b(G) \ge 2\alpha(G) + \sigma(G),$$
+  where $L_s(G)$ is the maximum number of leaves of a spanning tree, $b(G)$ is the order of a
+  largest induced bipartite subgraph, $\alpha(G)$ is the independence number and $\sigma(G)$ is
+  the second smallest degree.
+
+  The source notes that Waller proved $L_s(G) + b(G) \ge 2\alpha(G) + 1$.
+ams:
+  - 5
+tags:
+  - written-on-the-wall-ii
+references:
+  - label: E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc
+    url: https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/WrittenOnTheWallII/GraphConjecture177.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/WrittenOnTheWallII/GraphConjecture177.lean#L50
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.WrittenOnTheWallII.GraphConjecture177
+  decl: WrittenOnTheWallII.GraphConjecture177.conjecture177
+  statement: |-
+    theorem conjecture177 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected) :
+        2 * (G.indepNum : ℝ) + secondSmallestDegree G ≤ Ls G + b G
+  context:
+    - open WrittenOnTheWallII
+    - open WrittenOnTheWallII.GraphConjecture177
+    - open SimpleGraph
+    - "variable {α : Type*} [Fintype α] [DecidableEq α] [Nontrivial α]"
+  definitions: []
+added: 2026-12-13

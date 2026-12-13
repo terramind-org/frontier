@@ -1,0 +1,39 @@
+schema: 1
+id: oeisa5479.lucas-primes-ending-in-seven
+title: Prime Lucas numbers
+field: mathematics
+tier: proof
+statement: '"Conjectures: $7$, $47$ and $2207$ are the only $a(n) \bmod 10 = 7$."'
+ams:
+  - 11
+tags:
+  - oeis
+references:
+  - label: A005479
+    url: https://oeis.org/A005479
+  - label: A000032
+    url: https://oeis.org/A000032
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/OEIS/5479.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/OEIS/5479.lean#L93
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.OEIS.«5479»
+  decl: OeisA5479.lucas_primes_ending_in_seven
+  statement: |-
+    theorem lucas_primes_ending_in_seven :
+        ∀ p, A p → p % 10 = 7 → p = 7 ∨ p = 47 ∨ p = 2207
+  context:
+    - open OeisA5479
+  definitions:
+    - name: OeisA5479.A
+      kind: def
+      text: |-
+        /-- A prime that occurs as a Lucas number. -/
+        def A (p : ℕ) : Prop := p.Prime ∧ ∃ n, lucasNumber n = (p : ℤ)
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/OEIS/5479.lean#L35
+added: 2026-12-13

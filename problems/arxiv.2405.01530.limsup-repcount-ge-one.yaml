@@ -1,0 +1,46 @@
+schema: 1
+id: arxiv.2405.01530.limsup-repcount-ge-one
+title: Representation functions with prescribed rates of growth
+field: mathematics
+tier: proof
+statement: |-
+  **Conjecture 1.6**: if `repCount b A n > 0` for all large `n`, then
+  `limsup repCount b A n / log n ≥ 1`. Stated without `limsup`: for every `c < 1`, the inequality
+  `c * log n < repCount b A n` holds for infinitely many `n`.
+ams:
+  - 11
+tags:
+  - arxiv
+references:
+  - label: Representation functions with prescribed rates of growth
+    url: https://arxiv.org/abs/2405.01530
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Arxiv/2405.01530/RepresentationFunctionLimsup.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2405.01530/RepresentationFunctionLimsup.lean#L53
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Arxiv.«2405.01530».RepresentationFunctionLimsup
+  decl: Arxiv.«2405.01530».limsup_repCount_ge_one
+  statement: |-
+    theorem limsup_repCount_ge_one (h : ℕ) (hh : 2 ≤ h) (b : Fin h → ℕ) (hb : ∀ i, 0 < b i)
+        (hgcd : Finset.univ.gcd b = 1) (A : Set ℕ) (hA : ∀ᶠ n in atTop, 0 < repCount b A n)
+        (c : ℝ) (hc : c < 1) :
+        ∃ᶠ n : ℕ in atTop, c * Real.log n < (repCount b A n : ℝ)
+  context:
+    - open Arxiv
+    - open Arxiv.«2405.01530»
+    - open Filter
+  definitions:
+    - name: Arxiv.«2405.01530».repCount
+      kind: def
+      text: |-
+        /-- `repCount b A n` is the number of solutions `(k₁, …, k_h) ∈ Aʰ` of
+        `b₁ k₁ + ⋯ + b_h k_h = n`. -/
+        noncomputable def repCount {h : ℕ} (b : Fin h → ℕ) (A : Set ℕ) (n : ℕ) : ℕ :=
+          {k : Fin h → ℕ | (∀ i, k i ∈ A) ∧ ∑ i, b i * k i = n}.ncard
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2405.01530/RepresentationFunctionLimsup.lean#L44
+added: 2026-12-13

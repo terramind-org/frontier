@@ -1,0 +1,48 @@
+schema: 1
+id: writtenonthewallii.graphconjecture402.conjecture402
+title: Written on the Wall II - Conjecture 402
+field: mathematics
+tier: proof
+statement: |-
+  WOWII [Conjecture 402](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html):
+
+  For a simple connected graph $G$ on $n > 2$ vertices,
+  $$\gamma_2(G) \le 2 \left(\mathrm{isolates}(G[A_\delta]) + |\{v : |N(v) \cap A_\Delta| = 1\}|
+    + \gamma_t(G)\right),$$
+  where $\gamma_2(G)$ is the 2-domination number (the minimum size of a set $D$ such that every
+  vertex outside $D$ has at least two neighbours in $D$), $A_\delta$ and $A_\Delta$ are the sets of
+  vertices of minimum and maximum degree, $\mathrm{isolates}(G[A_\delta])$ is the number of vertices
+  of $A_\delta$ with no neighbour in $A_\delta$, and $\gamma_t(G)$ is the total domination number.
+ams:
+  - 5
+tags:
+  - written-on-the-wall-ii
+references:
+  - label: E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc
+    url: https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/WrittenOnTheWallII/GraphConjecture402.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/WrittenOnTheWallII/GraphConjecture402.lean#L47
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.WrittenOnTheWallII.GraphConjecture402
+  decl: WrittenOnTheWallII.GraphConjecture402.conjecture402
+  statement: |-
+    theorem conjecture402 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected)
+        (hn : 2 < Fintype.card α) :
+        let Ad := Finset.univ.filter fun v => G.degree v = G.minDegree
+        let AD := Finset.univ.filter fun v => G.degree v = G.maxDegree
+        G.kDominationNumber 2 ≤ 2 * ((Ad.filter fun v => ∀ u ∈ Ad, ¬ G.Adj v u).card +
+          (Finset.univ.filter fun v => (AD.filter (G.Adj v)).card = 1).card +
+          G.totalDominationNumber)
+  context:
+    - open WrittenOnTheWallII
+    - open WrittenOnTheWallII.GraphConjecture402
+    - open SimpleGraph
+    - "variable {α : Type*} [Fintype α] [DecidableEq α]"
+  definitions: []
+added: 2026-12-13

@@ -20,9 +20,9 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/ErdosProblems/878.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/878.lean#L185
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/878.lean#L185
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
@@ -32,8 +32,8 @@ upstream_resolution:
   references: []
   formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000034&version=1
   detected:
-    commit: 456aa8e806ab2f916496ef86b15079411a7cad62
-    date: 2026-12-09
+    commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+    date: 2026-12-13
 lean:
   module: FormalConjectures.ErdosProblems.«878»
   decl: Erdos878.erdos_878.parts.v
@@ -53,7 +53,7 @@ lean:
         /-- The function $H(x)=\sum_{1\le n<x}f(n)/n$. -/
         noncomputable def H (x : ℕ) : ℝ :=
           ∑ n ∈ Finset.Ico 1 x, (f n : ℝ) / n
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/878.lean#L54
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/878.lean#L54
     - name: Erdos878.erdos_878.parts.v.answer
       kind: def
       text: |-
@@ -62,5 +62,5 @@ lean:
           (x : ℝ) * ∑ p ∈ (Finset.range (⌊(Real.log (x : ℝ)) ^ 2⌋₊ + 1)).filter Nat.Prime,
             letI r := Real.log x - (Nat.log p x : ℝ) * Real.log p
             Real.exp (-r) / p * (r + Real.log p / ((p : ℝ) - 1))
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/878.lean#L173
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/878.lean#L173
 added: 2026-11-17

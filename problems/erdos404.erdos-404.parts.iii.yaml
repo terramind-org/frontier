@@ -1,0 +1,46 @@
+schema: 1
+id: erdos404.erdos-404.parts.iii
+title: Erdős Problem 404 (iii)
+field: mathematics
+tier: proof
+statement: |-
+  Is there a prime $p$ and an infinite sequence $a_1<a_2<\cdots$ such that if $p^{m_k}$
+  is the highest power of $p$ dividing $\sum_{i\leq k}a_i!$ then $m_k\to \infty$?
+
+  The sequence consists of positive integers, indexed from $0$ in Lean.
+ams:
+  - 11
+tags:
+  - erdos-problems
+references:
+  - label: erdosproblems.com/404
+    url: https://www.erdosproblems.com/404
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/404.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/404.lean#L108
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«404»
+  decl: Erdos404.erdos_404.parts.iii
+  statement: |-
+    theorem erdos_404.parts.iii : ∃ p : ℕ, p.Prime ∧ ∃ u : ℕ → ℕ,
+          StrictMono u ∧ 1 ≤ u 0 ∧
+            Tendsto (fun n => padicValNat p (partialSum u n)) atTop atTop
+  context:
+    - open Erdos404
+    - open Erdos404.erdos_404
+    - open Erdos404.erdos_404.parts
+    - open Filter
+  definitions:
+    - name: Erdos404.partialSum
+      kind: def
+      text: |-
+        /-- The sum of the first $n+1$ factorials in a sequence. -/
+        def partialSum (u : ℕ → ℕ) (n : ℕ) : ℕ :=
+          ∑ i ∈ Finset.range (n + 1), (u i).factorial
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/404.lean#L91
+added: 2026-12-13

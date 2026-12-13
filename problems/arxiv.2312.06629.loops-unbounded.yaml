@@ -1,0 +1,40 @@
+schema: 1
+id: arxiv.2312.06629.loops-unbounded
+title: A family of iterated maps on natural numbers (loops_unbounded)
+field: mathematics
+tier: proof
+statement: For every `m`, some `k` makes `φ_k` have more than `m` distinct loops.
+ams:
+  - 11
+tags:
+  - arxiv
+references:
+  - label: A Family of Iterated Maps on Natural Numbers
+    url: https://arxiv.org/abs/2312.06629
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Arxiv/2312.06629/IteratedPrimeMaps.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2312.06629/IteratedPrimeMaps.lean#L50
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Arxiv.«2312.06629».IteratedPrimeMaps
+  decl: Arxiv.«2312.06629».loops_unbounded
+  statement: |-
+    theorem loops_unbounded :
+        ∀ m : ℕ, ∃ k : ℕ, 0 < k ∧ (m : ℕ∞) < (loops k).encard
+  context:
+    - open Arxiv
+    - open Arxiv.«2312.06629»
+  definitions:
+    - name: Arxiv.«2312.06629».loops
+      kind: def
+      text: |-
+        /-- The loops of `φ_k`: the sets `{x, φ_k x, φ_k² x, …}` for a periodic point `x ≥ 2`. -/
+        def loops (k : ℕ) : Set (Set ℕ) :=
+          {c | ∃ x : ℕ, 2 ≤ x ∧ x ∈ Function.periodicPts (phi k) ∧
+            c = Set.range fun n : ℕ => (phi k)^[n] x}
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Arxiv/2312.06629/IteratedPrimeMaps.lean#L43
+added: 2026-12-13

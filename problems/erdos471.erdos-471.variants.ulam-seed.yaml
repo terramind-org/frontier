@@ -1,0 +1,40 @@
+schema: 1
+id: erdos471.erdos-471.variants.ulam-seed
+title: "Erdős Problem 471 (variant: ulam_seed)"
+field: mathematics
+tier: proof
+statement: In particular, what about $Q=\{3,5,7,11\}$?
+ams:
+  - 11
+tags:
+  - erdos-problems
+  - variant
+references:
+  - label: erdosproblems.com/471
+    url: https://www.erdosproblems.com/471
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/471.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/471.lean#L59
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«471»
+  decl: Erdos471.erdos_471.variants.ulam_seed
+  statement: "theorem erdos_471.variants.ulam_seed : ∀ B : ℕ, ∃ i : ℕ, B < (stage {3, 5, 7, 11} i).card"
+  context:
+    - open Erdos471
+    - open Erdos471.erdos_471
+    - open Erdos471.erdos_471.variants
+  definitions:
+    - name: Erdos471.stage
+      kind: def
+      text: |-
+        /-- The index starts at zero, exactly as in the source. -/
+        def stage (Q : Finset ℕ) : ℕ → Finset ℕ
+          | 0 => Q
+          | i + 1 => step (stage Q i)
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/471.lean#L39
+added: 2026-12-13

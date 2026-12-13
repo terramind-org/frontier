@@ -1,0 +1,60 @@
+schema: 1
+id: polytime.ispolytime-discretelogdecision
+title: Polynomial-time computability of the discrete logarithm
+field: mathematics
+tier: proof
+statement: |-
+  **The discrete logarithm problem**: Can the discrete logarithm decision problem in
+  $(\mathbb{Z}/p\mathbb{Z})^\times$ be solved in polynomial time on a deterministic classical computer?
+
+  *References:*
+  - [Wikipedia: List of unsolved problems in computer science](https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_computer_science#Polynomial_versus_nondeterministic-polynomial_time_for_specific_algorithmic_problems)
+  - [Wikipedia: Discrete logarithm](https://en.wikipedia.org/wiki/Discrete_logarithm)
+ams:
+  - 68
+tags:
+  - wikipedia
+references:
+  - label: "Wikipedia: Discrete logarithm"
+    url: https://en.wikipedia.org/wiki/Discrete_logarithm
+  - label: "Wikipedia: List of unsolved problems in computer science"
+    url: https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_computer_science
+  - label: "Wikipedia: List of unsolved problems in computer science"
+    url: https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_computer_science#Polynomial_versus_nondeterministic-polynomial_time_for_specific_algorithmic_problems
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/Wikipedia/DiscreteLogarithm.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/DiscreteLogarithm.lean#L63
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.Wikipedia.DiscreteLogarithm
+  decl: PolyTime.isPolyTime_discreteLogDecision
+  statement: |-
+    theorem isPolyTime_discreteLogDecision :
+        IsPolyTime discreteLogDecision
+  context:
+    - open PolyTime
+    - open ComplexityTheory
+  definitions:
+    - name: PolyTime.discreteLogDecision
+      kind: def
+      text: |-
+        /--
+        The decision version of the discrete logarithm problem in $(\mathbb{Z}/p\mathbb{Z})^\times$:
+        Given $(g, h, p, k)$, where $p$ is prime and $g, h$ are nonzero residues modulo $p$,
+        does there exist $x \le k$ such that $g^x \equiv h \pmod{p}$?
+
+        For inputs outside the intended group domain ($p$ not prime or $g, h$ not in $(0, p)$),
+        the decision problem evaluates to `false`.
+        -/
+        noncomputable def discreteLogDecision (input : ℕ × ℕ × ℕ × ℕ) : Bool :=
+          let (g, h, p, k) := input
+          if Nat.Prime p ∧ 0 < g ∧ g < p ∧ 0 < h ∧ h < p ∧ ∃ x ≤ k, (g ^ x) % p = h then
+            true
+          else
+            false
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/DiscreteLogarithm.lean#L39
+added: 2026-12-13

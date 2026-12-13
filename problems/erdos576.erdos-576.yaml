@@ -1,0 +1,42 @@
+schema: 1
+id: erdos576.erdos-576
+title: Erdős Problem 576
+field: mathematics
+tier: proof
+statement: |-
+  Let $Q_k$ be the $k$-dimensional hypercube graph (so that $Q_k$ has $2^k$ vertices and
+  $k2^{k-1}$ edges). Determine the behaviour of $$\mathrm{ex}(n;Q_k).$$
+
+  The answer specifies the order of growth for each fixed dimension $k$.
+ams:
+  - 5
+tags:
+  - erdos-problems
+references:
+  - label: erdosproblems.com/576
+    url: https://www.erdosproblems.com/576
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/576.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/576.lean#L53
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«576»
+  decl: Erdos576.erdos_576
+  statement: |-
+    theorem erdos_576 :
+        (erdos_576.answer : ℕ → ℕ → ℝ) ∈
+          {f | ∀ k : ℕ,
+            (fun n : ℕ => (extremalNumber n (hypercube k) : ℝ)) =Θ[atTop] f k}
+  context:
+    - open Erdos576
+    - open Asymptotics Filter SimpleGraph
+  definitions:
+    - name: Erdos576.erdos_576.answer
+      kind: def
+      text: "def erdos_576.answer : ℕ → ℕ → ℝ := by sorry"
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/576.lean#L44
+added: 2026-12-13

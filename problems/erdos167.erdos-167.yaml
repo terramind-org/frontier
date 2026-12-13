@@ -1,0 +1,37 @@
+schema: 1
+id: erdos167.erdos-167
+title: Erdős Problem 167
+field: mathematics
+tier: proof
+statement: |-
+  If $G$ is a graph with at most $k$ edge disjoint triangles then can $G$ be made triangle-free
+  after removing at most $2k$ edges?
+
+  A problem of Tuza.
+ams:
+  - 5
+tags:
+  - erdos-problems
+references:
+  - label: erdosproblems.com/167
+    url: https://www.erdosproblems.com/167
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/167.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/167.lean#L48
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«167»
+  decl: Erdos167.erdos_167
+  statement: |-
+    theorem erdos_167 : ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) (k : ℕ),
+          (∀ T, IsTrianglePacking G T → T.card ≤ k) → CanBeMadeTriangleFree G (2 * k)
+  context:
+    - open Erdos167
+    - open SimpleGraph
+    - "variable {V : Type*} [DecidableEq V]"
+  definitions: []
+added: 2026-12-13

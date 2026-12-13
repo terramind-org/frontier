@@ -24,9 +24,9 @@ references:
 source:
   name: formal-conjectures
   repo: https://github.com/google-deepmind/formal-conjectures
-  commit: 456aa8e806ab2f916496ef86b15079411a7cad62
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
   path: FormalConjectures/Wikipedia/PowerfulNumbersDensity.lean
-  url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Wikipedia/PowerfulNumbersDensity.lean#L88
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/PowerfulNumbersDensity.lean#L91
   licence: Apache-2.0
 upstream_status: solved
 upstream_resolution:
@@ -47,6 +47,7 @@ upstream_resolution:
     - key: Al26
       text: Alpöge, L., Note on the Riemann Hypothesis (2026)
       url: https://alpo.ge/remark.pdf
+  formal_proof: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000032&version=1
   detected:
     commit: 7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc
     date: 2026-11-29
@@ -67,18 +68,18 @@ lean:
       text: |-
         /-- $Q(x)$ is the number of powerful integers $n$ with $1 \le n \le x$. -/
         noncomputable abbrev Q (x : ℝ) : ℕ := {n : ℕ | 0 < n ∧ n.Powerful ∧ (n : ℝ) ≤ x}.ncard
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Wikipedia/PowerfulNumbersDensity.lean#L48
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/PowerfulNumbersDensity.lean#L48
     - name: PowerfulNumbersDensity.A
       kind: abbrev
       text: |-
         /-- The leading constant $\zeta(3/2)/\zeta(3) = 2.173\ldots$ -/
         noncomputable abbrev A : ℝ := (riemannZeta (3 / 2)).re / (riemannZeta 3).re
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Wikipedia/PowerfulNumbersDensity.lean#L51
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/PowerfulNumbersDensity.lean#L51
     - name: PowerfulNumbersDensity.B
       kind: abbrev
       text: |-
         /-- The second-order constant $\zeta(2/3)/\zeta(2)$, where $\zeta(2/3)$ is given by analytic
         continuation. -/
         noncomputable abbrev B : ℝ := (riemannZeta (2 / 3)).re / (riemannZeta 2).re
-      url: https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Wikipedia/PowerfulNumbersDensity.lean#L54
+      url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/Wikipedia/PowerfulNumbersDensity.lean#L54
 added: 2026-10-18

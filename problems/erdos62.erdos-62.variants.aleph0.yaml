@@ -1,0 +1,41 @@
+schema: 1
+id: erdos62.erdos-62.variants.aleph0
+title: "Erdős Problem 62 (variant: aleph0)"
+field: mathematics
+tier: proof
+statement: |-
+  The stronger version: if $G_1, G_2$ are two graphs with chromatic number $\aleph_1$, must
+  there exist a graph $G$ with chromatic number $\aleph_0$ which is a subgraph of both
+  $G_1$ and $G_2$?
+ams:
+  - 3
+  - 5
+tags:
+  - erdos-problems
+  - variant
+references:
+  - label: erdosproblems.com/62
+    url: https://www.erdosproblems.com/62
+source:
+  name: formal-conjectures
+  repo: https://github.com/google-deepmind/formal-conjectures
+  commit: fcc65ae968f10a4a6309eeb2197d2f566f4d41c4
+  path: FormalConjectures/ErdosProblems/62.lean
+  url: https://github.com/google-deepmind/formal-conjectures/blob/fcc65ae968f10a4a6309eeb2197d2f566f4d41c4/FormalConjectures/ErdosProblems/62.lean#L60
+  licence: Apache-2.0
+upstream_status: open
+lean:
+  module: FormalConjectures.ErdosProblems.«62»
+  decl: Erdos62.erdos_62.variants.aleph0
+  statement: |-
+    theorem erdos_62.variants.aleph0 :
+        ∀ (V₁ V₂ : Type) (G₁ : SimpleGraph V₁) (G₂ : SimpleGraph V₂),
+            G₁.chromaticCardinal = ℵ_ 1 → G₂.chromaticCardinal = ℵ_ 1 →
+              ∃ (W : Type) (G : SimpleGraph W), G.chromaticCardinal = ℵ₀ ∧ G ⊑ G₁ ∧ G ⊑ G₂
+  context:
+    - open Erdos62
+    - open Erdos62.erdos_62
+    - open Erdos62.erdos_62.variants
+    - open Cardinal SimpleGraph
+  definitions: []
+added: 2026-12-13
