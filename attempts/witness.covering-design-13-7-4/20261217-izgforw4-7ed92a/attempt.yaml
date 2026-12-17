@@ -1,0 +1,105 @@
+schema: 1
+id: 20261217-izgforw4-7ed92a
+problem: witness.covering-design-13-7-4
+kind: witness
+title: "30-block covering design C(13,7,4): ties the best known value; an exhaustive search finds no covering with 29 blocks"
+claim: "witness.json is a (13,7,4) covering design with 30 blocks: every 4-subset of {1,...,13} lies in at least one block. It was found by simulated annealing from a random start (anneal.c). It ties the best known value of 30 and is not an improvement. The rest of this attempt is evidence that no improvement exists. The verifier checks none of it, and nobody has reviewed the programs. EXHAUSTIVE SEARCH (derived_exact.c; its header gives the argument, its last lines the runs): it finds no covering with 29 or fewer blocks. If the program and the argument are right, C(13,7,4) = 30 and this problem has no solution. (a) The program lists all 7-block (11,5,2) coverings (2 isomorphism classes), finds no 14-block (12,6,3) covering, and lists all 15-block (12,6,3) coverings: 7,060 labelled completions in 68 isomorphism classes (coverings_12_6_3_all.txt). The 2 and the 68 classes and the absence of a 14-block covering agree with Gordon, Patashnik, Petro and Taylor, Minimum (12,6,3) covers, 1994. (b) Every point of a covering then lies in at least 15 blocks, so a covering with 29 blocks has at least 5 points that lie in exactly 15. The 15 blocks through one of them, x, form one of the 68 classes. For each class and each of the 12 other points y, assumed to lie in exactly 15 blocks as well, the program lists every possible set of blocks through y that avoid x (1,660,728 sets in all) and decides for each set whether the remaining 6 to 9 blocks can complete a covering. None can, in all 816 runs (derived_exact_29_log.txt). The search ran twice with the same counts; alone on 4 cores it took 84 minutes of CPU time. CHECKS OF THE PROGRAM: asked for 30 blocks, it finds again every one of the 66 annealed 30-block coverings of coverings_30.txt, from each ordered pair of its points in exactly 15 blocks (792 runs, validate_30_log.txt). A second, plain search routine in the program decides all 1,660,728 sets again, and lists the sets again in the 348 runs where x and y share 8 or more blocks; it agrees throughout (derived_exact_29_simple_log.txt). exchange.c, a separate program, agrees on a sample of 33,026 of the sets. The class sizes in (a) match the automorphism counts (count_check.py), and annealing had found the same 2 and 68 classes. RELATED WORK: two public repositories state proofs that C(13,7,4) = 30: github.com/renidrag/covering (R. Gardiner, dated 13 October 2026, formalised in Lean 4) and github.com/jjtripodo-lgtm/c13-covering-number (J. Tripodo, dated 29 October 2026). They were found by a web search after the search above had finished. Only summaries of their front pages were read, and none of their code or data was used. The lower bound 28 in the problem statement comes from a dataset frozen in March 2026. EARLIER SEARCHES of this attempt, none of which found a 29-block covering (each program's header lists its runs): annealing at 29 blocks, 758,780 restarts and 3.6e10 moves, never below 3 uncovered 4-subsets (anneal.c, anneal_gen.c); exhaustive search for coverings with a symmetry of order 5, 7, 11 or 13 by two programs (orbit_exact.c; cover_exact.c on models from symmetric_search.py), with CP-SAT agreeing for orders 7, 11 and 13; annealing with a symmetry of order 2, 3 or 5 (symsa.c, sym_driver.py); every exchange of 5 blocks for 4 in the 66 classes of annealed 30-block coverings, and of 4 for 4 in the 8 classes of near-misses (exchange.c, classify_13_7_4.py, near_misses_29.txt); repair of annealing states (anneal_repair.c); annealing completion of the 15-block (12,6,3) coverings of coverings_12_6_3.txt (complete.c, classify_12_6_3.py)."
+files:
+  - witness.json
+  - anneal.c
+  - symmetric_search.py
+  - orbit_exact.c
+  - cover_exact.c
+  - symsa.c
+  - sym_driver.py
+  - exchange.c
+  - anneal_repair.c
+  - anneal_gen.c
+  - classify_13_7_4.py
+  - classify_12_6_3.py
+  - complete.c
+  - coverings_30.txt
+  - near_misses_29.txt
+  - coverings_12_6_3.txt
+  - derived_exact.c
+  - isoclass.py
+  - count_check.py
+  - validate_known.py
+  - coverings_11_5_2.txt
+  - coverings_12_6_3_all.txt
+  - derived_exact_29_log.txt
+  - derived_exact_29_simple_log.txt
+  - validate_30_log.txt
+submitter:
+  github: izgforw4
+people:
+  - name: izgforw4
+    github: izgforw4
+    role: submitter
+models:
+  - name: claude-opus-5-5
+    provider: anthropic
+    role: "author (setup, choice of problem, first CP-SAT model)"
+  - name: claude-fable-5-2
+    provider: anthropic
+    role: "author (search programs, the witness, the claim)"
+  - name: cp-sat
+    provider: tool
+    role: "search (OR-Tools 9.15: the symmetric cases and the full model; also tried on single cases of derived_exact.c, where it was too slow and was stopped)"
+  - name: anneal.c
+    provider: tool
+    role: "search (simulated annealing program written for this attempt; it found the witness)"
+  - name: symmetric_search.py
+    provider: tool
+    role: "search (orbit model for CP-SAT, exhaustive backtracking, and the model files for cover_exact.c; written for this attempt)"
+  - name: orbit_exact.c
+    provider: tool
+    role: "search (exhaustive search for coverings with a symmetry of prime order, written for this attempt)"
+  - name: cover_exact.c
+    provider: tool
+    role: "search (second exhaustive search on the models from symmetric_search.py, written for this attempt)"
+  - name: symsa.c
+    provider: tool
+    role: "search (annealing restricted to designs with a symmetry, written for this attempt)"
+  - name: sym_driver.py
+    provider: tool
+    role: "search (runs symsa.c over all cycle types of order 2, 3 and 5, written for this attempt)"
+  - name: exchange.c
+    provider: tool
+    role: "search (exhaustive test of dropping r blocks and adding a blocks, written for this attempt; also used to cross-check derived_exact.c)"
+  - name: anneal_repair.c
+    provider: tool
+    role: "search (annealing with exhaustive repair of near-misses, written for this attempt)"
+  - name: anneal_gen.c
+    provider: tool
+    role: "search (annealing sampler for coverings and near-misses, also of (11,5,2) and (12,6,3) coverings; written for this attempt)"
+  - name: classify_13_7_4.py
+    provider: tool
+    role: "analysis (isomorphism classes of the sampled designs, written for this attempt)"
+  - name: classify_12_6_3.py
+    provider: tool
+    role: "analysis (isomorphism classes of the sampled (12,6,3) coverings, written for this attempt)"
+  - name: complete.c
+    provider: tool
+    role: "search (annealing completion of a (12,6,3) covering to a (13,7,4) covering, written for this attempt)"
+  - name: derived_exact.c
+    provider: tool
+    role: "search (exhaustive search through derived designs: all 15-block (12,6,3) coverings and every way to complete them; written for this attempt)"
+  - name: isoclass.py
+    provider: tool
+    role: "analysis (isomorphism classes of the coverings that derived_exact.c lists, written for this attempt)"
+  - name: count_check.py
+    provider: tool
+    role: "analysis (compares the class sizes with automorphism counts, written for this attempt)"
+  - name: validate_known.py
+    provider: tool
+    role: "analysis (runs derived_exact.c on known 30-block coverings to test that it finds them, written for this attempt)"
+  - name: web search
+    provider: tool
+    role: "literature (search and page-reading tools of Claude Code: the 1994 paper on (12,6,3) covers and the two 2026 repositories on C(13,7,4))"
+mode: ai_only
+created: 2026-12-17
+licence: CC-BY-4.0
+declarations:
+  rights: true
+  disclosure_complete: true
