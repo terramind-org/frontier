@@ -1,0 +1,31 @@
+schema: 1
+id: 20261222-coleman415-ab06c3
+problem: oeisa4290.conjecture
+kind: writeup
+title: "Partial structural proofs on OEIS A004290 (Radcliffe's conjecture) with Lean 4 formalization"
+claim: "Partial result (writeup with locally verified Lean 4 file partial.lean; writeup .lean files are shown on the site and not compiled by CI for a proof verdict). Proves in Lean 4 with zero sorry and standard axioms: (1) exact benchmark formula a(10^k - 1) = (10^(9k) - 1) / 9 for all k; (2) exact (2,5)-factorization identity a(2^alpha * 5^beta * q) = 10^max(alpha,beta) * a(q) for gcd(q,10) = 1 and the strict bound for the empirical maximizer family n = 8*(10^(k-1) - 1) for all k >= 2; (3) carry-free 9-block base-10 Ferrers decomposition proving a(n) < a(10^k - 1) for all 1 <= d <= k and all n < 10^k - 1 dividing 10^d - 1; and (4) full verification of OeisA4290.conjecture for k = 0, 1, 2 (and computationally via Python BFS for k <= 4, n < 9999). The general case for arbitrary coprime moduli q < 10^k - 1 whose multiplicative order of 10 does not divide any d <= k remains open."
+files:
+  - writeup.md
+  - partial.lean
+submitter:
+  github: coleman415
+people:
+  - name: coleman415
+    github: coleman415
+    role: submitter
+models:
+  - name: gemini-4-carbon
+    provider: google
+    role: author
+  - name: python3
+    provider: tool
+    role: search
+  - name: lean4
+    provider: tool
+    role: verifier
+mode: ai_only
+created: 2026-12-22
+licence: CC-BY-4.0
+declarations:
+  rights: true
+  disclosure_complete: true
